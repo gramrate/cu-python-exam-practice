@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12233c">
+<meta name="description" content="Шпаргалка, ответы на вопросы и четыре пробника по Python для анализа данных.">
+<title>Экзамен по Python для анализа данных</title>
+<style>
+:root { color-scheme: light; --paper:#f8f6ef; --ink:#192a42; --blue:#174e83; --muted:#4e5e70; --rule:#cfdae3; --white:#fffdf8; --navy:#12233c; --yellow:#ffde83; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+::selection { color:var(--navy); background:var(--yellow); }
+a { color:var(--blue); text-underline-offset:.2em; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:3px solid #0064a5; outline-offset:4px; }
+.hero :focus-visible { outline-color:var(--yellow); }
+[hidden] { display:none !important; }
+.wrap { width:min(100% - 2.5rem, 76rem); margin-inline:auto; }
+.skip { position:absolute; z-index:2; left:1rem; top:1rem; padding:.5rem 1rem; background:var(--white); transform:translateY(-200%); }
+.skip:focus { transform:none; }
+.hero { background:var(--navy); color:var(--white); }
+.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1.5rem; border-bottom:1px solid #466079; padding-block:.4rem; }
+.top a { color:#e4edf7; display:inline-flex; align-items:center; min-height:44px; }
+.brand { font-weight:700; text-decoration:none; }
+.hero-main { padding:clamp(2rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem); display:grid; grid-template-columns:minmax(0, 1fr) minmax(12rem, 24rem); align-items:center; gap:clamp(2rem,6vw,6rem); }
+h1,h2,h3,h4 { line-height:1.15; text-wrap:balance; }
+h1 { margin:0; font:700 clamp(2.6rem,6vw,5.3rem)/.99 Georgia,serif; letter-spacing:-.04em; }
+h1 span { color:var(--yellow); }
+.hero p { color:#d5e0ee; max-width:55ch; font-size:clamp(1rem,2vw,1.2rem); margin:1.3rem 0 1.6rem; }
+.search { max-width:38rem; }
+.search label { display:block; font-size:.9rem; font-weight:700; margin-bottom:.45rem; }
+.search input { width:100%; min-height:3.3rem; padding:.75rem 1rem; border:1px solid #c8d6e5; border-radius:.45rem; background:var(--white); color:var(--ink); font:inherit; }
+.search input::placeholder { color:var(--muted); }
+.sample { margin:.85rem 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.4rem; }
+.sample button { border:1px solid #6c849d; background:transparent; color:#e4edf7; border-radius:100px; min-height:44px; padding:.3rem .85rem; font:inherit; font-size:.9rem; cursor:pointer; }
+.sample button:hover { color:var(--navy); background:var(--yellow); border-color:var(--yellow); }
+.figure { margin:0; padding:1.15rem; border:1px solid #657b93; border-radius:.6rem; font: .9rem/1.5 ui-monospace,monospace; color:#dce8f4; }
+.figure figcaption { margin-top:.85rem; }
+.figure table { width:100%; border-collapse:separate; border-spacing:.35rem; }
+.figure th { color:#dce8f4; font-weight:500; text-align:center; }
+.figure td { text-align:center; color:var(--navy); background:#a8c9dc; padding:.45rem .25rem; border-radius:.2rem; }
+.figure td[data-v="100"] { background:var(--yellow); }
+.figure td[data-v="low"] { background:#506e8d; color:#fff; }
+.figure td[data-v="future"] { border:1px dashed #6c849d; background:transparent; color:#dce8f4; }
+main { display:grid; grid-template-columns: minmax(12rem,15rem) minmax(0,1fr); gap:clamp(1.75rem,5vw,5rem); padding-block:2.5rem 4rem; }
+.toc { position:sticky; top:1.1rem; align-self:start; max-height:calc(100vh - 2.2rem); overflow:auto; }
+.toc h2 { margin:0 0 .45rem; font-size:1rem; }
+.toc ol { list-style:none; margin:0; padding:0; }
+.toc a { display:flex; align-items:center; min-height:44px; padding:.25rem .25rem .25rem .125rem; text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+.flow { min-width:0; }
+.panel + .panel { margin-top:3rem; padding-top:2.7rem; border-top:1px solid var(--rule); }
+.panel { scroll-margin-top:1.25rem; }
+.panel h2 { margin:0 0 .8rem; font:700 clamp(1.8rem,4vw,2.7rem)/1.08 Georgia,serif; letter-spacing:-.025em; }
+h3 { margin:2em 0 .6em; font-size:1.25rem; }
+h4 { font-size:1.05rem; }
+.panel :is(p,li) { max-width:75ch; }
+.panel p { margin:.8em 0; }
+details { border-bottom:1px solid var(--rule); }
+summary { display:list-item; padding:.75rem .25rem; font-weight:650; cursor:pointer; min-height:44px; }
+summary::marker { color:var(--blue); }
+details[open] { background:var(--white); }
+details > div { padding:0 1rem 1rem; }
+details > div > :first-child { margin-top:0; }
+.download { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .8rem; border:1px solid #7396b5; border-radius:.35rem; background:#e9f2f8; font-weight:650; }
+.results { margin-bottom:2.6rem; padding:1.2rem; background:#e9f2f8; border:1px solid #9db8d0; border-radius:.6rem; }
+.results h2 { margin:0; font-size:1.25rem; }
+.results ul { margin:.6rem 0 0; padding-left:1.2rem; }
+.results li { margin:.65rem 0; }
+.results li p { margin:.1rem 0; }
+p,li,td { overflow-wrap:anywhere; }
+code { padding:.06em .23em; border-radius:.2em; color:#62374a; background:#eee8e2; font: .91em ui-monospace,monospace; }
+pre { color:#e9f0f9; background:#172a43; padding:1rem; border-radius:.5rem; overflow-x:auto; }
+pre code { color:inherit; background:none; padding:0; line-height:1.55; }
+.table-scroll { overflow-x:auto; }
+.panel table { width:100%; border-collapse:collapse; font-size:.93rem; }
+.panel th,.panel td { padding:.6rem .65rem; border-bottom:1px solid var(--rule); text-align:left; vertical-align:top; }
+.panel th { background:#e9eff3; }
+footer { border-top:1px solid var(--rule); padding:1.4rem 0 2rem; }
+footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+@media (max-width: 760px) {
+  .hero-main { grid-template-columns:1fr; gap:1.2rem; }
+  .figure { display:none; }
+  main { grid-template-columns:1fr; gap:1.6rem; padding-top:1.4rem; }
+  .toc { position:static; }
+  .toc ol { display:flex; flex-wrap:wrap; gap:0 1rem; }
+  .panel + .panel { margin-top:2rem; padding-top:1.8rem; }
+}
+@media print {
+  .toc,.search,.top,footer,.figure { display:none; }
+  main { display:block; }
+  .hero { color:var(--ink); background:white; }
+  .hero h1 span,.hero p { color:inherit; }
+  pre { white-space:pre-wrap; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">К содержанию</a>
+<header class="hero">
+<div class="wrap">
+<nav class="top" aria-label="Быстрые ссылки">
+<a class="brand" href="#top">Python для анализа данных</a>
+<a href="https://github.com/gramrate/cu-python-exam-practice">Материалы на GitHub</a>
+</nav>
+<div class="hero-main">
+<div>
+<h1>Подготовка<br>к <span>экзамену</span></h1>
+<p>Шпаргалка по неделям 1–5, четыре пробника по 60 минут и полный разбор первого.</p>
+<div class="search" role="search" hidden>
+<label for="query">Поиск по ответам и конспекту</label>
+<input id="query" type="search" autocomplete="off" placeholder="Например, merge или деление на ноль…" aria-controls="results">
+<ul class="sample" aria-label="Примеры запросов">
+<li><button type="button">merge</button></li>
+<li><button type="button">retention</button></li>
+<li><button type="button">деление на ноль</button></li>
+<li><button type="button">GET и JSON</button></li>
+</ul>
+</div>
+</div>
+<figure class="figure">
+<table aria-label="Пример таблицы удержания пользователей">
+<thead><tr><th scope="col">Когорта</th><th scope="col">M0</th><th scope="col">M1</th><th scope="col">M2</th></tr></thead>
+<tbody><tr><th scope="row">Янв</th><td data-v="100">100%</td><td>64%</td><td data-v="low">42%</td></tr>
+<tr><th scope="row">Фев</th><td data-v="100">100%</td><td>58%</td><td data-v="future" aria-label="Ещё нет данных">—</td></tr>
+<tr><th scope="row">Мар</th><td data-v="100">100%</td><td data-v="future" aria-label="Ещё нет данных">—</td><td data-v="future" aria-label="Ещё нет данных">—</td></tr></tbody>
+</table>
+<figcaption>Пример расчёта retention · <a href="#faq-retention" style="color:inherit">как читать</a></figcaption>
+</figure>
+</div>
+</div>
+</header>
+<main id="content" class="wrap">
+<nav class="toc" aria-label="Оглавление">
+<h2>Оглавление</h2>
+<ol><li><a href="#faq">Частые вопросы</a></li>
+<li><a href="#guide">Как устроен экзамен</a></li>
+<li><a href="#notes">Шпаргалка</a></li>
+<li><a href="#demo-1">Демка 1 — Кинотеатр</a></li>
+<li><a href="#solution">Демка 1 — разбор</a></li>
+<li><a href="#demo-2">Демка 2 — Фитнес-клуб</a></li>
+<li><a href="#demo-3">Демка 3 — Доставка</a></li>
+<li><a href="#demo-4">Демка 4 — Стриминг</a></li>
+<li><a href="#extras">Запасные задачи</a></li></ol>
+</nav>
+<div class="flow">
+<section id="results" class="results" aria-labelledby="results-title" hidden>
+<h2 id="results-title">Результаты поиска</h2>
+<p id="status" role="status"></p>
+<ul id="hits"></ul>
+</section>
+<section class="panel" id="faq"><h2>Частые вопросы</h2><details id="faq-csv" data-search="pandas csv xlsx excel read_csv read_excel пропуски дубликаты очистка типы даты"><summary>Как загрузить CSV и Excel и проверить данные?</summary><div><div data-answer><p>Загрузите файлы через <code>pd.read_csv(...)</code> и <code>pd.read_excel(...)</code>. Проверьте типы через <code>df.info()</code>, пропуски через <code>df.isna().sum()</code>, полные повторы через <code>df.duplicated().sum()</code>. Повторы ключа проверяйте отдельно через <code>df.duplicated("id", keep=False)</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
+<details id="faq-merge" data-search="pandas merge join unmatched anti join left_only правый левый ключ"><summary>Как объединить таблицы и найти строки без пары?</summary><div><div data-answer><p>Используйте <code>a.merge(b, on="id", how="left", indicator=True, validate="m:1")</code>, если в правой таблице ключ уникален. Строки без пары — <code>result.loc[result["_merge"].eq("left_only")]</code>. Для правых строк без пары поменяйте таблицы местами или возьмите <code>how="outer"</code> и <code>right_only</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
+<details id="faq-groupby" data-search="pandas groupby agg size count nunique сумма среднее"><summary>Как посчитать метрики по группам?</summary><div><div data-answer><p>Используйте <code>df.groupby("month").agg(orders=("order_id", "size"), users=("user_id", "nunique"), revenue=("amount", "sum"))</code>. <code>size</code> считает строки, <code>count</code> — непустые значения, <code>nunique</code> — уникальные непустые значения.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
+<details id="faq-axes" data-search="матплотлиб matplotlib subplot subplots twinx ось график легенда"><summary>Как разместить несколько графиков и добавить вторую ось Y?</summary><div><div data-answer><p>Создайте холст через <code>fig, (ax1, ax2) = plt.subplots(1, 2)</code>. Для правой оси используйте <code>ax_right = ax1.twinx()</code>. Подпишите обе оси Y и передайте линии с обеих осей в одну легенду через <code>handles</code>.</p></div><a href="#notes-2">К примеру в конспекте</a></div></details>
+<details id="faq-heatmap" data-search="heatmap seaborn heat map тепловая карта pivot unstack подписи fmt"><summary>Как построить тепловую карту и подписать оси?</summary><div><div data-answer><p>Соберите двумерную таблицу через <code>pivot_table</code> или <code>groupby(...).size().unstack()</code>. Для целых чисел используйте <code>sns.heatmap(table, annot=True, fmt="d", ax=ax)</code>. Затем задайте <code>ax.set(title=..., xlabel=..., ylabel=...)</code>. Для долей от 0 до 1 подойдёт <code>fmt=".0%"</code>.</p></div><a href="#notes-2">К примеру в конспекте</a></div></details>
+<details id="faq-map" data-search="map lambda лямбда сегмент словарь replace"><summary>Как присвоить сегменты через map и lambda?</summary><div><div data-answer><p>Для кодов используйте <code>s.map({"A": "органика", "B": "реклама"}).fillna("неизвестно")</code>. Для порога — <code>s.map(lambda x: "низкий" if x &lt; 300 else "высокий", na_action="ignore")</code>. С неизвестными кодами <code>map</code> возвращает пропуск.</p></div><a href="#notes-3">К примеру в конспекте</a></div></details>
+<details id="faq-retention" data-search="retention ретеншн удержание когорты cohort возраст m0 m1"><summary>Как посчитать когорты и таблицу retention?</summary><div><div data-answer><p>Выберите событие старта и месяц когорты. Посчитайте возраст как разницу годов × 12 плюс разницу месяцев. Сгруппируйте по когорте и возрасту, посчитайте уникальных активных пользователей и поделите на размер их когорты. Будущие ячейки оставьте пустыми, наблюдаемые месяцы без событий запишите как 0.</p></div><a href="#notes-3">К примеру в конспекте</a></div></details>
+<details id="faq-divide" data-search="numpy np.divide ratio where zero безопасное деление на ноль знаменатель nan"><summary>Как выполнить деление на ноль без предупреждений?</summary><div><div data-answer><p>Заполните выходной массив пропусками через <code>out = np.full(a.shape, np.nan, dtype=float)</code>. Затем вызовите <code>np.divide(a, b, out=out, where=b != 0)</code>. Укажите дополнительные условия маски, если по задаче нужно отбрасывать отрицательные значения или бесконечности.</p></div><a href="#notes-4">К примеру в конспекте</a></div></details>
+<details id="faq-select" data-search="numpy np.select select категории интервалы границы условия маски"><summary>Как разложить значения по категориям через np.select?</summary><div><div data-answer><p>Вызовите <code>np.select([np.isnan(x), x &lt; 0.5, x &lt; 0.8], ["нет данных", "низкий", "средний"], default="высокий")</code>. Срабатывает первое истинное условие. Проверьте границы 0.5 и 0.8.</p></div><a href="#notes-4">К примеру в конспекте</a></div></details>
+<details id="faq-get" data-search="get requests api params status timeout raise_for_status http запрос параметры json"><summary>Как сделать GET-запрос с параметрами и проверить ответ?</summary><div><div data-answer><p>Вызовите <code>requests.get(url, params={"limit": 10}, timeout=5)</code>. Затем <code>response.raise_for_status()</code> и <code>response.json()</code>. Тайм-аут возникает до получения ответа. Успешный HTTP-статус ещё не гарантирует корректный JSON.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
+<details id="faq-json" data-search="api json dataframe data frame json_normalize вложенный ответ датафрейм"><summary>Как превратить ответ API JSON в датафрейм?</summary><div><div data-answer><p>Найдите список записей в JSON. Для плоского списка словарей используйте <code>pd.DataFrame(items)</code>, для вложенных полей — <code>pd.json_normalize(items)</code>. Если записи лежат в <code>data.items</code>, сначала возьмите <code>payload["data"]["items"]</code>.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
+<details id="faq-offline" data-search="ноутбук jupyter offline офлайн архив zip ipynb данные csv excel api"><summary>Как решить пробник без интернета?</summary><div><div data-answer><p>Скачайте файл <code>.ipynb</code> у нужного варианта, откройте его в Jupyter и запустите ячейку с данными. Она создаёт учебные CSV и Excel, а запросы идут через встроенный имитатор API. Для страницы без сети скачайте ZIP всего комплекта, распакуйте и откройте <code>site/index.html</code>.</p></div><a href="#demo-1">К примеру в конспекте</a></div></details></section>
+<section class="panel" id="guide" data-search=""><h2>Как устроен экзамен</h2><section id="guide-1" data-search=""><h3>Четыре тренировки</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table>
+<thead>
+<tr>
+<th scope="col">Вариант</th>
+<th scope="col">Фокус</th>
+<th scope="col">Файл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#demo-1">Демка 1 — Кинотеатр</a></td>
+<td>Пройти основные темы на небольшом наборе данных</td>
+<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Jupyter</a> · <a href="#solution">Демка 1 — разбор</a></td>
+</tr>
+<tr>
+<td><a href="#demo-2">Демка 2 — Фитнес-клуб</a></td>
+<td>Те же навыки на визитах, статусах и вложенном JSON</td>
+<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Jupyter</a></td>
+</tr>
+<tr>
+<td><a href="#demo-3">Демка 3 — Доставка</a></td>
+<td>Версии заказов, переход года, цепной retention, пагинация</td>
+<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Jupyter</a></td>
+</tr>
+<tr>
+<td><a href="#demo-4">Демка 4 — Стриминг</a></td>
+<td>Пайплайн с ошибками API, взвешенными метриками и маской зрелости</td>
+<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Jupyter</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Откройте <code>.ipynb</code> в Jupyter и запустите ячейку с данными. У каждого варианта свои CSV, Excel и ответы API внутри ноутбука. Для тренировочных запросов интернет не нужен. Рядом есть условия в Markdown. У вариантов 2–4 ответы не показаны.</p>
+</section><section id="guide-2" data-search=""><h3>Что сделать перед экзаменом</h3>
+<ul>
+<li>Если сегодня есть 2 часа, решите демку 1 на таймере, разберите ошибки и сделайте заново два блока, где потеряли баллы. Если останется время, решите демку 2. Варианты 3 и 4 оставьте на следующую тренировку или используйте как банк отдельных задач.</li>
+<li>Зарядите ноутбук. Откройте любой пробник в Jupyter и проверьте, что ячейка подготовки запускается. Импорты из объявления: <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>, <code>seaborn</code>, <code>requests</code>, <code>openpyxl</code>.</li>
+<li>Во время экзамена используйте разрешённые конспекты и учебные материалы. ИИ-ассистенты, в том числе встроенные, запрещены. Проверьте, что они отключены в используемых редакторах и браузере.</li>
+<li>Оставьте 5 минут на перезапуск ядра и повторный запуск. Проверьте, что у графиков видны подписи, ключевые таблицы выведены, ноутбук сохранён.</li>
+</ul>
+</section><section id="guide-3" data-search=""><h3>Что вероятнее всего встретится</h3>
+<p>Это прогноз по вопросам из объявления и заданиям курса. Баллы и формулировки в пробниках придуманы для тренировки.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table>
+<thead>
+<tr>
+<th scope="col">Вероятный тип задачи</th>
+<th scope="col">Откуда взялся</th>
+<th scope="col">Где потренировать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прочитать CSV и XLSX, проверить типы, пропуски и повторы, найти ключи без пары и собрать витрину через <code>groupby().agg()</code></td>
+<td>В ДЗ 1 аудит таблиц, соединение оплат с пользователями, группировки и помесячная витрина</td>
+<td>Все варианты, блок 1</td>
+</tr>
+<tr>
+<td>Построить несколько графиков, добавить вторую ось Y и тепловую карту</td>
+<td>В ДЗ 2 функции для графиков, несколько дневных метрик и тепловая карта активности</td>
+<td>Все варианты, блок 2</td>
+</tr>
+<tr>
+<td>Расшифровать категории, посчитать месяц жизни пользователя и построить retention</td>
+<td>В ДЗ 3 маппинг, базовый retention, затем отчёт по когортам и партнёрам</td>
+<td>Все варианты, блок 3</td>
+</tr>
+<tr>
+<td>Безопасно поделить массивы, ограничить выбросы и разметить интервалы</td>
+<td>В ДЗ 4 доля досмотра, в тренажёрах недель 3 и 4 — условия и маски</td>
+<td>Все варианты, блок 4</td>
+</tr>
+<tr>
+<td>Передать GET-параметры, проверить статус и разобрать JSON в таблицу</td>
+<td>В ДЗ 5 календарь из API, в тренажёре — поиск, вложенный JSON и обработка ошибок</td>
+<td>Все варианты, блок 5</td>
+</tr>
+<tr>
+<td>Усложнения внутри тех же тем: повторы ключей, неполные когорты, взвешенные доли и пагинация</td>
+<td>Лонгриды и дополнительные части практики</td>
+<td>Демки 3–4 и запасные задачи</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="#notes">Экзамен — шпаргалка</a> · <a href="#extras">Экзамен — запасные задачи</a></p>
+<p>Комплект охватывает темы недель 1–5.</p></section></section>
+<section class="panel" id="notes" data-search=""><h2>Шпаргалка</h2><p>В примерах <code>events</code> — события, <code>users</code> — справочник пользователей. Имена колонок подставляйте из актуального условия.</p>
+<section id="notes-1" data-search=""><h3>Pandas</h3>
+<pre><code class="language-python">import pandas as pd
+
+events = pd.read_csv(&quot;events.csv&quot;)
+users = pd.read_excel(&quot;users.xlsx&quot;, sheet_name=&quot;users&quot;)
+events.info()
+display(events.isna().sum(), events.duplicated().sum())
+parsed = pd.to_datetime(events[&quot;event_at&quot;], errors=&quot;coerce&quot;)
+bad_dates = events.loc[events[&quot;event_at&quot;].notna() &amp; parsed.isna()]
+events = events.drop_duplicates().assign(event_at=parsed)
+amount = pd.to_numeric(events[&quot;amount&quot;], errors=&quot;coerce&quot;)
+paid = events.loc[events[&quot;event_at&quot;].notna() &amp; amount.gt(0)].assign(amount=amount)
+</code></pre>
+<p><code>size</code> считает строки, <code>count</code> — непустые значения в колонке, <code>nunique</code> — разные непустые значения. Полный дубликат и повтор ключа — разные проверки. Если есть версии, сортируйте по времени версии, затем делайте <code>drop_duplicates("event_id", keep="last")</code>. После этого применяйте фильтр статуса.</p>
+<pre><code class="language-python">full = paid.merge(users, on=&quot;user_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+orphans = full.loc[full[&quot;_merge&quot;].eq(&quot;left_only&quot;)]
+matched = full.loc[full[&quot;_merge&quot;].eq(&quot;both&quot;)].copy()
+matched[&quot;month&quot;] = matched[&quot;event_at&quot;].dt.to_period(&quot;M&quot;)
+monthly = matched.groupby(&quot;month&quot;).agg(
+    events=(&quot;user_id&quot;, &quot;size&quot;),
+    customers=(&quot;user_id&quot;, &quot;nunique&quot;),
+    revenue=(&quot;amount&quot;, &quot;sum&quot;),
+).sort_index()
+</code></pre>
+<ul>
+<li>Левый ключ ищите в <code>left_only</code>, правый — сменив сторону join. Если «никогда не было события» относится к пользователям, ставьте таблицу пользователей слева. Для null-ключей заранее решите, считать ли их без пары. Pandas может сопоставить пропуски в обоих входах.</li>
+<li>Фильтры по таблице записывайте как <code>(a &gt; 0) &amp; b.isin(values)</code>, для отрицания — <code>~mask</code>. При отборе диапазона дат с часами используйте границы <code>&gt;= start</code> и <code>&lt; next_day</code>.</li>
+<li><code>groupby().transform("sum")</code> возвращает значение для каждой исходной строки. <code>agg()</code> сворачивает строки в группы. После сортировки <code>groupby(...).cumcount() + 1</code> нумерует события внутри группы.</li>
+<li>При <code>concat([...], ignore_index=True)</code> строки складываются вертикально. При <code>axis=1</code> действует выравнивание по индексу. Для двумерной сводки удобно <code>pivot_table(index=..., columns=..., values=..., aggfunc=...)</code>.</li>
+</ul>
+</section><section id="notes-2" data-search=""><h3>Matplotlib и Seaborn</h3>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+import seaborn as sns
+
+months = monthly.index.astype(str)
+fig, (ax, ax_heat) = plt.subplots(1, 2, layout=&quot;constrained&quot;, figsize=(10, 4))
+ax_right = ax.twinx()
+a, = ax.plot(months, monthly[&quot;revenue&quot;], label=&quot;Выручка&quot;)
+b, = ax_right.plot(months, monthly[&quot;events&quot;], color=&quot;tab:orange&quot;, label=&quot;События&quot;)
+ax.set(title=&quot;Динамика&quot;, xlabel=&quot;Месяц&quot;, ylabel=&quot;Выручка, руб.&quot;)
+ax_right.set_ylabel(&quot;События, шт.&quot;)
+ax.legend(handles=[a, b])
+
+heat = (
+    matched.assign(weekday=matched[&quot;event_at&quot;].dt.dayofweek)
+    .groupby([&quot;platform&quot;, &quot;weekday&quot;]).size()
+    .unstack(fill_value=0).reindex(columns=range(7), fill_value=0)
+)
+sns.heatmap(heat, annot=True, fmt=&quot;d&quot;, ax=ax_heat)
+ax_heat.set(title=&quot;Активность&quot;, xlabel=&quot;День недели (0 = пн)&quot;, ylabel=&quot;Платформа&quot;)
+plt.show()
+</code></pre>
+<ul>
+<li>Линия — динамика, барчарт — сравнение категорий, scatter — связь чисел, гистограмма и boxplot — распределение. <code>countplot</code> считает строки по категориям, <code>barplot</code> агрегирует величину.</li>
+<li>Для тепловой карты количества пустые сочетания часто означают 0. Для среднего по пустой группе оставьте <code>NaN</code>. Для долей объявите знаменатель и используйте <code>fmt=".0%"</code>.</li>
+<li>При двух осях <code>legend()</code> одной оси увидит только её линии. Передавайте обе линии через <code>handles</code>. Для сохранения рисунка используйте <code>fig.savefig(...)</code> до <code>plt.show()</code>.</li>
+</ul>
+</section><section id="notes-3" data-search=""><h3>Map, lambda и когорты</h3>
+<pre><code class="language-python">users[&quot;channel&quot;] = users[&quot;channel_code&quot;].map({&quot;A&quot;: &quot;органика&quot;, &quot;B&quot;: &quot;реклама&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;band&quot;] = matched[&quot;amount&quot;].map(lambda x: &quot;низкий&quot; if x &lt; 300 else &quot;высокий&quot;)
+users[&quot;cohort&quot;] = pd.to_datetime(users[&quot;signup_at&quot;]).dt.to_period(&quot;M&quot;)
+cohort_size = users.groupby(&quot;cohort&quot;)[&quot;user_id&quot;].nunique()
+
+active = matched[[&quot;user_id&quot;, &quot;month&quot;]].merge(
+    users[[&quot;user_id&quot;, &quot;cohort&quot;]], on=&quot;user_id&quot;, validate=&quot;m:1&quot;
+)
+active[&quot;age&quot;] = (
+    (active[&quot;month&quot;].dt.year - active[&quot;cohort&quot;].dt.year) * 12
+    + active[&quot;month&quot;].dt.month - active[&quot;cohort&quot;].dt.month
+)
+cutoff = pd.Period(&quot;2026-03&quot;, freq=&quot;M&quot;)
+counts = (
+    active.loc[active[&quot;age&quot;].between(0, 2) &amp; active[&quot;month&quot;].le(cutoff)]
+    .groupby([&quot;cohort&quot;, &quot;age&quot;])[&quot;user_id&quot;].nunique().unstack(fill_value=0)
+    .reindex(index=cohort_size.index, columns=range(3), fill_value=0)
+    .astype(float)
+)
+for age in counts:
+    counts.loc[counts.index + age &gt; cutoff, age] = float(&quot;nan&quot;)
+base = counts.div(cohort_size, axis=0)
+previous = counts.shift(1, axis=1)
+chain = counts.div(previous.where(previous.ne(0)))
+</code></pre>
+<ul>
+<li><code>map</code> со словарём даёт пропуск для незнакомого ключа. Если нужно сохранить неизвестные исходные значения, подходит <code>replace</code>. Для расчёта по одной колонке используйте арифметику, <code>map</code> или <code>Series.apply</code>. Для доступа к нескольким колонкам можно использовать <code>apply(axis=1)</code>.</li>
+<li>Базовый retention делит активных данного возраста на размер когорты. Если условие задаёт особое событие старта или когорту первых оплат, сначала определите, кто входит в знаменатель. Дубликаты событий не должны увеличивать число активных.</li>
+<li>Для общего retention по возрасту сложите числители и размеры только наблюдаемых на этом возрасте когорт, затем поделите. Будущая ячейка — <code>NaN</code>, наблюдаемая ячейка без событий — 0.</li>
+<li>Простая оценка LT по дискретной кривой удержания — сумма долей по выбранным наблюдаемым возрастам. Сверяйте диапазон и определение с заданием. Неполные когорты сравнивайте на одинаковом горизонте. Если в условии <code>LTR = LT × ARPU</code> и <code>LTV = LTR − CAC</code>, явно назовите единицы и расчёт CAC.</li>
+</ul>
+</section><section id="notes-4" data-search=""><h3>NumPy</h3>
+<pre><code class="language-python">import numpy as np
+
+a = matched[&quot;watched_min&quot;].to_numpy(dtype=float)
+b = matched[&quot;duration_min&quot;].to_numpy(dtype=float)
+valid = np.isfinite(a) &amp; np.isfinite(b) &amp; (a &gt;= 0) &amp; (b &gt; 0)
+ratio = np.full(a.shape, np.nan, dtype=float)
+np.divide(a, b, where=valid, out=ratio)
+ratio = np.clip(ratio, 0, 1)
+result = np.select(
+    [np.isnan(ratio), ratio &lt; 0.5, ratio &lt; 0.8],
+    [&quot;нет данных&quot;, &quot;низкий&quot;, &quot;средний&quot;],
+    default=&quot;высокий&quot;,
+)
+</code></pre>
+<ul>
+<li><code>np.select</code> берёт первое истинное условие. Проверьте точки на границах. <code>np.where(b &gt; 0, a / b, np.nan)</code> вычислит <code>a / b</code> до выбора ветви, поэтому при нуле возможно предупреждение.</li>
+<li>В двумерном массиве <code>axis=0</code> сворачивает строки, <code>axis=1</code> — столбцы. Чтобы сохранить ось для broadcasting, используйте <code>keepdims=True</code>. <code>reshape</code> сохраняет количество элементов. Обычный срез часто разделяет память с исходным массивом, для независимого изменения делайте <code>.copy()</code>.</li>
+<li>После <code>to_numpy()</code> порядок позиционный. Для расчёта по двум разным таблицам сначала выровняйте индексы. Доля сумм и среднее индивидуальных долей отвечают на разные вопросы. Для пропусков используйте <code>isna()</code>/<code>np.isnan()</code>, для выбора ограниченного целого типа проверяйте диапазон <code>np.iinfo</code>.</li>
+</ul>
+</section><section id="notes-5" data-search=""><h3>GET и JSON</h3>
+<pre><code class="language-python">import requests
+
+response = requests.get(url, params={&quot;q&quot;: &quot;data analysis&quot;, &quot;limit&quot;: 5}, timeout=5)
+response.raise_for_status()
+payload = response.json()
+table = pd.json_normalize(payload[&quot;items&quot;])
+</code></pre>
+<p>В пробниках вместо <code>requests.get</code> используется <code>api.get</code>. На экзамене используйте фактический адрес и формат ответа из условия.</p>
+<ul>
+<li>Сетевой тайм-аут возникает до получения ответа. <code>raise_for_status()</code> проверяет полученный HTTP-статус. Успешный HTTP не гарантирует, что тело — валидный JSON ожидаемой формы.</li>
+<li>Если в ответе вложены <code>data.items</code> или <code>docs</code>, передайте соответствующий список в <code>DataFrame</code> или <code>json_normalize</code>. Вложенное поле <code>meta.genre</code> после нормализации может оказаться одноимённой колонкой.</li>
+<li>При пагинации зафиксируйте, начинается ли счёт страниц с 0 или 1. В первом ответе прочитайте число страниц или следующий курсор. Проверяйте статус каждой страницы и вызывайте <code>concat</code> один раз после сбора.</li>
+<li>Если в условии появляется POST, <code>json=</code> передаёт JSON, <code>data=</code> — форму или строку. GET-параметры передавайте через <code>params=</code>. Токены и пароли не печатайте в вывод.</li>
+</ul></section></section>
+<section class="panel" id="demo-1" data-search=""><h2>Демка 1 — Кинотеатр</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Открыть ноутбук</a></p>
+<p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
+<p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
+<p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
+<section id="demo-1-1" data-search=""><h3>1. Pandas · 12 минут</h3>
+<p>Загрузите события из CSV и пользователей из Excel. Покажите пропуски по колонкам, число полных дубликатов и число строк с невалидной датой. Для аудита даты используйте преобразованный столбец, а не только исходные пропуски.</p>
+<p>Удалите полные дубликаты событий. Оставьте только записи с корректным <code>event_at</code> и положительным <code>amount</code>. Присоедините к ним пользователей слева по <code>user_id</code>, затем отдельно покажите число записей без пары и их <code>event_id</code>. Для следующих задач оставьте совпавшие записи. В <code>monthly</code> посчитайте по календарному месяцу <code>payments</code> (число событий), <code>revenue</code> (сумма) и <code>payers</code> (уникальные пользователи). Сортировка по месяцу.</p>
+<p><strong>Баллы.</strong> 0,5 за загрузку и аудит, 0,5 за очистку, 0,5 за merge и строки без пары, 0,5 за агрегаты.</p>
+</section><section id="demo-1-2" data-search=""><h3>2. Визуализация · 10 минут</h3>
+<p>На одном холсте сделайте два графика. Слева — <code>revenue</code> по месяцам на левой оси Y и <code>payments</code> по тем же месяцам на правой. Справа — тепловая карта числа событий по платформе и дню недели. День недели — число от 0 (понедельник) до 6. Порядок столбцов календарный, отсутствующие комбинации заполните нулями. Подпишите обе оси Y, оси тепловой карты и заголовки.</p>
+<p><strong>Баллы.</strong> 1 за график с двумя шкалами и подписями, 1 за таблицу для тепловой карты и сам график.</p>
+</section><section id="demo-1-3" data-search=""><h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>В справочнике пользователей расшифруйте <code>channel_code</code> через <code>map</code>: <code>A → органика</code>, <code>B → реклама</code>, всё остальное → <code>неизвестно</code>. На очищенных событиях через <code>lambda</code> получите <code>ticket_band</code>: <code>обычный</code> для суммы строго меньше 300, <code>крупный</code> для остальных.</p>
+<p>Когорта — месяц <code>signup_at</code>. Активность — хотя бы одна совпавшая платная запись в соответствующем месяце. Рассчитайте базовый retention для месяцев жизни 0, 1, 2 включительно. Знаменатель — все зарегистрировавшиеся в когорте, даже если у них не было оплаты. Повторные события одного пользователя в одном месяце считаются один раз. Последний наблюдаемый месяц — март 2026. Пропущенный наблюдаемый месяц заполните нулём, будущий оставьте <code>NaN</code>. Покажите доли от 0 до 1.</p>
+<p><strong>Баллы.</strong> 0,5 за map и lambda, 0,5 за возраст когорты, 0,5 за уникальных пользователей и знаменатель, 0,5 за различие между нулём и <code>NaN</code>.</p>
+</section><section id="demo-1-4" data-search=""><h3>4. NumPy · 9 минут</h3>
+<p>Для совпавших платных событий посчитайте <code>completion = watched_min / duration_min</code>. Если длительность пропущена, нулевая или отрицательная, либо просмотр пропущен или отрицателен, результат <code>NaN</code>. Для валидных строк ограничьте долю сверху единицей. Используйте <code>np.divide</code> с маской и <code>out</code>. Через <code>np.select</code> присвойте классы <code>нет данных</code> для <code>NaN</code>, <code>низкий</code> для доли &lt; 0,5, <code>средний</code> для 0,5 ≤ доля &lt; 0,8, <code>высокий</code> для ≥ 0,8.</p>
+<p><strong>Баллы.</strong> 1 за безопасное деление и ограничение, 1 за точные границы классов.</p>
+</section><section id="demo-1-5" data-search=""><h3>5. API · 10 минут</h3>
+<p>Получите события календаря за февраль 2026 через GET с параметрами <code>year</code> и <code>month</code>, тайм-аутом 5 секунд и проверкой HTTP-статуса до вызова <code>json()</code>. Соберите <code>calendar</code> с колонками <code>date</code>, <code>name</code>, <code>kind</code>. Приведите <code>date</code> к типу даты. Посчитайте, сколько совпавших платных событий произошло в даты из <code>calendar</code>. Сравнивайте календарные даты.</p>
+<p><strong>Баллы.</strong> 1 за GET с параметрами, тайм-аутом и проверкой статуса, 1 за таблицу и подсчёт.</p>
+<p><a href="#solution">Открыть разбор после прохождения</a></p></section></section>
+<section class="panel" id="solution" data-search=""><h2>Демка 1 — разбор</h2><p><a href="#demo-1">К условиям</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Ноутбук с данными</a></p>
+<p>Разбор идёт сверху вниз и использует переменные из предыдущих блоков. В отдельной копии ноутбука запустите ячейку подготовки и вставьте блоки кода по порядку. После каждой части сверяйте контрольные числа. Пять блоков соответствуют шкале в условии.</p>
+<section id="solution-1" data-search=""><h3>1. Pandas</h3>
+<p>Дубликаты ищем на исходных строках. Строка <code>bad-date</code> ещё не выглядит как пропуск, поэтому даты проверяем после <code>errors="coerce"</code>. Сначала соединяем слева и считаем строки без пары. Если сразу сделать <code>inner</code>, они пропадут из аудита. <code>validate="m:1"</code> проверяет, что справа один пользователь на ключ.</p>
+<p>Проверка результата по порядку месяцев: январь — 3 оплаты, 650 руб., 2 плательщика. Февраль — 3, 850 руб., 3. Март — 2, 600 руб., 2. Без пары осталась запись № 107.</p>
+<pre><code class="language-python">events = pd.read_csv(csv_file())
+users = pd.read_excel(excel_file(), sheet_name=SHEET)
+
+parsed_dates = pd.to_datetime(events[&quot;event_at&quot;], errors=&quot;coerce&quot;)
+display(events.isna().sum().rename(&quot;missing&quot;))
+display(users.isna().sum().rename(&quot;missing&quot;))
+print(&quot;Полных дубликатов:&quot;, events.duplicated().sum())
+print(&quot;Невалидных дат:&quot;, parsed_dates.isna().sum())
+
+events = events.drop_duplicates().assign(event_at=parsed_dates)
+paid = events.loc[events[&quot;event_at&quot;].notna() &amp; events[&quot;amount&quot;].gt(0)].copy()
+merged = paid.merge(users, on=&quot;user_id&quot;, how=&quot;left&quot;, validate=&quot;m:1&quot;, indicator=True)
+orphans = merged.loc[merged[&quot;_merge&quot;].eq(&quot;left_only&quot;), &quot;event_id&quot;]
+print(&quot;Без пары:&quot;, len(orphans), orphans.tolist())
+matched = merged.loc[merged[&quot;_merge&quot;].eq(&quot;both&quot;)].drop(columns=&quot;_merge&quot;).copy()
+matched[&quot;month&quot;] = matched[&quot;event_at&quot;].dt.to_period(&quot;M&quot;)
+
+monthly = (
+    matched.groupby(&quot;month&quot;)
+    .agg(payments=(&quot;event_id&quot;, &quot;size&quot;), revenue=(&quot;amount&quot;, &quot;sum&quot;),
+         payers=(&quot;user_id&quot;, &quot;nunique&quot;))
+    .sort_index()
+)
+display(monthly)
+</code></pre>
+</section><section id="solution-2" data-search=""><h3>2. Визуализация</h3>
+<p>Для линии обе серии используют одни месяцы. Вторая ось нужна для числа оплат, измеряемого в штуках. Для тепловой карты явно задаём все семь дней недели. Иначе pandas покажет только дни, которые встретились в данных. Сумма всех ячеек карты должна равняться 8.</p>
+<pre><code class="language-python">months = monthly.index.astype(str)
+fig, (ax_revenue, ax_heat) = plt.subplots(1, 2, figsize=(11, 4), layout=&quot;constrained&quot;)
+ax_payments = ax_revenue.twinx()
+line_revenue, = ax_revenue.plot(months, monthly[&quot;revenue&quot;], &quot;o-&quot;, label=&quot;Выручка&quot;)
+line_payments, = ax_payments.plot(
+    months, monthly[&quot;payments&quot;], &quot;s--&quot;, color=&quot;tab:orange&quot;, label=&quot;Оплаты&quot;
+)
+ax_revenue.set(title=&quot;Оплаты по месяцам&quot;, xlabel=&quot;Месяц&quot;, ylabel=&quot;Выручка, руб.&quot;)
+ax_payments.set_ylabel(&quot;Оплаты, шт.&quot;)
+ax_revenue.legend(handles=[line_revenue, line_payments], loc=&quot;best&quot;)
+
+heat = (
+    matched.assign(weekday=matched[&quot;event_at&quot;].dt.dayofweek)
+    .groupby([&quot;platform&quot;, &quot;weekday&quot;]).size().unstack(fill_value=0)
+    .reindex(columns=range(7), fill_value=0)
+)
+sns.heatmap(heat, annot=True, fmt=&quot;d&quot;, cmap=&quot;Blues&quot;, ax=ax_heat)
+ax_heat.set(title=&quot;Число оплат&quot;, xlabel=&quot;День недели (0 = пн)&quot;, ylabel=&quot;Платформа&quot;)
+plt.show()
+</code></pre>
+</section><section id="solution-3" data-search=""><h3>3. Map, lambda и когорты</h3>
+<p>Размер когорты берём из справочника регистраций. Поэтому пользователь без единой оплаты всё равно входит в знаменатель. В этих данных февральская когорта состоит из трёх человек, хотя в феврале отметились только двое. Возраст считаем разностью номеров календарных месяцев, чтобы переход года не ломал расчёт.</p>
+<p>Ожидаемая таблица для возрастов 0, 1, 2:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table>
+<thead>
+<tr>
+<th scope="col">Когорта</th>
+<th style="text-align: right;">Размер</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-01</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">0,5</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">NaN</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NaN</td>
+<td style="text-align: right;">NaN</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">users[&quot;channel&quot;] = users[&quot;channel_code&quot;].map({&quot;A&quot;: &quot;органика&quot;, &quot;B&quot;: &quot;реклама&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;ticket_band&quot;] = matched[&quot;amount&quot;].map(lambda x: &quot;обычный&quot; if x &lt; 300 else &quot;крупный&quot;)
+users[&quot;cohort&quot;] = pd.to_datetime(users[&quot;signup_at&quot;]).dt.to_period(&quot;M&quot;)
+cohort_size = users.groupby(&quot;cohort&quot;)[&quot;user_id&quot;].nunique().sort_index()
+activity = matched[[&quot;user_id&quot;, &quot;month&quot;]].merge(
+    users[[&quot;user_id&quot;, &quot;cohort&quot;]], on=&quot;user_id&quot;, validate=&quot;m:1&quot;
+)
+cutoff = pd.Period(&quot;2026-03&quot;, freq=&quot;M&quot;)
+activity[&quot;age&quot;] = (
+    12 * (activity[&quot;month&quot;].dt.year - activity[&quot;cohort&quot;].dt.year)
+    + activity[&quot;month&quot;].dt.month - activity[&quot;cohort&quot;].dt.month
+)
+active = (
+    activity.loc[activity[&quot;age&quot;].between(0, 2) &amp; activity[&quot;month&quot;].le(cutoff)]
+    .groupby([&quot;cohort&quot;, &quot;age&quot;])[&quot;user_id&quot;].nunique()
+    .unstack(fill_value=0)
+    .reindex(index=cohort_size.index, columns=range(3), fill_value=0)
+)
+retention = active.div(cohort_size, axis=0)
+for age in retention.columns:
+    retention.loc[retention.index + age &gt; cutoff, age] = np.nan
+
+display(users[[&quot;user_id&quot;, &quot;channel&quot;]])
+display(matched[[&quot;event_id&quot;, &quot;ticket_band&quot;]])
+display(retention.assign(cohort_size=cohort_size))
+</code></pre>
+</section><section id="solution-4" data-search=""><h3>4. NumPy</h3>
+<p>Начальный массив заполнен <code>NaN</code>. <code>np.divide</code> пишет только туда, где маска истинна. Невалидная длительность остаётся пропуском. Доля 1,1 у записи 104 становится 1, нулевая длительность у записи 105 даёт <code>нет данных</code>. Граница 0,5 попадает в средний класс, 0,8 — в высокий.</p>
+<pre><code class="language-python">watched = matched[&quot;watched_min&quot;].to_numpy(dtype=float)
+duration = matched[&quot;duration_min&quot;].to_numpy(dtype=float)
+valid = np.isfinite(watched) &amp; np.isfinite(duration) &amp; (watched &gt;= 0) &amp; (duration &gt; 0)
+
+completion = np.full(watched.shape, np.nan, dtype=float)
+np.divide(watched, duration, out=completion, where=valid)
+completion = np.clip(completion, 0, 1)
+matched[&quot;completion&quot;] = completion
+matched[&quot;completion_class&quot;] = np.select(
+    [np.isnan(completion), completion &lt; 0.5, completion &lt; 0.8],
+    [&quot;нет данных&quot;, &quot;низкий&quot;, &quot;средний&quot;],
+    default=&quot;высокий&quot;,
+)
+display(matched[[&quot;event_id&quot;, &quot;completion&quot;, &quot;completion_class&quot;]])
+</code></pre>
+</section><section id="solution-5" data-search=""><h3>5. API</h3>
+<p>Параметры передаются словарём, тайм-аут задан отдельно. До разбора JSON вызываем <code>raise_for_status()</code>. Список записей лежит в <code>data.days</code>. Из двух дат календаря только 5 февраля совпадает с оплатой. Итог — 1 событие. Этот приём подсчитывает события, а не число совпавших дат.</p>
+<pre><code class="language-python">response = api.get(API_URL, params={&quot;year&quot;: 2026, &quot;month&quot;: 2}, timeout=5)
+response.raise_for_status()
+calendar = pd.DataFrame(response.json()[&quot;data&quot;][&quot;days&quot;])[[&quot;date&quot;, &quot;name&quot;, &quot;kind&quot;]]
+calendar[&quot;date&quot;] = pd.to_datetime(calendar[&quot;date&quot;])
+
+is_event_day = matched[&quot;event_at&quot;].dt.normalize().isin(calendar[&quot;date&quot;])
+event_day_payments = int(is_event_day.sum())
+display(calendar)
+print(&quot;Оплат в даты из календаря:&quot;, event_day_payments)
+</code></pre>
+</section><section id="solution-6" data-search=""><h3>Проверка после перезапуска</h3>
+<p>Сначала запустите ноутбук с чистого ядра, затем проверьте, что видны аудит, три месяца витрины, оба графика, матрица retention, доли просмотра и таблица календаря. Если таблица получилась другой, начните со строки № 107 и количества записей после очистки. У пользователя 1 в январе две оплаты, но в числителе retention он один.</p></section></section>
+<section class="panel" id="demo-2" data-search=""><h2>Демка 2 — Фитнес-клуб</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Открыть ноутбук</a></p>
+<p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
+<p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
+<p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
+<section id="demo-2-1" data-search=""><h3>1. Pandas · 12 минут</h3>
+<p>Загрузите <code>visits</code> и <code>members</code>. Покажите пропуски, число повторных строк и число дат, которые не парсятся. Удалите полные дубликаты, записи с плохим временем и отрицательной стоимостью. Положительные и нулевые суммы оставьте. Из оставшегося выделите визиты <code>done</code>. Присоедините к ним справочник по <code>member_id</code> и отдельно покажите визиты без участника. Дальше используйте только совпавшие визиты. Для каждого месяца и города посчитайте число визитов, уникальных участников и среднюю стоимость визита.</p>
+<p><strong>Баллы.</strong> Аудит, очистка, merge, расчёт витрины по 0,5.</p>
+</section><section id="demo-2-2" data-search=""><h3>2. Визуализация · 10 минут</h3>
+<p>Постройте два графика на одном холсте. Слева покажите общее число завершённых визитов и среднюю стоимость визита по месяцам на разных осях Y. Общее среднее считайте по строкам визитов. Справа покажите тепловую карту среднего чека по городу и месяцу. Для пустого сочетания оставьте пустую ячейку. Подпишите шкалы и месяцы.</p>
+<p><strong>Баллы.</strong> 1 за график с двумя шкалами, 1 за тепловую карту.</p>
+</section><section id="demo-2-3" data-search=""><h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Расшифруйте планы <code>B → базовый</code>, <code>P → премиум</code>, незнакомые значения → <code>неизвестно</code>. Через <code>lambda</code> пометьте совпавший визит как <code>бесплатный</code> при нулевой стоимости, иначе как <code>платный</code>. Когорта определяется по <code>joined_at</code>, активность — по завершённому валидному визиту. Постройте базовый retention для возраста 0–2 от всех участников соответствующей когорты. Май 2026 — последний наблюдаемый месяц. Участник с несколькими визитами в мае считается один раз. Выведите также размер каждой когорты.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за возраст и размер когорт, 1 за retention и границу наблюдения.</p>
+</section><section id="demo-2-4" data-search=""><h3>4. NumPy · 9 минут</h3>
+<p>Посчитайте долю занятия <code>completed_min / planned_min</code> для совпавших визитов. Пропуск, отрицательное выполненное время или неположительный план дают <code>NaN</code>. Отдельно через <code>np.select</code> определите <code>нет данных</code>, <code>мало</code> для &lt; 0,5, <code>почти</code> для 0,5 ≤ доля &lt; 1, <code>план или выше</code> для ≥ 1. Сохраните долю выше 1 для аудита. Выведите количество в каждом классе.</p>
+<p><strong>Баллы.</strong> 1 за деление, 1 за классы и их частоты.</p>
+</section><section id="demo-2-5" data-search=""><h3>5. API · 10 минут</h3>
+<p>Сделайте GET расписания для города Казань с параметрами <code>city="Казань"</code> и <code>limit=2</code>, тайм-аутом 5 секунд. Проверьте статус HTTP. Разверните <code>items</code> в датафрейм с колонками <code>class_id</code>, <code>title</code>, <code>coach_name</code>. Отсортируйте по <code>class_id</code>.</p>
+<p><strong>Баллы.</strong> 1 за запрос и статус, 1 за разворот вложенного поля.</p></section></section>
+<section class="panel" id="demo-3" data-search=""><h2>Демка 3 — Доставка</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Открыть ноутбук</a></p>
+<p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
+<p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
+<p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
+<section id="demo-3-1" data-search=""><h3>1. Pandas · 12 минут</h3>
+<p>Загрузите заказы и справочник клиентов. Покажите число полных повторов и число ошибочных <code>ordered_at</code>. Для каждого <code>order_id</code> оставьте самую позднюю версию по <code>snapshot_at</code>, затем фильтруйте: <code>paid</code>, положительная выручка и корректная дата заказа не позднее 31 января 2026. Версия отмены заменяет версию оплаты. Присоедините справочник, покажите число заказов без клиента и число заказов, сделанных до регистрации клиента. Уберите обе группы. Витрина по месяцу и коду региона: число заказов, число клиентов и выручка.</p>
+<p><strong>Баллы.</strong> Аудит 0,5, выбор версии и фильтрация 0,5, соединение и исключения 0,5, витрина 0,5.</p>
+</section><section id="demo-3-2" data-search=""><h3>2. Визуализация · 10 минут</h3>
+<p>Слева на одном холсте нарисуйте общую выручку и долю повторных клиентов по месяцам на двух осях. Повторным считается клиент с валидным заказом в более раннем календарном месяце. Знаменатель — уникальные клиенты текущего месяца. Справа — тепловая карта числа заказов «исходный код региона × месяц» в календарном порядке. Заполните пустые сочетания нулём. Подпишите, где доля, а где рубли.</p>
+<p><strong>Баллы.</strong> 1 за долю и график, 1 за тепловую карту.</p>
+</section><section id="demo-3-3" data-search=""><h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Расшифруйте <code>O → органика</code>, <code>P → платный</code>, остальное → <code>неизвестно</code>. Через <code>lambda</code> задайте признак высокого чека <code>revenue &gt;= 250</code>. Постройте базовый и цепной retention по месяцу регистрации для возрастов 0–2 срезом на январь 2026. Базовый знаменатель — все регистрации когорты. Цепной для возраста k ≥ 1 — отношение агрегированных чисел активных в k и k−1. Если в предыдущем месяце активных нет, цепной retention не определён. В возрасте 0 цепное значение пустое. В будущем после среза оставьте пропуски в обеих матрицах.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за переход между годами, 1 за две корректные матрицы.</p>
+</section><section id="demo-3-4" data-search=""><h3>4. NumPy · 9 минут</h3>
+<p>Посчитайте <code>delay_ratio = elapsed_min / promised_min</code> безопасным векторным делением. При <code>promised_min &lt;= 0</code>, пропуске любого входа или отрицательном <code>elapsed_min</code> верните <code>NaN</code>. Через <code>np.select</code> получите <code>нет данных</code>, <code>вовремя</code> для ≤ 1, <code>небольшая задержка</code> для 1 &lt; доля ≤ 1,5, <code>большая задержка</code> для &gt; 1,5. Для каждого региона покажите долю больших задержек среди заказов с определённым коэффициентом.</p>
+<p><strong>Баллы.</strong> 1 за деление, 0,5 за классы, 0,5 за верный знаменатель доли.</p>
+</section><section id="demo-3-5" data-search=""><h3>5. API · 10 минут</h3>
+<p>Запросите тарифы зон с <code>active=1</code>. Начните со страницы 1, общее число страниц берите из <code>pages</code> первого ответа. Проверьте статус каждой страницы и установите тайм-аут. Нормализуйте <code>items</code> до колонок <code>zone_id</code>, <code>region_code</code>, <code>fee</code>. Присоедините тариф к витрине по коду региона слева и перечислите коды, для которых тарифа нет.</p>
+<p><strong>Баллы.</strong> 1 за получение всех страниц, 1 за нормализацию, соединение и список кодов без пары.</p></section></section>
+<section class="panel" id="demo-4" data-search=""><h2>Демка 4 — Стриминг</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Открыть ноутбук</a></p>
+<p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
+<p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
+<p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
+<section id="demo-4-1" data-search=""><h3>1. Pandas · 12 минут</h3>
+<p>Загрузите просмотры и справочник профилей. Для просмотров выведите число исходных строк, число полных повторов и число невалидных <code>viewed_at</code> в исходном CSV. Выберите последнюю версию каждого <code>view_id</code> по <code>revision_at</code>. Отбросьте удалённые записи, некорректные даты и даты после 31 января 2026. Присоедините профили с проверкой <code>m:1</code>. Покажите строки без профиля и просмотры до его активации, затем исключите их из аналитики. Для месячной витрины посчитайте число событий, число уникальных профилей и минуты просмотра. Всё отрицательное или пропущенное в минутах даёт 0 только для суммы. События с такими минутами всё равно входят в число событий и активных профилей.</p>
+<p><strong>Баллы.</strong> 0,5 за аудит, 0,5 за версии и даты, 0,5 за join с проверкой и исключения, 0,5 за витрину.</p>
+</section><section id="demo-4-2" data-search=""><h3>2. Визуализация · 10 минут</h3>
+<p>Постройте общий холст. Слева покажите минуты просмотра и число активных профилей по месяцам на двух осях Y. Справа — тепловая карта долей уникальных активных профилей по платформам для каждого месяца. Платформа берётся из справочника, пустые коды и неизвестные категории соберите в <code>неизвестно</code>. Словарь <code>W → Web</code>, <code>I → iOS</code>, <code>A → Android</code>. В каждом наблюдаемом месяце доли по платформам должны давать 1. Покажите значения в процентах.</p>
+<p><strong>Баллы.</strong> 1 за двойную шкалу, 1 за тепловую карту долей с верным знаменателем и подписями.</p>
+</section><section id="demo-4-3" data-search=""><h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Через <code>map</code> расшифруйте коды платформ и планы <code>B → базовый</code>, <code>P → премиум</code>, неизвестные → <code>неизвестно</code>. Через <code>lambda</code> пометьте валидное по дате событие как <code>длинное</code> при <code>watched_min &gt;= 30</code>, как <code>короткое</code> при 0 ≤ <code>watched_min</code> &lt; 30, иначе как <code>нет данных</code>.</p>
+<p>Нужны базовый retention по когортам активации и площадкам для возрастов 0–2, а затем общий retention по возрастам. Общий retention — сумма активных, делённая на сумму размеров только тех когорт, которые успели прожить соответствующий возраст. Активность задаётся наличием события после очистки в задаче 1, независимо от длительности. Если возраст ещё не наступил, оставьте <code>NaN</code>. Не усредняйте проценты когорт с равным весом.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за возраст и размеры когорт, 0,5 за таблицу по когортам, 0,5 за взвешенную итоговую строку.</p>
+</section><section id="demo-4-4" data-search=""><h3>4. NumPy · 9 минут</h3>
+<p>Рассчитайте долю просмотра на уровне события. Невалидны NaN во входах, отрицательные минуты и длительность ≤ 0. Минуты выше длительности ограничьте длительностью. Используйте векторные операции и безопасное деление. Через <code>np.select</code> пометьте <code>нет данных</code>, <code>до половины</code> для &lt; 0,5, <code>половина и больше</code> для 0,5 ≤ доля &lt; 0,9, <code>почти полностью</code> для ≥ 0,9. Для каждой платформы рассчитайте взвешенную долю как отношение суммы ограниченных минут к сумме длительностей только валидных событий. Выведите число валидных событий рядом.</p>
+<p><strong>Баллы.</strong> 1 за безопасное деление и ограничение, 0,5 за классификацию, 0,5 за взвешенную долю.</p>
+</section><section id="demo-4-5" data-search=""><h3>5. API · 10 минут</h3>
+<p>Скачайте каталог в режиме упражнения. Параметр <code>market="ru"</code>, страницы с 1 по <code>pages</code> из первого ответа, тайм-аут и проверка статуса на каждой странице. В каталоге возможны повторы <code>title_id</code> между страницами, оставьте запись со свежим <code>updated_at</code>. Разверните жанр из <code>meta.genre</code>, обогатите просмотры слева и покажите число событий без жанра. Контроль ошибки: отдельно вызовите страницу 3 и перехватите <code>requests.HTTPError</code>, не пытаясь читать её тело как каталог. Рабочая витрина должна сохраниться.</p>
+<p><strong>Баллы.</strong> 0,5 за запрос и страницы, 0,5 за нормализацию и свежую версию, 0,5 за обогащение и подсчёт, 0,5 за обработку 503.</p></section></section>
+<section class="panel" id="extras" data-search=""><h2>Запасные задачи</h2><p><a href="#guide">К пробникам</a> · <a href="#notes">Экзамен — шпаргалка</a></p>
+<p>Варианты для короткой тренировки на данных демки. У каждого задания есть способ проверить себя. Они дополняют пробники, поэтому их баллы не входят в 10 баллов каждого варианта.</p>
+<section id="extras-1" data-search=""><h3>Те же темы, другие формулировки</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table>
+<thead>
+<tr>
+<th scope="col">Тема</th>
+<th scope="col">Упражнение</th>
+<th scope="col">Как себя проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anti-join</td>
+<td>В «Кинотеатре» найдите зарегистрированных без валидной оплаты, затем поменяйте сторону поиска и найдите оплаты без регистрации.</td>
+<td>В первом результате уникальные пользователи, во втором — записи оплат.</td>
+</tr>
+<tr>
+<td>Повторы ключей</td>
+<td>В «Доставку» добавьте второй профиль с тем же ID клиента. Попробуйте соединить данные и объясните, что проверяет <code>validate="m:1"</code>.</td>
+<td>Соединение с проверкой сигнализирует о повторе. Без проверки число строк может вырасти.</td>
+</tr>
+<tr>
+<td>Приоритет версии</td>
+<td>Для заказа 307 примените фильтр статуса до и после выбора версии. Покажите разницу и обоснуйте правильный порядок.</td>
+<td>Заказ с последней отменой исчезает из оплаченных.</td>
+</tr>
+<tr>
+<td>Сводная таблица</td>
+<td>На данных «Доставки» постройте выручку по месяцу и региону, добавьте сумму по строкам и столбцам.</td>
+<td>Общий итог совпадает с суммой очищенной выручки.</td>
+</tr>
+<tr>
+<td>День недели × час</td>
+<td>В «Стриминге» соберите матрицу количества просмотров по дню недели и часу. Разверните шкалу часов от 0 до 23, даже если исходные даты без времени.</td>
+<td>Наблюдения без времени после чтения попадут в 0 часов. Сумма матрицы равна числу очищенных событий.</td>
+</tr>
+<tr>
+<td>Две шкалы</td>
+<td>Поменяйте на графике «Кинотеатра» число оплат на средний чек по месяцу.</td>
+<td>Подпись правой оси в рублях. Средний чек равен выручке, делённой на число оплат.</td>
+</tr>
+<tr>
+<td>Map и пропуски</td>
+<td>В «Фитнес-клубе» покажите отдельными списками неизвестные коды и пустые значения планов до заполнения.</td>
+<td>Неизвестный код и исходный пропуск можно различить.</td>
+</tr>
+<tr>
+<td>Cohort size</td>
+<td>В «Кинотеатре» пересчитайте retention со знаменателем из числа плательщиков в месяце 0, затем объясните, на какой вопрос отвечает каждая версия.</td>
+<td>Когорта без платежей не должна ошибочно давать 0/0 как 0.</td>
+</tr>
+<tr>
+<td>Взвешенные доли</td>
+<td>В «Стриминге» сравните средний досмотр по событиям и отношение сумм. Подберите две строки с разным временем, чтобы показать, почему ответы могут различаться.</td>
+<td>Учитывайте только строки с валидной длительностью и просмотрами.</td>
+</tr>
+<tr>
+<td>Границы интервалов</td>
+<td>Прогоните классификатор из первой демки на <code>[NaN, 0, 0.4999, 0.5, 0.7999, 0.8, 1]</code>.</td>
+<td>Проверьте, что <code>0.5</code> идёт в средний класс, <code>0.8</code> — в высокий.</td>
+</tr>
+<tr>
+<td>Пагинация</td>
+<td>В «Стриминге» поменяйте порядок объединения страниц каталога. Убедитесь, что свежая версия жанра всё равно побеждает.</td>
+<td>Дедупликация зависит от <code>updated_at</code>, а не от порядка страниц.</td>
+</tr>
+<tr>
+<td>Ответ с ошибкой</td>
+<td>Сделайте запрос по правильному адресу с ошибочным набором параметров, обработайте ошибку и выведите статус.</td>
+<td>У учебного API статус 400. Корректная таблица из успешного запроса остаётся доступной.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="extras-2" data-search=""><h3>Дополнительные темы из практики курса</h3>
+<p>Упражнения ниже встречались в материалах недель 1–5. В объявлении их прямо не назвали.</p>
+<ul>
+<li><strong>Pandas.</strong> Отфильтруйте комментарии по регулярному выражению. Составьте последовательность оплат через сортировку и <code>cumcount()</code>. Посчитайте долю оплаты в выручке пользователя через <code>transform</code>. Соберите две месячные витрины через <code>concat(axis=1)</code> и сверьте выравнивание по месяцу.</li>
+<li><strong>Визуализация.</strong> Покажите распределение чеков через boxplot, отдельно для городов. Сравните с гистограммой. Постройте столбцы по времени дня с <code>countplot</code> и тепловую карту корреляций числовых полей. Для самостоятельного повторения Plotly есть тренажёр второй недели.</li>
+<li><strong>Когорты.</strong> По своей матрице удержания посчитайте LT на общем для когорт горизонте. При заданных ARPU и CAC получите LTR и LTV. Сравните активных пользователей по дням, неделям и месяцам. В каждой метрике считайте уникальные ID внутри её окна.</li>
+<li><strong>NumPy.</strong> Сгенерируйте матрицу 3×4. Нормируйте строки на их суммы с <code>keepdims=True</code> и отдельно проверьте строку из нулей. На примерах покажите изменение исходных данных через срез и через его копию. Подберите тип для чисел 0–10 000 и проверьте диапазон до преобразования.</li>
+<li><strong>API.</strong> Нормализуйте ответ с двумя вложенными уровнями. Разберите простую HTML-таблицу и XML через инструменты из лонгрида 5. Проверьте полноту двухмесячного отчёта, а затем составьте расписание запуска. Упражнения на SQL, Git, cron и Telegram в общей тренировке вторичны. Сначала отработайте GET, параметры, проверку статуса и JSON.</li>
+</ul></section></section>
+</div>
+</main>
+<footer><div class="wrap"><a href="#top">К началу страницы</a><a href="https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip">Скачать комплект ZIP</a></div></footer>
+<script>
+const normalize = text => text.toLowerCase().replaceAll('ё', 'е');
+const terms = text => normalize(text).match(/[\p{L}\p{N}_]+/gu) || [];
+const items = [...document.querySelectorAll('[data-search]')].map(node => {
+  const title = node.querySelector('summary, h2, h3').textContent.trim();
+  const body = node.querySelector('[data-answer], p')?.textContent.trim() || '';
+  const text = node.matches('details')
+    ? node.textContent
+    : [...node.children].filter(child => !child.matches('[data-search]')).map(child => child.textContent).join(' ');
+  return {
+    id: node.id, title, body,
+    keys: normalize(title + ' ' + node.dataset.search),
+    text: normalize(text),
+    bonus: node.matches('details') ? 3 : 0
+  };
+});
+const input = document.querySelector('#query');
+const results = document.querySelector('#results');
+const hits = document.querySelector('#hits');
+const status = document.querySelector('#status');
+const stop = new Set(['как', 'что', 'это', 'или', 'для', 'через', 'такое', 'можно', 'сделать', 'посчитать', 'найти']);
+function render() {
+  const query = terms(input.value).filter(word => !stop.has(word) && word.length > 1);
+  const words = [...new Set(query)];
+  results.hidden = !input.value.trim();
+  hits.replaceChildren();
+  if (results.hidden) return;
+  const ranked = items.map(item => {
+    const score = words.map(word => item.keys.includes(word) ? 5 : item.text.includes(word) ? 1 : 0);
+    return {item, score, total: score.reduce((sum, value) => sum + value, 0) + item.bonus};
+  }).filter(match => match.score.some(Boolean))
+    .sort((a, b) => b.score.filter(Boolean).length - a.score.filter(Boolean).length || b.total - a.total)
+    .slice(0, 8);
+  status.textContent = ranked.length ? 'Показано результатов: ' + ranked.length : 'Совпадений нет. Попробуйте название темы или функции, например groupby.';
+  for (const {item} of ranked) {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + item.id;
+    link.textContent = item.title;
+    li.append(link);
+    if (item.body) {
+      const excerpt = document.createElement('p');
+      excerpt.textContent = item.body.length > 265 ? item.body.slice(0, 262).trimEnd() + '…' : item.body;
+      li.append(excerpt);
+    }
+    hits.append(li);
+  }
+}
+function openTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+input.addEventListener('input', render);
+input.addEventListener('search', render);
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && hits.firstElementChild) {
+    event.preventDefault();
+    hits.querySelector('a').focus();
+    results.scrollIntoView({block:'nearest'});
+  }
+  if (event.key === 'Escape') {
+    input.value = '';
+    render();
+  }
+});
+document.querySelectorAll('.sample button').forEach(button => button.addEventListener('click', () => {
+  input.value = button.textContent;
+  render();
+  results.scrollIntoView({block:'nearest'});
+  hits.querySelector('a')?.focus({preventScroll:true});
+}));
+window.addEventListener('hashchange', openTarget);
+document.querySelectorAll('a[href^="#faq-"]').forEach(link => link.addEventListener('click', () => {
+  const target = document.getElementById(link.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}));
+openTarget();
+document.querySelector('.search').hidden = false;
+</script>
+</body>
+</html>
