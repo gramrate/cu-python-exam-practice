@@ -105,8 +105,7 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
 .result-item p { max-width:85ch; margin:0; }
 .result-code { border:0; max-width:85ch; }
 .result-code summary { color:var(--blue); font-size:.91rem; padding:.5rem 0; }
-.copy-code,#search-more { color:var(--blue); background:var(--white); border:1px solid #7396b5; border-radius:.35rem; padding:.4rem .7rem; min-height:44px; font:inherit; cursor:pointer; }
-.copy-notice { margin-inline:.5rem; color:var(--muted); }
+#search-more { color:var(--blue); background:var(--white); border:1px solid #7396b5; border-radius:.35rem; padding:.4rem .7rem; min-height:44px; font:inherit; cursor:pointer; }
 .start-links,.reference-topics { display:flex; flex-wrap:wrap; gap:.35rem 1rem; margin:.5rem 0 .85rem; }
 .start-links a,.reference-topics a { display:inline-flex; min-height:44px; align-items:center; font-weight:650; }
 .start-links a:first-child { padding:.3rem .85rem; color:white; background:var(--blue); border-radius:.35rem; }
@@ -131,6 +130,66 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
   .search-controls select { min-height:44px; }
   .ref-entry dl { display:block; }
   .ref-entry dd { margin:.2rem 0 .55rem; }
+}
+.code-panel {
+  background:#12233c;
+  border:1px solid #45617d;
+  border-radius:.55rem;
+  color:#e9f0f9;
+  margin:1.05rem 0;
+  min-width:0;
+}
+.code-toolbar {
+  align-items:center;
+  background:#1b3350;
+  border-bottom:1px solid #45617d;
+  border-radius:.5rem .5rem 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem .7rem;
+  justify-content:space-between;
+  padding:.25rem .7rem;
+}
+.code-language { color:#bcd3ec; font-size:.84rem; font-weight:700; }
+.code-actions { display:flex; flex-wrap:wrap; gap:.3rem; }
+.code-actions button {
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:.3rem;
+  color:#e9f0f9;
+  cursor:pointer;
+  font:inherit;
+  font-size:.85rem;
+  min-height:44px;
+  padding:.25rem .5rem;
+}
+.code-actions button:hover,.code-actions [aria-pressed="true"] { background:#294866; border-color:#6a89a7; }
+.code-panel pre {
+  background:transparent;
+  border-radius:0 0 .5rem .5rem;
+  line-height:1.55;
+  margin:0;
+  overflow:auto;
+  padding:.85rem clamp(.7rem,2vw,1.15rem);
+  tab-size:4;
+}
+.code-panel pre code { font-size:.9rem; }
+.code-panel pre.is-wrapped { white-space:pre-wrap; overflow-wrap:anywhere; }
+.code-panel :focus-visible { outline:2px solid #ffde83; outline-offset:-3px; }
+.code-panel ::selection { color:#12233c; background:#ffde83; }
+.copy-notice { display:block; font-size:.82rem; padding:0 .8rem .55rem; }
+.copy-notice:empty { display:none; }
+.token.comment { color:#a0b7cd; }
+.token.keyword,.token.boolean { color:#e6bcff; }
+.token.string { color:#a6e4b7; }
+.token.number,.token.constant { color:#ffcf80; }
+.token.function,.token.builtin,.token.class-name { color:#9bdcff; }
+.token.operator,.token.punctuation { color:#c0d0e2; }
+.token.decorator,.token.symbol { color:#ffbdb2; }
+@media print {
+  .code-toolbar,.copy-notice { display:none; }
+  .code-panel { border-color:#aab7c6; }
+  .code-panel pre,.code-panel code,.code-panel .token { color:#172a43; background:white; }
 }
 </style>
 </head>
@@ -1917,5 +1976,6 @@ print("Оплат в даты из календаря:", event_day_payments)
 </div>
 </main>
 <footer><div class="wrap"><a href="#top">К началу страницы</a><a href="https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip">Скачать комплект ZIP</a></div></footer>
+<script src="prism-python.js" data-manual defer></script>
 <script src="search.js" defer></script></body>
 </html>

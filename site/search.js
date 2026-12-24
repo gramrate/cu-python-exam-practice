@@ -147,35 +147,88 @@ function excerpt(item, query) {
   return text.length > 310 ? text.slice(0, 306).trimEnd() + '…' : text;
 }
 
-function codePreview(item) {
-  const sample = make('details', '', 'result-code');
-  const code = make('code', item.code.textContent);
-  const pre = make('pre');
-  pre.append(code);
-  const copy = make('button', 'Копировать код', 'copy-code');
-  copy.type = 'button';
+const codeObserver = window.Prism && 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        window.Prism.highlightElement(target);
+        codeObserver.unobserve(target);
+      }
+    }, {rootMargin:'160px'})
+  : null;
+
+let codeNumber = 0;
+
+function codeBlock(pre) {
+  const code = pre.querySelector('code');
+  const source = code.textContent;
+  const panel = make('div', '', 'code-panel');
+  const toolbar = make('div', '', 'code-toolbar');
+  const actions = make('div', '', 'code-actions');
   const notice = make('span', '', 'copy-notice');
   notice.setAttribute('role', 'status');
+  const label = make('span', 'Python', 'code-language');
+  const wrap = make('button', 'Перенос строк', 'code-wrap');
+  const copy = make('button', 'Копировать', 'copy-code');
+  copy.type = wrap.type = 'button';
+  copy.setAttribute('aria-label', 'Копировать код Python');
+  const id = 'code-block-' + ++codeNumber;
+  pre.id = id;
+  pre.tabIndex = 0;
+  pre.setAttribute('role', 'region');
+  pre.setAttribute('aria-label', 'Код Python');
+  wrap.setAttribute('aria-controls', id);
+
+  function setWrap(enabled) {
+    pre.classList.toggle('is-wrapped', enabled);
+    wrap.setAttribute('aria-pressed', String(enabled));
+  }
+
+  setWrap(matchMedia('(max-width: 600px)').matches);
+  wrap.addEventListener('click', () => setWrap(!pre.classList.contains('is-wrapped')));
   copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(code.textContent);
+      await navigator.clipboard.writeText(source);
       notice.textContent = 'Скопировано';
     } catch {
+      const selection = window.getSelection();
+      if (!selection) {
+        notice.textContent = 'Выдели код вручную для копирования.';
+        return;
+      }
       const range = document.createRange();
       range.selectNodeContents(code);
-      const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
       notice.textContent = 'Код выделен. Нажми Ctrl+C или ⌘C.';
     }
   });
-  sample.append(make('summary', 'Пример кода'), copy, notice, pre);
+  actions.append(wrap, copy);
+  toolbar.append(label, actions);
+  pre.replaceWith(panel);
+  panel.append(toolbar, pre, notice);
+  if (codeObserver) {
+    codeObserver.observe(code);
+  } else {
+    window.Prism?.highlightElement(code);
+  }
+  return panel;
+}
+
+function codePreview(item) {
+  const sample = make('details', '', 'result-code');
+  const code = make('code', item.code.textContent, 'language-python');
+  const pre = make('pre');
+  pre.append(code);
+  sample.append(make('summary', 'Пример кода'), pre);
+  codeBlock(pre);
   return sample;
 }
 
 function render() {
   const query = input.value.trim();
   results.hidden = !query;
+  hits.querySelectorAll('pre code').forEach(code => codeObserver?.unobserve(code));
   hits.replaceChildren();
   more.hidden = true;
   if (!query) {
@@ -261,6 +314,8 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('hashchange', () => reveal(location.hash)?.scrollIntoView());
 requestAnimationFrame(() => reveal(location.hash)?.scrollIntoView());
+getIndex();
+document.querySelectorAll('pre > code.language-python').forEach(code => codeBlock(code.parentElement));
 input.value = new URLSearchParams(location.search).get('q')?.slice(0, 160) || '';
 document.querySelector('.search').hidden = false;
 render();
