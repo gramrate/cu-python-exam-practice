@@ -7,7 +7,7 @@
 <meta name="description" content="Шпаргалка, ответы на вопросы и четыре пробника по Python для анализа данных.">
 <title>Экзамен по Python для анализа данных</title>
 <style>
-:root { color-scheme: light; --paper:#f8f6ef; --ink:#192a42; --blue:#174e83; --muted:#4e5e70; --rule:#cfdae3; --white:#fffdf8; --navy:#12233c; --yellow:#ffde83; }
+:root { color-scheme: light; --paper:#f2f5f8; --ink:#192a42; --blue:#174e83; --muted:#4e5e70; --rule:#cfdae3; --white:#ffffff; --navy:#12233c; --yellow:#ffde83; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
 ::selection { color:var(--navy); background:var(--yellow); }
@@ -23,9 +23,9 @@ a:hover { text-decoration-thickness:2px; }
 .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1.5rem; border-bottom:1px solid #466079; padding-block:.4rem; }
 .top a { color:#e4edf7; display:inline-flex; align-items:center; min-height:44px; }
 .brand { font-weight:700; text-decoration:none; }
-.hero-main { padding:clamp(2rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem); display:grid; grid-template-columns:minmax(0, 1fr) minmax(12rem, 24rem); align-items:center; gap:clamp(2rem,6vw,6rem); }
+.hero-main { padding:clamp(1.6rem,4vw,2.7rem) 0; }
 h1,h2,h3,h4 { line-height:1.15; text-wrap:balance; }
-h1 { margin:0; font:700 clamp(2.6rem,6vw,5.3rem)/.99 Georgia,serif; letter-spacing:-.04em; }
+h1 { margin:0; font:700 clamp(2.4rem,5vw,4rem)/.99 Georgia,serif; letter-spacing:-.04em; }
 h1 span { color:var(--yellow); }
 .hero p { color:#d5e0ee; max-width:55ch; font-size:clamp(1rem,2vw,1.2rem); margin:1.3rem 0 1.6rem; }
 .search { max-width:38rem; }
@@ -94,6 +94,8 @@ footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:
   .hero h1 span,.hero p { color:inherit; }
   pre { white-space:pre-wrap; }
 }
+.top-links { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; }
+.top-links a:first-child { color:var(--yellow); }
 </style>
 </head>
 <body id="top">
@@ -102,11 +104,11 @@ footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:
 <div class="wrap">
 <nav class="top" aria-label="Быстрые ссылки">
 <a class="brand" href="#top">Python для анализа данных</a>
-<a href="https://github.com/gramrate/cu-python-exam-practice">Материалы на GitHub</a>
+<div class="top-links"><a href="reference.html">Справочник Python</a><a href="https://github.com/gramrate/cu-python-exam-practice">Материалы на GitHub</a></div>
 </nav>
 <div class="hero-main">
 <div>
-<h1>Подготовка<br>к <span>экзамену</span></h1>
+<h1>Подготовка к <span>экзамену</span></h1>
 <p>Шпаргалка по неделям 1–5, четыре пробника по 60 минут и полный разбор первого.</p>
 <div class="search" role="search" hidden>
 <label for="query">Поиск по ответам и конспекту</label>
@@ -119,15 +121,6 @@ footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:
 </ul>
 </div>
 </div>
-<figure class="figure">
-<table aria-label="Пример таблицы удержания пользователей">
-<thead><tr><th scope="col">Когорта</th><th scope="col">M0</th><th scope="col">M1</th><th scope="col">M2</th></tr></thead>
-<tbody><tr><th scope="row">Янв</th><td data-v="100">100%</td><td>64%</td><td data-v="low">42%</td></tr>
-<tr><th scope="row">Фев</th><td data-v="100">100%</td><td>58%</td><td data-v="future" aria-label="Ещё нет данных">—</td></tr>
-<tr><th scope="row">Мар</th><td data-v="100">100%</td><td data-v="future" aria-label="Ещё нет данных">—</td><td data-v="future" aria-label="Ещё нет данных">—</td></tr></tbody>
-</table>
-<figcaption>Пример расчёта retention · <a href="#faq-retention" style="color:inherit">как читать</a></figcaption>
-</figure>
 </div>
 </div>
 </header>
@@ -149,6 +142,7 @@ footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:
 <h2 id="results-title">Результаты поиска</h2>
 <p id="status" role="status"></p>
 <ul id="hits"></ul>
+<a id="reference-search" href="reference.html">Искать также в справочнике Python</a>
 </section>
 <section class="panel" id="faq"><h2>Частые вопросы</h2><details id="faq-csv" data-search="pandas csv xlsx excel read_csv read_excel пропуски дубликаты очистка типы даты"><summary>Как загрузить CSV и Excel и проверить данные?</summary><div><div data-answer><p>Загрузите файлы через <code>pd.read_csv(...)</code> и <code>pd.read_excel(...)</code>. Проверьте типы через <code>df.info()</code>, пропуски через <code>df.isna().sum()</code>, полные повторы через <code>df.duplicated().sum()</code>. Повторы ключа проверяйте отдельно через <code>df.duplicated("id", keep=False)</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
 <details id="faq-merge" data-search="pandas merge join unmatched anti join left_only правый левый ключ"><summary>Как объединить таблицы и найти строки без пары?</summary><div><div data-answer><p>Используйте <code>a.merge(b, on="id", how="left", indicator=True, validate="m:1")</code>, если в правой таблице ключ уникален. Строки без пары — <code>result.loc[result["_merge"].eq("left_only")]</code>. Для правых строк без пары поменяйте таблицы местами или возьмите <code>how="outer"</code> и <code>right_only</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
@@ -175,22 +169,22 @@ footer .wrap { display:flex; gap:1rem; justify-content:space-between; flex-wrap:
 <tr>
 <td><a href="#demo-1">Демка 1 — Кинотеатр</a></td>
 <td>Пройти основные темы на небольшом наборе данных</td>
-<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Jupyter</a> · <a href="#solution">Демка 1 — разбор</a></td>
+<td><a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Jupyter</a> · <a href="#solution">Демка 1 — разбор</a></td>
 </tr>
 <tr>
 <td><a href="#demo-2">Демка 2 — Фитнес-клуб</a></td>
 <td>Те же навыки на визитах, статусах и вложенном JSON</td>
-<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Jupyter</a></td>
+<td><a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Jupyter</a></td>
 </tr>
 <tr>
 <td><a href="#demo-3">Демка 3 — Доставка</a></td>
 <td>Версии заказов, переход года, цепной retention, пагинация</td>
-<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Jupyter</a></td>
+<td><a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Jupyter</a></td>
 </tr>
 <tr>
 <td><a href="#demo-4">Демка 4 — Стриминг</a></td>
 <td>Пайплайн с ошибками API, взвешенными метриками и маской зрелости</td>
-<td><a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Jupyter</a></td>
+<td><a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Jupyter</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -372,7 +366,7 @@ table = pd.json_normalize(payload[&quot;items&quot;])
 <li>При пагинации зафиксируйте, начинается ли счёт страниц с 0 или 1. В первом ответе прочитайте число страниц или следующий курсор. Проверяйте статус каждой страницы и вызывайте <code>concat</code> один раз после сбора.</li>
 <li>Если в условии появляется POST, <code>json=</code> передаёт JSON, <code>data=</code> — форму или строку. GET-параметры передавайте через <code>params=</code>. Токены и пароли не печатайте в вывод.</li>
 </ul></section></section>
-<section class="panel" id="demo-1" data-search=""><h2>Демка 1 — Кинотеатр</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Открыть ноутбук</a></p>
+<section class="panel" id="demo-1" data-search=""><h2>Демка 1 — Кинотеатр</h2><p><a class="download" href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Открыть ноутбук</a></p>
 <p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
 <p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
 <p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
@@ -394,7 +388,7 @@ table = pd.json_normalize(payload[&quot;items&quot;])
 <p>Получите события календаря за февраль 2026 через GET с параметрами <code>year</code> и <code>month</code>, тайм-аутом 5 секунд и проверкой HTTP-статуса до вызова <code>json()</code>. Соберите <code>calendar</code> с колонками <code>date</code>, <code>name</code>, <code>kind</code>. Приведите <code>date</code> к типу даты. Посчитайте, сколько совпавших платных событий произошло в даты из <code>calendar</code>. Сравнивайте календарные даты.</p>
 <p><strong>Баллы.</strong> 1 за GET с параметрами, тайм-аутом и проверкой статуса, 1 за таблицу и подсчёт.</p>
 <p><a href="#solution">Открыть разбор после прохождения</a></p></section></section>
-<section class="panel" id="solution" data-search=""><h2>Демка 1 — разбор</h2><p><a href="#demo-1">К условиям</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Ноутбук с данными</a></p>
+<section class="panel" id="solution" data-search=""><h2>Демка 1 — разбор</h2><p><a href="#demo-1">К условиям</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%201%20%E2%80%94%20%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Ноутбук с данными</a></p>
 <p>Разбор идёт сверху вниз и использует переменные из предыдущих блоков. В отдельной копии ноутбука запустите ячейку подготовки и вставьте блоки кода по порядку. После каждой части сверяйте контрольные числа. Пять блоков соответствуют шкале в условии.</p>
 <section id="solution-1" data-search=""><h3>1. Pandas</h3>
 <p>Дубликаты ищем на исходных строках. Строка <code>bad-date</code> ещё не выглядит как пропуск, поэтому даты проверяем после <code>errors="coerce"</code>. Сначала соединяем слева и считаем строки без пары. Если сразу сделать <code>inner</code>, они пропадут из аудита. <code>validate="m:1"</code> проверяет, что справа один пользователь на ключ.</p>
@@ -540,7 +534,7 @@ print(&quot;Оплат в даты из календаря:&quot;, event_day_pay
 </code></pre>
 </section><section id="solution-6" data-search=""><h3>Проверка после перезапуска</h3>
 <p>Сначала запустите ноутбук с чистого ядра, затем проверьте, что видны аудит, три месяца витрины, оба графика, матрица retention, доли просмотра и таблица календаря. Если таблица получилась другой, начните со строки № 107 и количества записей после очистки. У пользователя 1 в январе две оплаты, но в числителе retention он один.</p></section></section>
-<section class="panel" id="demo-2" data-search=""><h2>Демка 2 — Фитнес-клуб</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Открыть ноутбук</a></p>
+<section class="panel" id="demo-2" data-search=""><h2>Демка 2 — Фитнес-клуб</h2><p><a class="download" href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%202%20%E2%80%94%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D1%83%D0%B1.ipynb" download>Открыть ноутбук</a></p>
 <p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
 <p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
 <p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
@@ -559,7 +553,7 @@ print(&quot;Оплат в даты из календаря:&quot;, event_day_pay
 </section><section id="demo-2-5" data-search=""><h3>5. API · 10 минут</h3>
 <p>Сделайте GET расписания для города Казань с параметрами <code>city="Казань"</code> и <code>limit=2</code>, тайм-аутом 5 секунд. Проверьте статус HTTP. Разверните <code>items</code> в датафрейм с колонками <code>class_id</code>, <code>title</code>, <code>coach_name</code>. Отсортируйте по <code>class_id</code>.</p>
 <p><strong>Баллы.</strong> 1 за запрос и статус, 1 за разворот вложенного поля.</p></section></section>
-<section class="panel" id="demo-3" data-search=""><h2>Демка 3 — Доставка</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Открыть ноутбук</a></p>
+<section class="panel" id="demo-3" data-search=""><h2>Демка 3 — Доставка</h2><p><a class="download" href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%203%20%E2%80%94%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0.ipynb" download>Открыть ноутбук</a></p>
 <p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
 <p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
 <p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
@@ -578,7 +572,7 @@ print(&quot;Оплат в даты из календаря:&quot;, event_day_pay
 </section><section id="demo-3-5" data-search=""><h3>5. API · 10 минут</h3>
 <p>Запросите тарифы зон с <code>active=1</code>. Начните со страницы 1, общее число страниц берите из <code>pages</code> первого ответа. Проверьте статус каждой страницы и установите тайм-аут. Нормализуйте <code>items</code> до колонок <code>zone_id</code>, <code>region_code</code>, <code>fee</code>. Присоедините тариф к витрине по коду региона слева и перечислите коды, для которых тарифа нет.</p>
 <p><strong>Баллы.</strong> 1 за получение всех страниц, 1 за нормализацию, соединение и список кодов без пары.</p></section></section>
-<section class="panel" id="demo-4" data-search=""><h2>Демка 4 — Стриминг</h2><p><a class="download" href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Открыть ноутбук</a></p>
+<section class="panel" id="demo-4" data-search=""><h2>Демка 4 — Стриминг</h2><p><a class="download" href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Скачать ноутбук Jupyter</a></p><p><a href="#guide">К оглавлению</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%9D%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B8/%D0%94%D0%B5%D0%BC%D0%BA%D0%B0%204%20%E2%80%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC%D0%B8%D0%BD%D0%B3.ipynb" download>Открыть ноутбук</a></p>
 <p><strong>60 минут · 10 баллов.</strong> На каждый из пяти блоков отведено 2 балла. Если застряли, переходите к следующему: можно собрать маленькие независимые результаты вместо одного большого пайплайна. Оставьте 5 минут на перезапуск ядра и проверку вывода.</p>
 <p>Запустите первую ячейку один раз. В ней исходные таблицы и учебный API. <code>csv_file()</code> открывает CSV, <code>excel_file()</code> открывает Excel с листом <code>SHEET</code>. Для API используйте <code>api.get(API_URL, params=..., timeout=...)</code>. Стенд работает офлайн и возвращает объект <code>requests.Response</code>. Данные в пробниках вымышленные.</p>
 <p>Показывайте ключевые таблицы через <code>display(...)</code>, графики — через <code>plt.show()</code>. Если блок зависит от предыдущего, проверьте тип столбца и число строк перед тем, как продолжить.</p>
@@ -703,6 +697,7 @@ const items = [...document.querySelectorAll('[data-search]')].map(node => {
 const input = document.querySelector('#query');
 const results = document.querySelector('#results');
 const hits = document.querySelector('#hits');
+const referenceSearch = document.querySelector('#reference-search');
 const status = document.querySelector('#status');
 const stop = new Set(['как', 'что', 'это', 'или', 'для', 'через', 'такое', 'можно', 'сделать', 'посчитать', 'найти']);
 function render() {
@@ -711,6 +706,7 @@ function render() {
   results.hidden = !input.value.trim();
   hits.replaceChildren();
   if (results.hidden) return;
+  referenceSearch.href = 'reference.html?' + new URLSearchParams({q: input.value.trim()});
   const ranked = items.map(item => {
     const score = words.map(word => item.keys.includes(word) ? 5 : item.text.includes(word) ? 1 : 0);
     return {item, score, total: score.reduce((sum, value) => sum + value, 0) + item.bonus};
