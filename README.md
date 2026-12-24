@@ -1,10 +1,10 @@
 # Python для анализа данных
 
-[Открыть сайт подготовки](https://gramrate.github.io/cu-python-exam-practice/site/) · [Открыть справочник](https://gramrate.github.io/cu-python-exam-practice/site/reference.html) · [Скачать ZIP](https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip)
+[Открыть сайт подготовки](https://gramrate.github.io/cu-python-exam-practice/site/) · [Открыть справочник](https://gramrate.github.io/cu-python-exam-practice/site/#reference) · [Скачать ZIP](https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip)
 
 | Папка | Содержимое |
 | --- | --- |
-| [site](site/) | Сайт подготовки и справочник с поиском |
+| [site](site/) | Общий поиск, уроки с нуля, справочник, шпаргалка и пробники |
 | [obsidian](obsidian/) | Хранилище заметок с оглавлением и ссылками |
 | [obsidian/Экзамен](obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/) | Шпаргалка, четыре пробника, разбор первого и запасные задачи |
 | [obsidian/Справочник](obsidian/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA/) | Pandas, визуализация, map и когорты, NumPy, API |
