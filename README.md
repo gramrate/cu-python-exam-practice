@@ -6,6 +6,8 @@
 
 [Конспект всех 4 демок](https://gramrate.github.io/cu-python-exam-practice/site/#all-demos-guide) · [API с нуля](https://gramrate.github.io/cu-python-exam-practice/site/#api-course) · [Частые вопросы по темам](https://gramrate.github.io/cu-python-exam-practice/site/#faq)
 
+[Подробные разборы всех 4 демок](https://gramrate.github.io/cu-python-exam-practice/site/#solutions) · [Слова и знаки Python на примерах](https://gramrate.github.io/cu-python-exam-practice/site/#code-dictionary)
+
 | Папка | Содержимое |
 | --- | --- |
 | [site](site/) | Общий поиск, уроки с нуля, справочник, шпаргалка и пробники |

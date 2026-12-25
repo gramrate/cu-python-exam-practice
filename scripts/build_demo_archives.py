@@ -23,7 +23,7 @@ def build_archives():
     for number, name, slug in SPECS:
         source = DEMOS / name
         files = {path.resolve(): Path(name) / path.name for path in source.iterdir() if path.is_file()}
-        for note in ("Все 4 демки.md", "API с нуля.md"):
+        for note in ("Все 4 демки.md", "API с нуля.md", "Словарь кода с примерами.md"):
             files[(NOTES / note).resolve()] = Path(name) / "Конспект" / note
         destination = ROOT / f"site/downloads/demo-{number}-{slug}.zip"
         destination.parent.mkdir(parents=True, exist_ok=True)
