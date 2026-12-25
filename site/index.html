@@ -55,6 +55,11 @@ summary::marker { color:var(--blue); }
 details[open] { background:var(--white); }
 details > div { padding:0 1rem 1rem; }
 details > div > :first-child { margin-top:0; }
+.task-condition { margin:.5rem 0 1.25rem; border:0; border-block:1px solid var(--rule); }
+.task-condition > summary { color:var(--blue); touch-action:manipulation; }
+.task-condition > summary:hover { background:#e9f2f8; }
+.task-condition > div { padding:.25rem .25rem .85rem; }
+.task-condition h3 { margin:.65rem 0 .8rem; font-size:1.05rem; }
 .download { display:inline-flex; align-items:center; min-height:44px; padding:.4rem .8rem; border:1px solid #7396b5; border-radius:.35rem; background:#e9f2f8; font-weight:650; }
 .results { margin-bottom:2.6rem; padding:1.2rem; background:#e9f2f8; border:1px solid #9db8d0; border-radius:.6rem; }
 .results h2 { margin:0; font-size:1.25rem; }
@@ -1951,6 +1956,18 @@ print(table.to_dict(orient=&quot;records&quot;))
 <li><a href="#solve-1-api">5. API — запрос, ответ и итоговая таблица</a></li>
 </ul></nav>
 <details class="study-lesson" id="solve-1-pandas" data-kind="learn" data-search="1. Pandas — загрузка, очистка и отчёт solve-1-pandas" data-context="Подробный разбор · Кинотеатр"><summary>1. Pandas — загрузка, очистка и отчёт</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-1-pandas-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>1. Pandas · 12 минут</h3>
+<p>Загрузите события из CSV и пользователей из Excel. Покажите пропуски по колонкам, число полных дубликатов и число строк с невалидной датой. Для аудита даты используйте преобразованный столбец, а не только исходные пропуски.</p>
+<p>Удалите полные дубликаты событий. Оставьте только записи с корректным <code translate="no">event_at</code> и положительным <code translate="no">amount</code>. Присоедините к ним пользователей слева по <code translate="no">user_id</code>, затем отдельно покажите число записей без пары и их <code translate="no">event_id</code>. Для следующих задач оставьте совпавшие записи. В <code translate="no">monthly</code> посчитайте по календарному месяцу <code translate="no">payments</code> (число событий), <code translate="no">revenue</code> (сумма) и <code translate="no">payers</code> (уникальные пользователи). Сортировка по месяцу.</p>
+<p><strong>Баллы.</strong> 0,5 за загрузку и аудит, 0,5 за очистку, 0,5 за merge и строки без пары, 0,5 за агрегаты.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Одна строка <code translate="no">events</code> — событие оплаты, одна строка <code translate="no">users</code> — пользователь. Нужно сначала показать ошибки, затем оставить корректные положительные оплаты, найти отсутствующих пользователей и посчитать месяцы.</p>
 <p>Раздели исходные данные и результат: <code translate="no">events</code> — прочитанные события, <code translate="no">paid</code> — после фильтров, <code translate="no">joined</code> — после левого соединения, <code translate="no">matched</code> — только совпавшие записи. Эти имена выбраны для чтения кода и не являются командами Python.</p>
 <h3>Полный код задачи</h3>
@@ -2111,6 +2128,17 @@ print(example.loc[mask, &quot;amount&quot;].tolist())
 <p>Получишь <code translate="no">[True, False, False]</code> и <code translate="no">[100]</code>. Каждая позиция маски относится к той же строке таблицы. В фитнесе для суммы используется <code translate="no">ge(0)</code>, поэтому 0 тоже прошёл бы отбор.</p>
 <p class="lesson-back"><a href="#solution-demo-1">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-1-plots" data-kind="learn" data-search="2. Графики — две шкалы и тепловая карта solve-1-plots" data-context="Подробный разбор · Кинотеатр"><summary>2. Графики — две шкалы и тепловая карта</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-1-plots-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>2. Визуализация · 10 минут</h3>
+<p>На одном холсте сделайте два графика. Слева — <code translate="no">revenue</code> по месяцам на левой оси Y и <code translate="no">payments</code> по тем же месяцам на правой. Справа — тепловая карта числа событий по платформе и дню недели. День недели — число от 0 (понедельник) до 6. Порядок столбцов календарный, отсутствующие комбинации заполните нулями. Подпишите обе оси Y, оси тепловой карты и заголовки.</p>
+<p><strong>Баллы.</strong> 1 за график с двумя шкалами и подписями, 1 за таблицу для тепловой карты и сам график.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Слева сравниваем выручку в рублях и оплаты в штуках, справа — число событий по платформе и дню недели. <code translate="no">monthly</code> и <code translate="no">matched</code> уже созданы в задаче 1. День недели 0 означает понедельник; нужны все столбцы 0–6.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -2220,6 +2248,18 @@ print((counts / example[&quot;person&quot;].nunique()).to_dict())
 <p>Получишь <code translate="no">{'Web': 1, 'iOS': 1}</code> и доли <code translate="no">{'Web': 0.5, 'iOS': 0.5}</code>. Два события Web принадлежат одному человеку. Для графика количества событий было бы 2 и 1, а не 1 и 1.</p>
 <p class="lesson-back"><a href="#solution-demo-1">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-1-cohorts" data-kind="learn" data-search="3. Map, lambda и когорты solve-1-cohorts" data-context="Подробный разбор · Кинотеатр"><summary>3. Map, lambda и когорты</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-1-cohorts-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>В справочнике пользователей расшифруйте <code translate="no">channel_code</code> через <code translate="no">map</code>: <code translate="no">A → органика</code>, <code translate="no">B → реклама</code>, всё остальное → <code translate="no">неизвестно</code>. На очищенных событиях через <code translate="no">lambda</code> получите <code translate="no">ticket_band</code>: <code translate="no">обычный</code> для суммы строго меньше 300, <code translate="no">крупный</code> для остальных.</p>
+<p>Когорта — месяц <code translate="no">signup_at</code>. Активность — хотя бы одна совпавшая платная запись в соответствующем месяце. Рассчитайте базовый retention для месяцев жизни 0, 1, 2 включительно. Знаменатель — все зарегистрировавшиеся в когорте, даже если у них не было оплаты. Повторные события одного пользователя в одном месяце считаются один раз. Последний наблюдаемый месяц — март 2026. Пропущенный наблюдаемый месяц заполните нулём, будущий оставьте <code translate="no">NaN</code>. Покажите доли от 0 до 1.</p>
+<p><strong>Баллы.</strong> 0,5 за map и lambda, 0,5 за возраст когорты, 0,5 за уникальных пользователей и знаменатель, 0,5 за различие между нулём и <code translate="no">NaN</code>.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Расшифруем каналы и назначим размер чека, затем посчитаем retention. Когорта определяется регистрацией, а активность — платной совпавшей записью. Поэтому в знаменателе все регистрации, даже без оплаты.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -2359,6 +2399,17 @@ print(size, active, active / size)
 <p>Результат — 3 зарегистрированных, 2 активных и 2/3. Третья запись события — повтор первого человека, а третий зарегистрированный вообще не появился в событиях. Число событий 3 делить на размер когорты нельзя: это дало бы ложные 100%.</p>
 <p class="lesson-back"><a href="#solution-demo-1">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-1-numpy" data-kind="learn" data-search="4. NumPy — доли, категории и проверка входов solve-1-numpy" data-context="Подробный разбор · Кинотеатр"><summary>4. NumPy — доли, категории и проверка входов</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-1-numpy-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>4. NumPy · 9 минут</h3>
+<p>Для совпавших платных событий посчитайте <code translate="no">completion = watched_min / duration_min</code>. Если длительность пропущена, нулевая или отрицательная, либо просмотр пропущен или отрицателен, результат <code translate="no">NaN</code>. Для валидных строк ограничьте долю сверху единицей. Используйте <code translate="no">np.divide</code> с маской и <code translate="no">out</code>. Через <code translate="no">np.select</code> присвойте классы <code translate="no">нет данных</code> для <code translate="no">NaN</code>, <code translate="no">низкий</code> для доли &lt; 0,5, <code translate="no">средний</code> для 0,5 ≤ доля &lt; 0,8, <code translate="no">высокий</code> для ≥ 0,8.</p>
+<p><strong>Баллы.</strong> 1 за безопасное деление и ограничение, 1 за точные границы классов.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Посчитаем долю просмотра для совпавших платных событий. При неизвестных входах, отрицательном просмотре или неположительной длительности доля неизвестна. Валидный просмотр сверх длительности обрезаем до 100%.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -2493,6 +2544,17 @@ print(result.tolist())
 <p>Получишь <code translate="no">[0.5, nan, nan]</code>. Ноль из нуля не становится нулевой долей. Для проверки классификации отдельно попробуй <code translate="no">NaN</code>, 0, 0.5, 0.8, 1 и значения чуть ниже порогов.</p>
 <p class="lesson-back"><a href="#solution-demo-1">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-1-api" data-kind="learn" data-search="5. API — запрос, ответ и итоговая таблица solve-1-api" data-context="Подробный разбор · Кинотеатр"><summary>5. API — запрос, ответ и итоговая таблица</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-1-api-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>5. API · 10 минут</h3>
+<p>Получите события календаря за февраль 2026 через GET с параметрами <code translate="no">year</code> и <code translate="no">month</code>, тайм-аутом 5 секунд и проверкой HTTP-статуса до вызова <code translate="no">json()</code>. Соберите <code translate="no">calendar</code> с колонками <code translate="no">date</code>, <code translate="no">name</code>, <code translate="no">kind</code>. Приведите <code translate="no">date</code> к типу даты. Посчитайте, сколько совпавших платных событий произошло в даты из <code translate="no">calendar</code>. Сравнивайте календарные даты.</p>
+<p><strong>Баллы.</strong> 1 за GET с параметрами, тайм-аутом и проверкой статуса, 1 за таблицу и подсчёт.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Нужен календарь за февраль 2026 и число платных событий в его даты. В учебной тетради <code translate="no">api.get</code> возвращает объект requests.Response без сети. С настоящим выданным URL запрос делался бы через <code translate="no">requests.get</code>; <code translate="no">API_URL</code> этой демки является учебным и не ведёт на сервер.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -2602,6 +2664,17 @@ print(example_table.to_dict(orient=&quot;records&quot;))
 <li><a href="#solve-2-api">5. API — запрос, ответ и итоговая таблица</a></li>
 </ul></nav>
 <details class="study-lesson" id="solve-2-pandas" data-kind="learn" data-search="1. Pandas — загрузка, очистка и отчёт solve-2-pandas" data-context="Подробный разбор · Фитнес-клуб"><summary>1. Pandas — загрузка, очистка и отчёт</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-2-pandas-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>1. Pandas · 12 минут</h3>
+<p>Загрузите <code translate="no">visits</code> и <code translate="no">members</code>. Покажите пропуски, число повторных строк и число дат, которые не парсятся. Удалите полные дубликаты, записи с плохим временем и отрицательной стоимостью. Положительные и нулевые суммы оставьте. Из оставшегося выделите визиты <code translate="no">done</code>. Присоедините к ним справочник по <code translate="no">member_id</code> и отдельно покажите визиты без участника. Дальше используйте только совпавшие визиты. Для каждого месяца и города посчитайте число визитов, уникальных участников и среднюю стоимость визита.</p>
+<p><strong>Баллы.</strong> Аудит, очистка, merge, расчёт витрины по 0,5.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Одна строка <code translate="no">visits</code> — визит. <code translate="no">members</code> — справочник участников. Из валидных дат и неотрицательных сумм нужны только завершённые визиты <code translate="no">done</code>. Нулевая стоимость допустима: это бесплатный визит.</p>
 <p>Будут две витрины. Витрина — итоговая таблица для анализа. <code translate="no">monthly</code> содержит месяц и город, а <code translate="no">monthly_all</code> — общие месяцы для графика. Имена разные, потому что у таблиц разная детализация.</p>
 <h3>Полный код задачи</h3>
@@ -2807,6 +2880,17 @@ print(example.loc[mask, &quot;amount&quot;].tolist())
 <p>Получишь <code translate="no">[True, False, False]</code> и <code translate="no">[100]</code>. Каждая позиция маски относится к той же строке таблицы. В фитнесе для суммы используется <code translate="no">ge(0)</code>, поэтому 0 тоже прошёл бы отбор.</p>
 <p class="lesson-back"><a href="#solution-demo-2">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-2-plots" data-kind="learn" data-search="2. Графики — две шкалы и тепловая карта solve-2-plots" data-context="Подробный разбор · Фитнес-клуб"><summary>2. Графики — две шкалы и тепловая карта</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-2-plots-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>2. Визуализация · 10 минут</h3>
+<p>Постройте два графика на одном холсте. Слева покажите общее число завершённых визитов и среднюю стоимость визита по месяцам на разных осях Y. Общее среднее считайте по строкам визитов. Справа покажите тепловую карту среднего чека по городу и месяцу. Для пустого сочетания оставьте пустую ячейку. Подпишите шкалы и месяцы.</p>
+<p><strong>Баллы.</strong> 1 за график с двумя шкалами, 1 за тепловую карту.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Слева нужны общее число завершённых визитов и средняя стоимость по месяцам. Для этого берём <code translate="no">monthly_all</code>, рассчитанную по строкам визитов. Справа средняя стоимость по городу и месяцу; пустая группа остаётся пустой.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -2889,6 +2973,17 @@ print((counts / example[&quot;person&quot;].nunique()).to_dict())
 <p>Получишь <code translate="no">{'Web': 1, 'iOS': 1}</code> и доли <code translate="no">{'Web': 0.5, 'iOS': 0.5}</code>. Два события Web принадлежат одному человеку. Для графика количества событий было бы 2 и 1, а не 1 и 1.</p>
 <p class="lesson-back"><a href="#solution-demo-2">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-2-cohorts" data-kind="learn" data-search="3. Map, lambda и когорты solve-2-cohorts" data-context="Подробный разбор · Фитнес-клуб"><summary>3. Map, lambda и когорты</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-2-cohorts-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Расшифруйте планы <code translate="no">B → базовый</code>, <code translate="no">P → премиум</code>, незнакомые значения → <code translate="no">неизвестно</code>. Через <code translate="no">lambda</code> пометьте совпавший визит как <code translate="no">бесплатный</code> при нулевой стоимости, иначе как <code translate="no">платный</code>. Когорта определяется по <code translate="no">joined_at</code>, активность — по завершённому валидному визиту. Постройте базовый retention для возраста 0–2 от всех участников соответствующей когорты. Май 2026 — последний наблюдаемый месяц. Участник с несколькими визитами в мае считается один раз. Выведите также размер каждой когорты.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за возраст и размер когорт, 1 за retention и границу наблюдения.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Расшифруем планы и выделим бесплатные визиты. Для retention активность — завершённый валидный визит, включая бесплатный. Размеры когорт берём из всех участников; последняя наблюдаемая дата — май 2026.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3028,6 +3123,17 @@ print(size, active, active / size)
 <p>Результат — 3 зарегистрированных, 2 активных и 2/3. Третья запись события — повтор первого человека, а третий зарегистрированный вообще не появился в событиях. Число событий 3 делить на размер когорты нельзя: это дало бы ложные 100%.</p>
 <p class="lesson-back"><a href="#solution-demo-2">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-2-numpy" data-kind="learn" data-search="4. NumPy — доли, категории и проверка входов solve-2-numpy" data-context="Подробный разбор · Фитнес-клуб"><summary>4. NumPy — доли, категории и проверка входов</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-2-numpy-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>4. NumPy · 9 минут</h3>
+<p>Посчитайте долю занятия <code translate="no">completed_min / planned_min</code> для совпавших визитов. Пропуск, отрицательное выполненное время или неположительный план дают <code translate="no">NaN</code>. Отдельно через <code translate="no">np.select</code> определите <code translate="no">нет данных</code>, <code translate="no">мало</code> для &lt; 0,5, <code translate="no">почти</code> для 0,5 ≤ доля &lt; 1, <code translate="no">план или выше</code> для ≥ 1. Сохраните долю выше 1 для аудита. Выведите количество в каждом классе.</p>
+<p><strong>Баллы.</strong> 1 за деление, 1 за классы и их частоты.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Посчитаем выполненные минуты / плановые минуты. Отрицательные и неизвестные входы невалидны, план должен быть положительным. Долю выше 1 сохраняем: в фитнесе это отдельный допустимый результат «план или выше».</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3175,6 +3281,17 @@ print(result.tolist())
 <p>Получишь <code translate="no">[0.5, nan, nan]</code>. Ноль из нуля не становится нулевой долей. Для проверки классификации отдельно попробуй <code translate="no">NaN</code>, 0, 0.5, 0.8, 1 и значения чуть ниже порогов.</p>
 <p class="lesson-back"><a href="#solution-demo-2">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-2-api" data-kind="learn" data-search="5. API — запрос, ответ и итоговая таблица solve-2-api" data-context="Подробный разбор · Фитнес-клуб"><summary>5. API — запрос, ответ и итоговая таблица</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-2-api-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>5. API · 10 минут</h3>
+<p>Сделайте GET расписания для города Казань с параметрами <code translate="no">city="Казань"</code> и <code translate="no">limit=2</code>, тайм-аутом 5 секунд. Проверьте статус HTTP. Разверните <code translate="no">items</code> в датафрейм с колонками <code translate="no">class_id</code>, <code translate="no">title</code>, <code translate="no">coach_name</code>. Отсортируйте по <code translate="no">class_id</code>.</p>
+<p><strong>Баллы.</strong> 1 за запрос и статус, 1 за разворот вложенного поля.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Нужно расписание Казани с ограничением две записи. В ответе список <code translate="no">items</code>, а имя тренера вложено в <code translate="no">coach</code>. Развернём его, переименуем колонку и отсортируем классы.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3257,6 +3374,17 @@ print(example_table.to_dict(orient=&quot;records&quot;))
 <li><a href="#solve-3-api">5. API — запрос, ответ и итоговая таблица</a></li>
 </ul></nav>
 <details class="study-lesson" id="solve-3-pandas" data-kind="learn" data-search="1. Pandas — загрузка, очистка и отчёт solve-3-pandas" data-context="Подробный разбор · Доставка"><summary>1. Pandas — загрузка, очистка и отчёт</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-3-pandas-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>1. Pandas · 12 минут</h3>
+<p>Загрузите заказы и справочник клиентов. Покажите число полных повторов и число ошибочных <code translate="no">ordered_at</code>. Для каждого <code translate="no">order_id</code> оставьте самую позднюю версию по <code translate="no">snapshot_at</code>, затем фильтруйте: <code translate="no">paid</code>, положительная выручка и корректная дата заказа не позднее 31 января 2026. Версия отмены заменяет версию оплаты. Присоедините справочник, покажите число заказов без клиента и число заказов, сделанных до регистрации клиента. Уберите обе группы. Витрина по месяцу и коду региона: число заказов, число клиентов и выручка.</p>
+<p><strong>Баллы.</strong> Аудит 0,5, выбор версии и фильтрация 0,5, соединение и исключения 0,5, витрина 0,5.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Одна строка CSV — версия заказа. Один и тот же <code translate="no">order_id</code> может повторяться, если заказ изменился. Полный дубликат — совпадение всех полей, а повтор ID может быть новой версией. По условию версию выбирают до фильтра статуса.</p>
 <p>После выбора последней версии нужны оплаченные заказы с положительной выручкой, правильной датой до конца января 2026 и найденным клиентом. Заказ до регистрации клиента исключается отдельно.</p>
 <h3>Полный код задачи</h3>
@@ -3436,6 +3564,17 @@ print(example.loc[mask, &quot;amount&quot;].tolist())
 <p>Получишь <code translate="no">[True, False, False]</code> и <code translate="no">[100]</code>. Каждая позиция маски относится к той же строке таблицы. В фитнесе для суммы используется <code translate="no">ge(0)</code>, поэтому 0 тоже прошёл бы отбор.</p>
 <p class="lesson-back"><a href="#solution-demo-3">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-3-plots" data-kind="learn" data-search="2. Графики — две шкалы и тепловая карта solve-3-plots" data-context="Подробный разбор · Доставка"><summary>2. Графики — две шкалы и тепловая карта</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-3-plots-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>2. Визуализация · 10 минут</h3>
+<p>Слева на одном холсте нарисуйте общую выручку и долю повторных клиентов по месяцам на двух осях. Повторным считается клиент с валидным заказом в более раннем календарном месяце. Знаменатель — уникальные клиенты текущего месяца. Справа — тепловая карта числа заказов «исходный код региона × месяц» в календарном порядке. Заполните пустые сочетания нулём. Подпишите, где доля, а где рубли.</p>
+<p><strong>Баллы.</strong> 1 за долю и график, 1 за тепловую карту.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Слева выручка и доля повторных клиентов. Повторный клиент уже имел валидный заказ в более раннем календарном месяце. Справа число заказов по исходному коду региона и месяцу. Сначала подготовим долю, затем рисунок.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3536,6 +3675,17 @@ print((counts / example[&quot;person&quot;].nunique()).to_dict())
 <p>Получишь <code translate="no">{'Web': 1, 'iOS': 1}</code> и доли <code translate="no">{'Web': 0.5, 'iOS': 0.5}</code>. Два события Web принадлежат одному человеку. Для графика количества событий было бы 2 и 1, а не 1 и 1.</p>
 <p class="lesson-back"><a href="#solution-demo-3">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-3-cohorts" data-kind="learn" data-search="3. Map, lambda и когорты solve-3-cohorts" data-context="Подробный разбор · Доставка"><summary>3. Map, lambda и когорты</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-3-cohorts-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Расшифруйте <code translate="no">O → органика</code>, <code translate="no">P → платный</code>, остальное → <code translate="no">неизвестно</code>. Через <code translate="no">lambda</code> задайте признак высокого чека <code translate="no">revenue &gt;= 250</code>. Постройте базовый и цепной retention по месяцу регистрации для возрастов 0–2 срезом на январь 2026. Базовый знаменатель — все регистрации когорты. Цепной для возраста k ≥ 1 — отношение агрегированных чисел активных в k и k−1. Если в предыдущем месяце активных нет, цепной retention не определён. В возрасте 0 цепное значение пустое. В будущем после среза оставьте пропуски в обеих матрицах.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за переход между годами, 1 за две корректные матрицы.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Расшифруем канал и пометим высокий чек. Затем посчитаем базовый и цепной retention с переходом 2025→2026. Срез — январь 2026; будущие месяцы и цепные доли с нулевым знаменателем остаются неизвестными.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3740,6 +3890,17 @@ print(size, active, active / size)
 <p>Результат — 3 зарегистрированных, 2 активных и 2/3. Третья запись события — повтор первого человека, а третий зарегистрированный вообще не появился в событиях. Число событий 3 делить на размер когорты нельзя: это дало бы ложные 100%.</p>
 <p class="lesson-back"><a href="#solution-demo-3">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-3-numpy" data-kind="learn" data-search="4. NumPy — доли, категории и проверка входов solve-3-numpy" data-context="Подробный разбор · Доставка"><summary>4. NumPy — доли, категории и проверка входов</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-3-numpy-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>4. NumPy · 9 минут</h3>
+<p>Посчитайте <code translate="no">delay_ratio = elapsed_min / promised_min</code> безопасным векторным делением. При <code translate="no">promised_min &lt;= 0</code>, пропуске любого входа или отрицательном <code translate="no">elapsed_min</code> верните <code translate="no">NaN</code>. Через <code translate="no">np.select</code> получите <code translate="no">нет данных</code>, <code translate="no">вовремя</code> для ≤ 1, <code translate="no">небольшая задержка</code> для 1 &lt; доля ≤ 1,5, <code translate="no">большая задержка</code> для &gt; 1,5. Для каждого региона покажите долю больших задержек среди заказов с определённым коэффициентом.</p>
+<p><strong>Баллы.</strong> 1 за деление, 0,5 за классы, 0,5 за верный знаменатель доли.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Посчитаем прошедшие минуты / обещанные минуты. Ровно 1 означает вовремя, ровно 1.5 — небольшую задержку. Затем по регионам найдём долю больших задержек только среди заказов с определённым коэффициентом.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -3908,6 +4069,17 @@ print(result.tolist())
 <p>Получишь <code translate="no">[0.5, nan, nan]</code>. Ноль из нуля не становится нулевой долей. Для проверки классификации отдельно попробуй <code translate="no">NaN</code>, 0, 0.5, 0.8, 1 и значения чуть ниже порогов.</p>
 <p class="lesson-back"><a href="#solution-demo-3">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-3-api" data-kind="learn" data-search="5. API — запрос, ответ и итоговая таблица solve-3-api" data-context="Подробный разбор · Доставка"><summary>5. API — запрос, ответ и итоговая таблица</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-3-api-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>5. API · 10 минут</h3>
+<p>Запросите тарифы зон с <code translate="no">active=1</code>. Начните со страницы 1, общее число страниц берите из <code translate="no">pages</code> первого ответа. Проверьте статус каждой страницы и установите тайм-аут. Нормализуйте <code translate="no">items</code> до колонок <code translate="no">zone_id</code>, <code translate="no">region_code</code>, <code translate="no">fee</code>. Присоедините тариф к витрине по коду региона слева и перечислите коды, для которых тарифа нет.</p>
+<p><strong>Баллы.</strong> 1 за получение всех страниц, 1 за нормализацию, соединение и список кодов без пары.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Нужно собрать обе страницы активных тарифов. На каждой проверяется HTTP-статус. Затем вложенный код региона станет колонкой <code translate="no">region_code</code>, тарифы присоединятся к месячной витрине, а регионы без тарифа будут выведены отдельно.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -4102,6 +4274,17 @@ print(example_table.to_dict(orient=&quot;records&quot;))
 <li><a href="#solve-4-api">5. API — запрос, ответ и итоговая таблица</a></li>
 </ul></nav>
 <details class="study-lesson" id="solve-4-pandas" data-kind="learn" data-search="1. Pandas — загрузка, очистка и отчёт solve-4-pandas" data-context="Подробный разбор · Стриминг"><summary>1. Pandas — загрузка, очистка и отчёт</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-4-pandas-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>1. Pandas · 12 минут</h3>
+<p>Загрузите просмотры и справочник профилей. Для просмотров выведите число исходных строк, число полных повторов и число невалидных <code translate="no">viewed_at</code> в исходном CSV. Выберите последнюю версию каждого <code translate="no">view_id</code> по <code translate="no">revision_at</code>. Отбросьте удалённые записи, некорректные даты и даты после 31 января 2026. Присоедините профили с проверкой <code translate="no">m:1</code>. Покажите строки без профиля и просмотры до его активации, затем исключите их из аналитики. Для месячной витрины посчитайте число событий, число уникальных профилей и минуты просмотра. Всё отрицательное или пропущенное в минутах даёт 0 только для суммы. События с такими минутами всё равно входят в число событий и активных профилей.</p>
+<p><strong>Баллы.</strong> 0,5 за аудит, 0,5 за версии и даты, 0,5 за join с проверкой и исключения, 0,5 за витрину.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Одна строка CSV — версия просмотра. Сначала нужен аудит исходного файла: сколько строк, полных повторов и плохих дат. Затем последняя версия каждого <code translate="no">view_id</code>; удалённая последняя версия отменяет просмотр.</p>
 <p>Событие с плохими минутами всё равно считается событием и делает профиль активным, если прошло остальные фильтры. Для суммы минут заменим отрицательные и пропущенные значения нулём в новой колонке, сохранив исходные минуты для задачи 4.</p>
 <h3>Полный код задачи</h3>
@@ -4284,6 +4467,17 @@ print(example.loc[mask, &quot;amount&quot;].tolist())
 <p>Получишь <code translate="no">[True, False, False]</code> и <code translate="no">[100]</code>. Каждая позиция маски относится к той же строке таблицы. В фитнесе для суммы используется <code translate="no">ge(0)</code>, поэтому 0 тоже прошёл бы отбор.</p>
 <p class="lesson-back"><a href="#solution-demo-4">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-4-plots" data-kind="learn" data-search="2. Графики — две шкалы и тепловая карта solve-4-plots" data-context="Подробный разбор · Стриминг"><summary>2. Графики — две шкалы и тепловая карта</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-4-plots-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>2. Визуализация · 10 минут</h3>
+<p>Постройте общий холст. Слева покажите минуты просмотра и число активных профилей по месяцам на двух осях Y. Справа — тепловая карта долей уникальных активных профилей по платформам для каждого месяца. Платформа берётся из справочника, пустые коды и неизвестные категории соберите в <code translate="no">неизвестно</code>. Словарь <code translate="no">W → Web</code>, <code translate="no">I → iOS</code>, <code translate="no">A → Android</code>. В каждом наблюдаемом месяце доли по платформам должны давать 1. Покажите значения в процентах.</p>
+<p><strong>Баллы.</strong> 1 за двойную шкалу, 1 за тепловую карту долей с верным знаменателем и подписями.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Слева минуты и число разных активных профилей. Справа доли платформ внутри месяца. Платформа берётся из справочника; у профиля одна платформа, поэтому группы не пересекаются и месячные доли дают 1.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -4387,6 +4581,18 @@ print((counts / example[&quot;person&quot;].nunique()).to_dict())
 <p>Получишь <code translate="no">{'Web': 1, 'iOS': 1}</code> и доли <code translate="no">{'Web': 0.5, 'iOS': 0.5}</code>. Два события Web принадлежат одному человеку. Для графика количества событий было бы 2 и 1, а не 1 и 1.</p>
 <p class="lesson-back"><a href="#solution-demo-4">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-4-cohorts" data-kind="learn" data-search="3. Map, lambda и когорты solve-4-cohorts" data-context="Подробный разбор · Стриминг"><summary>3. Map, lambda и когорты</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-4-cohorts-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>3. Map, lambda и когорты · 14 минут</h3>
+<p>Через <code translate="no">map</code> расшифруйте коды платформ и планы <code translate="no">B → базовый</code>, <code translate="no">P → премиум</code>, неизвестные → <code translate="no">неизвестно</code>. Через <code translate="no">lambda</code> пометьте валидное по дате событие как <code translate="no">длинное</code> при <code translate="no">watched_min &gt;= 30</code>, как <code translate="no">короткое</code> при 0 ≤ <code translate="no">watched_min</code> &lt; 30, иначе как <code translate="no">нет данных</code>.</p>
+<p>Нужны базовый retention по когортам активации и площадкам для возрастов 0–2, а затем общий retention по возрастам. Общий retention — сумма активных, делённая на сумму размеров только тех когорт, которые успели прожить соответствующий возраст. Активность задаётся наличием события после очистки в задаче 1, независимо от длительности. Если возраст ещё не наступил, оставьте <code translate="no">NaN</code>. Не усредняйте проценты когорт с равным весом.</p>
+<p><strong>Баллы.</strong> 0,5 за преобразования, 0,5 за возраст и размеры когорт, 0,5 за таблицу по когортам, 0,5 за взвешенную итоговую строку.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Платформы и планы уже расшифрованы в задаче 1. Через lambda назначим длительность события. Retention строим отдельно по когорте и платформе, затем объединяем по возрастам с весами размеров только наблюдаемых групп.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -4527,6 +4733,17 @@ print(size, active, active / size)
 <p>Результат — 3 зарегистрированных, 2 активных и 2/3. Третья запись события — повтор первого человека, а третий зарегистрированный вообще не появился в событиях. Число событий 3 делить на размер когорты нельзя: это дало бы ложные 100%.</p>
 <p class="lesson-back"><a href="#solution-demo-4">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-4-numpy" data-kind="learn" data-search="4. NumPy — доли, категории и проверка входов solve-4-numpy" data-context="Подробный разбор · Стриминг"><summary>4. NumPy — доли, категории и проверка входов</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-4-numpy-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>4. NumPy · 9 минут</h3>
+<p>Рассчитайте долю просмотра на уровне события. Невалидны NaN во входах, отрицательные минуты и длительность ≤ 0. Минуты выше длительности ограничьте длительностью. Используйте векторные операции и безопасное деление. Через <code translate="no">np.select</code> пометьте <code translate="no">нет данных</code>, <code translate="no">до половины</code> для &lt; 0,5, <code translate="no">половина и больше</code> для 0,5 ≤ доля &lt; 0,9, <code translate="no">почти полностью</code> для ≥ 0,9. Для каждой платформы рассчитайте взвешенную долю как отношение суммы ограниченных минут к сумме длительностей только валидных событий. Выведите число валидных событий рядом.</p>
+<p><strong>Баллы.</strong> 1 за безопасное деление и ограничение, 0,5 за классификацию, 0,5 за взвешенную долю.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Посчитаем досмотр, ограничив валидные минуты длительностью. Затем по платформам найдём отношение сумм: сколько валидных минут посмотрели / сколько минут могли посмотреть. У невалидных событий нет веса ни в числителе, ни в знаменателе.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
@@ -4768,6 +4985,17 @@ print(result.tolist())
 <p>Получишь <code translate="no">[0.5, nan, nan]</code>. Ноль из нуля не становится нулевой долей. Для проверки классификации отдельно попробуй <code translate="no">NaN</code>, 0, 0.5, 0.8, 1 и значения чуть ниже порогов.</p>
 <p class="lesson-back"><a href="#solution-demo-4">К разделам конспекта</a></p></div></details>
 <details class="study-lesson" id="solve-4-api" data-kind="learn" data-search="5. API — запрос, ответ и итоговая таблица solve-4-api" data-context="Подробный разбор · Стриминг"><summary>5. API — запрос, ответ и итоговая таблица</summary><div>
+<!-- task-condition:start -->
+<details class="task-condition" id="solve-4-api-condition">
+<summary>Показать исходное условие</summary>
+<div>
+<h3>5. API · 10 минут</h3>
+<p>Скачайте каталог в режиме упражнения. Параметр <code translate="no">market="ru"</code>, страницы с 1 по <code translate="no">pages</code> из первого ответа, тайм-аут и проверка статуса на каждой странице. В каталоге возможны повторы <code translate="no">title_id</code> между страницами, оставьте запись со свежим <code translate="no">updated_at</code>. Разверните жанр из <code translate="no">meta.genre</code>, обогатите просмотры слева и покажите число событий без жанра. Контроль ошибки: отдельно вызовите страницу 3 и перехватите <code translate="no">requests.HTTPError</code>, не пытаясь читать её тело как каталог. Рабочая витрина должна сохраниться.</p>
+<p><strong>Баллы.</strong> 0,5 за запрос и страницы, 0,5 за нормализацию и свежую версию, 0,5 за обогащение и подсчёт, 0,5 за обработку 503.</p>
+</div>
+</details>
+<!-- task-condition:end -->
+
 <p>Нужно собрать рабочие страницы 1–2, выбрать последнюю версию фильма по updated_at, добавить жанр к просмотрам и отдельно обработать ошибку страницы 3. Рабочий каталог и ошибочный ответ должны храниться в разных переменных.</p>
 <h3>Полный код задачи</h3>
 <p>Этот блок выполняется после предыдущих задач своей демки. Запускай его целиком.</p>
