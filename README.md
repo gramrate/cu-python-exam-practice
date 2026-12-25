@@ -2,6 +2,8 @@
 
 [Открыть сайт подготовки](https://gramrate.github.io/cu-python-exam-practice/site/) · [Открыть справочник](https://gramrate.github.io/cu-python-exam-practice/site/#reference) · [Скачать ZIP](https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip)
 
+[Демка 1 — понятными словами](https://gramrate.github.io/cu-python-exam-practice/site/#demo-1-explained): `isna`, `errors="coerce"`, `indicator`, `.loc`, уникальные значения, сортировка, `reindex`, `subplots`, `twinx` и легенда. [Конспект в Markdown](obsidian/Экзамен/Демки/01-Кинотеатр/Понятными%20словами.md).
+
 | Папка | Содержимое |
 | --- | --- |
 | [site](site/) | Общий поиск, уроки с нуля, справочник, шпаргалка и пробники |

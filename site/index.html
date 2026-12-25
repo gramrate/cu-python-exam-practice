@@ -241,6 +241,7 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
 <nav class="toc" aria-label="Оглавление">
 <h2>Оглавление</h2>
 <ol><li><a href="#start">Начать с нуля</a></li><li><a href="#faq">Частые вопросы</a></li>
+<li><a href="#demo-1-explained">Демка 1 — понятными словами</a></li>
 <li><a href="#guide">Как устроен экзамен</a></li>
 <li><a href="#reference">Справочник</a></li><li><a href="#notes">Шпаргалка</a></li>
 <li><a href="#demo-1">Демка 1 — Кинотеатр</a></li>
@@ -567,6 +568,254 @@ table = pd.json_normalize(payload["items"])
 <details id="faq-get" data-search="get requests api params status timeout raise_for_status http запрос параметры json" data-kind="quick"><summary>Как сделать GET-запрос с параметрами и проверить ответ?</summary><div><div data-answer><p>Вызовите <code>requests.get(url, params={"limit": 10}, timeout=5)</code>. Затем <code>response.raise_for_status()</code> и <code>response.json()</code>. Тайм-аут возникает до получения ответа. Успешный HTTP-статус ещё не гарантирует корректный JSON.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
 <details id="faq-json" data-search="api json dataframe data frame json_normalize вложенный ответ датафрейм" data-kind="quick"><summary>Как превратить ответ API JSON в датафрейм?</summary><div><div data-answer><p>Найдите список записей в JSON. Для плоского списка словарей используйте <code>pd.DataFrame(items)</code>, для вложенных полей — <code>pd.json_normalize(items)</code>. Если записи лежат в <code>data.items</code>, сначала возьмите <code>payload["data"]["items"]</code>.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
 <details id="faq-offline" data-search="ноутбук jupyter offline офлайн архив zip ipynb данные csv excel api" data-kind="quick"><summary>Как решить пробник без интернета?</summary><div><div data-answer><p>Скачайте ZIP нужной демки, распакуйте и загрузите ноутбук, CSV и XLSX в одну папку Jupyter или ЦУЛаба. Откройте <code>.ipynb</code> и запустите первую ячейку. Таблицы читаются из файлов рядом с ноутбуком, а запросы идут через встроенный имитатор API. Для страницы без сети скачайте ZIP всего комплекта, распакуйте и откройте <code>site/index.html</code>.</p></div><a href="#demo-1">К примеру в конспекте</a></div></details></section>
+<section class="panel" id="demo-1-explained">
+<h2>Демка 1 — понятными словами</h2>
+<p>Конспект по вопросам из разбора: пропуски, соединение таблиц, агрегирование и графики. Примеры с <code translate="no">matched</code> и <code translate="no">monthly</code> используют результат задачи 1 демки «Кинотеатр». Общие примеры с <code translate="no">df</code> показывают синтаксис на условной таблице.</p>
+<p><a href="#solution-1">Решение задачи 1</a> · <a href="#solution-2">Решение задачи 2</a></p>
+<details id="explained-isna" data-kind="quick" data-search="isna is NA not available пропуски расшифровка NaN None NaT" data-context="Демка 1 — понятными словами">
+<summary>Что такое isna и как это расшифровывается?</summary><div>
+<p><code translate="no">isna</code> = <strong>is NA</strong> — «является ли пропущенным значением». <strong>NA</strong> означает <em>Not Available</em> — «значение недоступно».</p>
+<p><code translate="no">.isna()</code> возвращает <code translate="no">True</code> для пропуска и <code translate="no">False</code> для заполненного значения. Пропусками считаются <code translate="no">NaN</code>, <code translate="no">None</code>, <code translate="no">pd.NA</code>, <code translate="no">NaT</code>. Пустая строка <code translate="no">&quot;&quot;</code> пропуском не считается.</p>
+<pre><code class="language-python" translate="no">import pandas as pd
+
+s = pd.Series([10, None, 30])
+print(s.isna())
+# 0    False
+# 1     True
+# 2    False
+
+# Число пропусков в каждом столбце таблицы событий
+events.isna().sum()
+</code></pre>
+</div></details>
+<details id="explained-coerce" data-kind="quick" data-search="errors coerce errors-coarse erros-coarse преобразование ошибка дата bad-date" data-context="Демка 1 — понятными словами">
+<summary>Что означает errors=&quot;coerce&quot;?</summary><div>
+<p><strong>errors</strong> — «ошибки», <strong>coerce</strong> — «принудительно преобразовать». По смыслу: если значение не удалось преобразовать, заменить его на пропуск.</p>
+<p>Правильное написание — <code translate="no">errors=&quot;coerce&quot;</code>. При преобразовании чисел получается <code translate="no">NaN</code>, при преобразовании дат — <code translate="no">NaT</code>.</p>
+<pre><code class="language-python" translate="no">s = pd.Series([&quot;10&quot;, &quot;20&quot;, &quot;привет&quot;])
+numbers = pd.to_numeric(s, errors=&quot;coerce&quot;)
+# 10.0, 20.0, NaN
+
+parsed_dates = pd.to_datetime(events[&quot;event_at&quot;], errors=&quot;coerce&quot;)
+print(parsed_dates.isna().sum())
+</code></pre>
+<p>В демке строка <code translate="no">bad-date</code> сама по себе не пропуск. После преобразования она станет <code translate="no">NaT</code>, и <code translate="no">.isna()</code> её найдёт. Без <code translate="no">errors=&quot;coerce&quot;</code> такое значение вызвало бы ошибку.</p>
+</div></details>
+<details id="explained-indicator" data-kind="quick" data-search="indicator merge join джойн индикатор left_only right_only both без пары" data-context="Демка 1 — понятными словами">
+<summary>Что делает indicator=True при merge?</summary><div>
+<p><code translate="no">indicator=True</code> добавляет столбец <code translate="no">_merge</code>, который показывает, откуда взялась строка результата соединения.</p>
+<ul>
+<li><code translate="no">left_only</code> — строка из левой таблицы, которой не нашлось пары справа.</li>
+<li><code translate="no">right_only</code> — строка из правой таблицы, которой не нашлось пары слева.</li>
+<li><code translate="no">both</code> — ключ нашёлся в обеих таблицах.</li>
+</ul>
+<pre><code class="language-python" translate="no">merged = paid.merge(
+    users,
+    on=&quot;user_id&quot;,
+    how=&quot;left&quot;,
+    indicator=True,
+    validate=&quot;m:1&quot;
+)
+
+# ID событий, которым не нашлось пользователя
+orphans = merged.loc[merged[&quot;_merge&quot;] == &quot;left_only&quot;, &quot;event_id&quot;]
+print(len(orphans), orphans.tolist())
+
+# Только совпавшие записи для следующих задач
+matched = merged.loc[merged[&quot;_merge&quot;] == &quot;both&quot;].copy()
+</code></pre>
+<p>В демке слева стоят оплаты, справа — пользователи. Поэтому <code translate="no">left_only</code> означает «есть оплата, но пользователя нет в справочнике». Контрольный ответ: одна запись, <code translate="no">event_id=107</code>. При <code translate="no">how=&quot;left&quot;</code> строк <code translate="no">right_only</code> не будет; для проверки обеих сторон подходит <code translate="no">how=&quot;outer&quot;</code>.</p>
+</div></details>
+<details id="explained-loc" data-kind="quick" data-search="loc iloc строки столбцы метки индекс условие фильтрация" data-context="Демка 1 — понятными словами">
+<summary>Что такое .loc?</summary><div>
+<p><code translate="no">.loc</code> выбирает строки и столбцы по меткам или по условию. Шаблон: <code translate="no">df.loc[строки, столбцы]</code>.</p>
+<pre><code class="language-python" translate="no">df.loc[5, &quot;name&quot;]            # метка строки 5, столбец name
+df.loc[:, [&quot;name&quot;, &quot;age&quot;]]   # все строки, два столбца
+df.loc[df[&quot;age&quot;] &gt; 18]       # строки по условию
+
+# Изменение значений по условию
+df.loc[df[&quot;age&quot;] &lt; 18, &quot;status&quot;] = &quot;ребёнок&quot;
+</code></pre>
+<p>В первом примере <code translate="no">5</code> — метка индекса. Она не обязательно означает пятую строку по порядку. Для выбора по позиции есть <code translate="no">.iloc</code>: например, <code translate="no">df.iloc[4]</code> выбирает пятую строку, потому что отсчёт начинается с нуля.</p>
+<p>В выражении <code translate="no">merged.loc[merged[&quot;_merge&quot;] == &quot;left_only&quot;, &quot;event_id&quot;]</code> условие выбирает строки без пары, а <code translate="no">&quot;event_id&quot;</code> — нужный столбец.</p>
+</div></details>
+<details id="explained-nunique" data-kind="quick" data-search="nunique уникальные пользователи плательщики groupby agg payments revenue payers" data-context="Демка 1 — понятными словами">
+<summary>Как посчитать уникальных при агрегировании?</summary><div>
+<p><code translate="no">nunique</code> считает количество уникальных значений. В задаче 1 нужны уникальные плательщики по месяцам.</p>
+<pre><code class="language-python" translate="no">matched[&quot;month&quot;] = matched[&quot;event_at&quot;].dt.to_period(&quot;M&quot;)
+
+monthly = (
+    matched.groupby(&quot;month&quot;)
+    .agg(
+        payments=(&quot;event_id&quot;, &quot;size&quot;),
+        revenue=(&quot;amount&quot;, &quot;sum&quot;),
+        payers=(&quot;user_id&quot;, &quot;nunique&quot;)
+    )
+    .sort_index()
+)
+</code></pre>
+<ul>
+<li><code translate="no">payments</code> — число событий: <code translate="no">size</code> считает строки.</li>
+<li><code translate="no">revenue</code> — выручка: <code translate="no">sum</code> складывает суммы.</li>
+<li><code translate="no">payers</code> — число разных пользователей: <code translate="no">nunique</code> считает каждый ID один раз внутри месяца.</li>
+</ul>
+<p>Без группировки: <code translate="no">matched[&quot;user_id&quot;].nunique()</code>. По умолчанию пропуски не учитываются. Чтобы считать пропуск отдельным значением, используй <code translate="no">.nunique(dropna=False)</code>.</p>
+</div></details>
+<details id="explained-sort" data-kind="quick" data-search="sort_index sort_values reset_index as_index сортировка индекс месяц агрегирование" data-context="Демка 1 — понятными словами">
+<summary>Как сортировать агрегаты и почему sort_index сортирует месяцы?</summary><div>
+<p><code translate="no">.sort_values(&quot;revenue&quot;, ascending=False)</code> сортирует по выручке от большей к меньшей. Для числа плательщиков укажи <code translate="no">&quot;payers&quot;</code>.</p>
+<pre><code class="language-python" translate="no">by_revenue = monthly.sort_values(&quot;revenue&quot;, ascending=False)
+by_payers = monthly.sort_values(&quot;payers&quot;, ascending=False)
+</code></pre>
+<p><code translate="no">ascending=True</code> означает порядок от меньшего к большему; это значение по умолчанию.</p>
+<p>В задаче 1 по условию нужна сортировка по месяцу. <code translate="no">groupby(&quot;month&quot;)</code> по умолчанию делает месяц индексом результата — меткой каждой строки. Поэтому <code translate="no">.sort_index()</code> сортирует именно месяцы.</p>
+<pre><code class="language-text" translate="no">         payments  revenue  payers
+month
+2026-01         3    650.0       2
+2026-02         3    850.0       3
+2026-03         2    600.0       2
+</code></pre>
+<p>Если нужен месяц в обычном столбце, используй <code translate="no">.reset_index()</code>, затем <code translate="no">.sort_values(&quot;month&quot;)</code>. Или сразу группируй через <code translate="no">groupby(&quot;month&quot;, as_index=False)</code>.</p>
+</div></details>
+<details id="explained-reindex" data-kind="quick" data-search="reindex heat_data heat data unstack fill_value range дни недели тепловая карта" data-context="Демка 1 — понятными словами">
+<summary>Зачем reindex в heat_data?</summary><div>
+<p><code translate="no">.reindex(columns=range(7), fill_value=0)</code> задаёт все семь столбцов дней недели в порядке от <code translate="no">0</code> (понедельник) до <code translate="no">6</code> (воскресенье).</p>
+<pre><code class="language-python" translate="no">heat_data = (
+    matched.assign(weekday=matched[&quot;event_at&quot;].dt.dayofweek)
+    .groupby([&quot;platform&quot;, &quot;weekday&quot;])
+    .size()
+    .unstack(fill_value=0)
+    .reindex(columns=range(7), fill_value=0)
+)
+</code></pre>
+<ul>
+<li><code translate="no">.assign(...)</code> добавляет день недели к каждому событию.</li>
+<li><code translate="no">.groupby(...).size()</code> считает события для каждой пары «платформа + день».</li>
+<li><code translate="no">.unstack(fill_value=0)</code> превращает дни в столбцы и заполняет нулями отсутствующие сочетания среди найденных платформ и дней.</li>
+<li><code translate="no">.reindex(...)</code> добавляет дни, которых вообще не было в данных, и задаёт календарный порядок столбцов.</li>
+</ul>
+<p>Например, если ни одного события не было в воскресенье, после <code translate="no">.unstack()</code> столбца <code translate="no">6</code> не будет. <code translate="no">.reindex()</code> добавит его с нулями.</p>
+<p><code translate="no">.reindex()</code> и <code translate="no">.reset_index()</code> — разные методы. Первый задаёт нужные метки и их порядок, второй превращает индекс обратно в столбец.</p>
+</div></details>
+<details id="explained-subplots" data-kind="quick" data-search="fig ax1 ax2 ax_revenue ax_heat subplots холст графики figsize" data-context="Демка 1 — понятными словами">
+<summary>Что такое fig, ax1, ax2 и subplots?</summary><div>
+<p><code translate="no">plt.subplots()</code> создаёт весь холст и области для рисования графиков на нём.</p>
+<pre><code class="language-python" translate="no">fig, (ax_revenue, ax_heat) = plt.subplots(
+    1, 2, figsize=(11, 4), layout=&quot;constrained&quot;
+)
+</code></pre>
+<ul>
+<li><code translate="no">fig</code> — весь холст целиком.</li>
+<li><code translate="no">ax_revenue</code> — область левого графика.</li>
+<li><code translate="no">ax_heat</code> — область правого графика.</li>
+<li><code translate="no">1, 2</code> — один ряд, два столбца.</li>
+<li><code translate="no">figsize=(11, 4)</code> — ширина и высота всего холста в дюймах.</li>
+<li><code translate="no">layout=&quot;constrained&quot;</code> — автоматическая раскладка с местом под подписи.</li>
+</ul>
+<p><code translate="no">ax1</code> и <code translate="no">ax2</code> — обычные имена переменных. В демке им даны более понятные имена: <code translate="no">ax_revenue</code> и <code translate="no">ax_heat</code>. Объект <code translate="no">Axes</code> — вся область отдельного графика, а не только линия оси X или Y.</p>
+<pre><code class="language-python" translate="no">ax_revenue.plot(months, monthly[&quot;revenue&quot;])
+sns.heatmap(heat_data, ax=ax_heat)
+</code></pre>
+<p>Первую линию рисуем слева, тепловую карту — справа.</p>
+</div></details>
+<details id="explained-twinx" data-kind="quick" data-search="twinx color вторая ось шкала общая X независимая Y дублировать цвет" data-context="Демка 1 — понятными словами">
+<summary>Что делает twinx и зачем указывать color?</summary><div>
+<p><code translate="no">twinx()</code> создаёт поверх выбранной области графика ещё одну область с общей осью X и независимой осью Y справа. Данные и линии не копируются: новую линию нужно нарисовать отдельно.</p>
+<pre><code class="language-python" translate="no">ax_payments = ax_revenue.twinx()
+
+ax_revenue.plot(months, monthly[&quot;revenue&quot;], label=&quot;Выручка&quot;)
+ax_payments.plot(
+    months, monthly[&quot;payments&quot;],
+    color=&quot;tab:orange&quot;, label=&quot;Оплаты&quot;
+)
+</code></pre>
+<p>Здесь два отдельных графика, созданных <code translate="no">subplots()</code>. У левого графика добавлена вторая шкала Y:</p>
+<ul>
+<li>Левый график: месяцы по X, выручка в рублях по Y слева, число оплат по Y справа.</li>
+<li>Правый график: отдельная тепловая карта в <code translate="no">ax_heat</code>.</li>
+</ul>
+<p><code translate="no">subplots()</code> создаёт отдельные графики. <code translate="no">twinx()</code> добавляет вторую шкалу Y к одному из них. Поэтому <code translate="no">ax_payments</code> и <code translate="no">ax_heat</code> — разные области с разными задачами.</p>
+<p>Если <code translate="no">color=</code> не указывать, Matplotlib выберет цвет автоматически. У <code translate="no">ax_revenue</code> и <code translate="no">ax_payments</code> свои очереди цветов, поэтому первые линии на них могут получить одинаковый цвет. <code translate="no">color=&quot;tab:orange&quot;</code> делает линию оплат отличимой. В полном решении линии также отличаются маркерами и типом штриха.</p>
+</div></details>
+<details id="explained-legend" data-kind="quick" data-search="legend handles loc best label легенда подписи линии запятая" data-context="Демка 1 — понятными словами">
+<summary>Что делает legend с handles и loc=&quot;best&quot;?</summary><div>
+<p><code translate="no">.legend()</code> добавляет легенду — подписи, объясняющие, какая линия что показывает. <code translate="no">handles</code> задаёт линии для легенды, а <code translate="no">loc=&quot;best&quot;</code> автоматически выбирает место с наименьшим перекрытием данных.</p>
+<pre><code class="language-python" translate="no">line_revenue, = ax_revenue.plot(
+    months, monthly[&quot;revenue&quot;], &quot;o-&quot;, label=&quot;Выручка&quot;
+)
+line_payments, = ax_payments.plot(
+    months, monthly[&quot;payments&quot;],
+    &quot;s--&quot;, color=&quot;tab:orange&quot;, label=&quot;Оплаты&quot;
+)
+
+ax_revenue.legend(
+    handles=[line_revenue, line_payments],
+    loc=&quot;best&quot;
+)
+</code></pre>
+<p>Текст подписей берётся из <code translate="no">label</code>. Обе линии указываем явно, потому что они нарисованы на разных объектах осей: <code translate="no">ax_revenue</code> и <code translate="no">ax_payments</code>. Сам по себе <code translate="no">ax_revenue.legend()</code> подхватит только свою линию выручки.</p>
+<p>Запятая в <code translate="no">line_revenue, = ...</code> достаёт единственную линию из списка, который возвращает <code translate="no">.plot()</code>.</p>
+</div></details>
+<details id="explained-task-2" data-kind="quick" data-search="демка 1 задача 2 визуализация полное решение кинотеатр графики heatmap" data-context="Демка 1 — понятными словами">
+<summary>Полное решение задачи 2 — визуализация</summary><div>
+<p>Сначала выполни задачу 1, чтобы появились <code translate="no">monthly</code> и <code translate="no">matched</code>. Затем запусти этот блок.</p>
+<pre><code class="language-python" translate="no">import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Один холст, два графика
+fig, (ax_revenue, ax_heat) = plt.subplots(
+    1, 2, figsize=(11, 4), layout=&quot;constrained&quot;
+)
+
+# Слева: выручка и количество оплат
+months = monthly.index.astype(str)
+ax_payments = ax_revenue.twinx()
+
+line_revenue, = ax_revenue.plot(
+    months, monthly[&quot;revenue&quot;],
+    &quot;o-&quot;, label=&quot;Выручка&quot;
+)
+line_payments, = ax_payments.plot(
+    months, monthly[&quot;payments&quot;],
+    &quot;s--&quot;, color=&quot;tab:orange&quot;, label=&quot;Оплаты&quot;
+)
+
+ax_revenue.set(
+    title=&quot;Оплаты по месяцам&quot;,
+    xlabel=&quot;Месяц&quot;,
+    ylabel=&quot;Выручка, руб.&quot;
+)
+ax_payments.set_ylabel(&quot;Оплаты, шт.&quot;)
+ax_revenue.legend(
+    handles=[line_revenue, line_payments],
+    loc=&quot;best&quot;
+)
+
+# Справа: события по платформе и дню недели
+heat_data = (
+    matched.assign(weekday=matched[&quot;event_at&quot;].dt.dayofweek)
+    .groupby([&quot;platform&quot;, &quot;weekday&quot;])
+    .size()
+    .unstack(fill_value=0)
+    .reindex(columns=range(7), fill_value=0)
+)
+
+sns.heatmap(
+    heat_data, annot=True, fmt=&quot;d&quot;,
+    cmap=&quot;Blues&quot;, ax=ax_heat
+)
+ax_heat.set(
+    title=&quot;Число оплат&quot;,
+    xlabel=&quot;День недели (0 = пн)&quot;,
+    ylabel=&quot;Платформа&quot;
+)
+
+plt.show()
+</code></pre>
+<p><code translate="no">annot=True</code> показывает числа внутри ячеек тепловой карты, <code translate="no">fmt=&quot;d&quot;</code> задаёт целочисленный формат, <code translate="no">cmap=&quot;Blues&quot;</code> — синюю палитру. В демке сумма всех ячеек должна равняться 8.</p>
+<p>У Seaborn тепловая карта также получает шкалу цвета сбоку. Она показывает, как цвет связан с числом событий; это отдельный элемент от второй шкалы Y левого графика.</p>
+</div></details>
+</section>
 <section class="panel" id="guide"><h2>Как устроен экзамен</h2><section id="guide-1" data-search="" data-kind="practice" data-context="Как устроен экзамен"><h3>Четыре тренировки</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица"><table>
 <thead>
@@ -1688,7 +1937,7 @@ payload = json.loads('{"items": [{"id": 1}]}')</code></pre><p>Для JSON из r
 <p>Получите события календаря за февраль 2026 через GET с параметрами <code>year</code> и <code>month</code>, тайм-аутом 5 секунд и проверкой HTTP-статуса до вызова <code>json()</code>. Соберите <code>calendar</code> с колонками <code>date</code>, <code>name</code>, <code>kind</code>. Приведите <code>date</code> к типу даты. Посчитайте, сколько совпавших платных событий произошло в даты из <code>calendar</code>. Сравнивайте календарные даты.</p>
 <p><strong>Баллы.</strong> 1 за GET с параметрами, тайм-аутом и проверкой статуса, 1 за таблицу и подсчёт.</p>
 <p><a href="#solution">Открыть разбор после прохождения</a></p></section></section>
-<section class="panel" id="solution"><h2>Демка 1 — разбор</h2><p><a href="#demo-1">К условиям</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%94%D0%B5%D0%BC%D0%BA%D0%B8/01-%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80/%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Ноутбук с данными</a></p>
+<section class="panel" id="solution"><h2>Демка 1 — разбор</h2><p><a href="#demo-1-explained">Понятными словами: команды pandas и устройство графиков</a></p><p><a href="#demo-1">К условиям</a> · <a href="../obsidian/%D0%AD%D0%BA%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD/%D0%94%D0%B5%D0%BC%D0%BA%D0%B8/01-%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80/%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80.ipynb" download>Ноутбук с данными</a></p>
 <p>Разбор идёт сверху вниз и использует переменные из предыдущих блоков. В отдельной копии ноутбука запустите ячейку подготовки и вставьте блоки кода по порядку. После каждой части сверяйте контрольные числа. Пять блоков соответствуют шкале в условии.</p>
 <section id="solution-1" data-search="" data-kind="practice" data-context="Демка 1 — разбор"><h3>1. Pandas</h3>
 <p>Дубликаты ищем на исходных строках. Строка <code>bad-date</code> ещё не выглядит как пропуск, поэтому даты проверяем после <code>errors="coerce"</code>. Сначала соединяем слева и считаем строки без пары. Если сразу сделать <code>inner</code>, они пропадут из аудита. <code>validate="m:1"</code> проверяет, что справа один пользователь на ключ.</p>
