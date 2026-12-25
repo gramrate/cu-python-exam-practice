@@ -20,15 +20,27 @@ API — способ получить данные у программы по а
 
 ```python
 # В тетради демки 1 сначала выполни первую ячейку.
+# Отправим GET с параметрами params; timeout=5 ограничивает ожидание ответа.
 response = api.get(
     API_URL,
     params={"year": 2026, "month": 2},
     timeout=5,
 )
+
+# Покажем HTTP-статус ответа; 200 означает успешный запрос.
 print(response.status_code)
+
+# Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
 response.raise_for_status()
+
+# Разберём тело JSON: объект превратится в словарь, массив — в список Python.
 payload = response.json()
+
+# Покажем тип объекта: так видно, получились таблица, столбец,
+# список, словарь или строка.
 print(type(payload).__name__)
+
+# Покажем разобранный ответ API.
 print(payload)
 ```
 
@@ -48,22 +60,47 @@ print(payload)
 Вот функция для задания, где выдан действующий URL. Определение функции само не отправляет запрос. Вызови её, передав адрес из задания.
 
 ```python
+# Подключим requests для HTTP-запросов и проверки ответов.
 import requests
+
+# Подключим pandas: pd читает файлы и обрабатывает таблицы.
 import pandas as pd
 
+
+# Функция получает URL календаря и возвращает таблицу с датами.
 def load_calendar(url):
+    # Отправим GET с параметрами params; timeout=5
+    # ограничивает ожидание ответа.
     response = requests.get(
         url,
         params={"year": 2026, "month": 2},
         timeout=5,
     )
+
+    # Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
     response.raise_for_status()
+
+    # Разберём тело JSON: объект превратится в словарь,
+    # массив — в список Python.
     payload = response.json()
+
+    # Достанем payload['data']['days'] из ответа; этот вложенный блок
+    # нужен следующему шагу.
     records = payload["data"]["days"]
+
+    # Сопоставим каждой дате код дня; строки календаря будут
+    # использоваться при соединении.
     calendar = pd.DataFrame(records)
+
+    # Сделаем отдельную копию выбранных данных для дальнейших изменений.
     calendar = calendar[["date", "name", "kind"]].copy()
+
+    # Преобразуем текст в даты.
     calendar["date"] = pd.to_datetime(calendar["date"])
+
+    # Вернём calendar из функции вызывающему коду.
     return calendar
+
 
 # Когда в условии дан действующий адрес:
 # calendar = load_calendar(url_из_условия)
@@ -92,10 +129,21 @@ def load_calendar(url):
 `response.text` — тело как строка. `response.json()` — тело как объект Python. Если API возвращает текстовую строку календаря или HTML, `json()` не подойдёт. Статус 200 тоже может сопровождаться HTML, поэтому при ошибке разбора смотри `response.headers.get("Content-Type")` и короткий фрагмент `response.text`. Ответы с токенами и личными данными целиком не печатай.
 
 ```python
+# Отправим GET с параметрами params; timeout=5 ограничивает ожидание ответа.
 response = api.get(API_URL, params={"year": 2026, "month": 2}, timeout=5)
+
+# Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
 response.raise_for_status()
+
+# Выведем рассчитанные значения, чтобы проверить результат этого шага.
 print(response.headers.get("Content-Type"))
-print(type(response.text).__name__)    # str
+
+# Покажем тип объекта: так видно, получились таблица, столбец,
+# список, словарь или строка.
+print(type(response.text).__name__)  # str
+
+# Покажем тип объекта: так видно, получились таблица, столбец,
+# список, словарь или строка.
 print(type(response.json()).__name__)  # dict
 ```
 
@@ -105,8 +153,11 @@ print(type(response.json()).__name__)  # dict
 После `json()` словарь выглядит как `{ключ: значение}`, список — как `[элемент, элемент]`. У словаря берёшь значение по имени ключа, у списка — по позиции с нуля. JSON-значения `null`, `true`, `false` превращаются в Python `None`, `True`, `False` автоматически.
 
 ```python
+# Подключим pandas: pd читает файлы и обрабатывает таблицы.
 import pandas as pd
 
+# Подготовим учебный ответ API: словари содержат поля,
+# списки — наборы записей.
 payload = {
     "data": {
         "days": [
@@ -115,11 +166,27 @@ payload = {
         ]
     }
 }
-print(list(payload))                  # ['data']
-records = payload["data"]["days"]     # весь список записей
-print(type(records).__name__)         # list
-print(records[0]["date"])             # 2026-02-05
-calendar = pd.DataFrame(records)      # одна запись списка = одна строка
+
+# Выведем рассчитанные значения, чтобы проверить результат этого шага.
+print(list(payload))  # ['data']
+
+# Достанем payload['data']['days'] из ответа; этот вложенный блок
+# нужен следующему шагу.
+records = payload["data"]["days"]  # весь список записей
+
+# Покажем тип объекта: так видно, получились таблица, столбец,
+# список, словарь или строка.
+print(type(records).__name__)  # list
+
+# Покажем выбранные поля таблицы; значения останутся в порядке
+# соответствующих строк.
+print(records[0]["date"])  # 2026-02-05
+
+# Сопоставим каждой дате код дня; строки календаря будут
+# использоваться при соединении.
+calendar = pd.DataFrame(records)  # одна запись списка = одна строка
+
+# Покажем таблицу календаря.
 display(calendar)
 ```
 
@@ -133,20 +200,45 @@ display(calendar)
 Перед этим примером выполни первую ячейку тетради и задачу 1. `matched` — очищенные платные события, которым нашёлся пользователь; его `event_at` уже имеет тип datetime. Если решаешь только API-часть отдельно, сначала собери `matched` по разбору задачи 1.
 
 ```python
+# Отправим GET с параметрами params; timeout=5 ограничивает ожидание ответа.
 response = api.get(API_URL, params={"year": 2026, "month": 2}, timeout=5)
+
+# Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
 response.raise_for_status()
+
+# Разберём тело JSON: объект превратится в словарь, массив — в список Python.
 payload = response.json()
+
+# Достанем payload['data']['days'] из ответа; этот вложенный блок
+# нужен следующему шагу.
 records = payload["data"]["days"]
 
+# Сопоставим каждой дате код дня; строки календаря будут
+# использоваться при соединении.
 calendar = pd.DataFrame(records)[["date", "name", "kind"]].copy()
+
+# Преобразуем текст в даты.
 calendar["date"] = pd.to_datetime(calendar["date"])
 
+# Нормализуем даты до полуночи: сравнение дней будет работать
+# независимо от времени события.
 event_dates = matched["event_at"].dt.normalize()
+
+# Нормализуем даты до полуночи: сравнение дней будет работать
+# независимо от времени события.
 calendar_dates = calendar["date"].dt.normalize()
+
+# Для каждого платного события проверим, есть ли его календарная
+# дата в списке дат API.
 is_event_day = event_dates.isin(calendar_dates)
 
+# Покажем таблицу календаря.
 display(calendar)
+
+# Покажем выбранные строки и поля, чтобы проверить отбор.
 display(matched.loc[is_event_day, ["event_id", "event_at", "amount"]])
+
+# Покажем показатель «Оплат в даты из календаря» и рассчитанное значение.
 print("Оплат в даты из календаря:", int(is_event_day.sum()))
 ```
 
@@ -162,18 +254,33 @@ print("Оплат в даты из календаря:", int(is_event_day.sum())
 В ответе фитнес-клуба список называется `items`, а имя тренера находится в `coach.name`. После `pd.json_normalize` вложенный словарь становится колонкой с точкой в имени. Сам `pd.DataFrame` оставил бы словарь `coach` в одной ячейке.
 
 ```python
+# Отправим GET с параметрами params; timeout=5 ограничивает ожидание ответа.
 response = api.get(
     API_URL,
     params={"city": "Казань", "limit": 2},
     timeout=5,
 )
+
+# Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
 response.raise_for_status()
+
+# Разберём тело JSON: объект превратится в словарь, массив — в список Python.
 payload = response.json()
 
+# Развернём записи JSON в плоскую таблицу; вложенные ключи соединятся точкой.
 classes = pd.json_normalize(payload["items"])
+
+# Переименуем колонки по словарю: слева старое имя, справа новое.
 classes = classes.rename(columns={"coach.name": "coach_name"})
+
+# Оставим требуемые поля расписания: ID занятия, название и имя тренера.
 classes = classes[["class_id", "title", "coach_name"]]
+
+# Отсортируем строки по значениям указанных колонок;
+# ascending=False задаёт убывание.
 classes = classes.sort_values("class_id").reset_index(drop=True)
+
+# Покажем расписание с именами тренеров.
 display(classes)
 ```
 
@@ -189,21 +296,50 @@ display(classes)
 Ниже функция для двух этих демок. Определи её в тетради один раз, затем используй с нужными параметрами. `api` и `API_URL` берутся из первой ячейки текущей демки.
 
 ```python
+# Соберём все страницы API в одну таблицу. params — общие параметры запроса.
 def collect_pages(params):
     # dict(...) создаёт копию, исходный словарь не меняется.
     first_params = dict(params, page=1)
+
+    # Отправим GET с параметрами params; timeout=5
+    # ограничивает ожидание ответа.
     response = api.get(API_URL, params=first_params, timeout=5)
+
+    # Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
     response.raise_for_status()
+
+    # Разберём тело JSON: объект превратится в словарь,
+    # массив — в список Python.
     first = response.json()
+
+    # Возьмём из первого ответа общее число страниц.
     pages = first["pages"]
+
+    # Скопируем записи первой страницы в общий список rows для
+    # дальнейшего пополнения.
     rows = list(first["items"])
 
+    # Переберём оставшиеся страницы; pages + 1 нужен, чтобы включить
+    # последнюю страницу в range.
     for page in range(2, pages + 1):
+        # Отправим GET с параметрами params; timeout=5
+        # ограничивает ожидание ответа.
         response = api.get(API_URL, params=dict(params, page=page), timeout=5)
+
+        # Проверим HTTP-статус до чтения JSON: ответ
+        # 4xx/5xx вызовет HTTPError.
         response.raise_for_status()
+
+        # Разберём тело JSON: объект превратится в словарь,
+        # массив — в список Python.
         payload = response.json()
+
+        # Добавим каждый элемент очередной страницы в общий список;
+        # вложенного списка не будет.
         rows.extend(payload["items"])
 
+    # Вернём одну таблицу: вложенные поля JSON станут
+    # колонками с точкой в имени.
     return pd.json_normalize(rows)
 ```
 
@@ -217,12 +353,22 @@ def collect_pages(params):
 Сначала выполни первую ячейку и определи `collect_pages` из предыдущего раздела. Если задача 1 уже решена, `monthly` должна быть витриной по месяцу и `region_code`. Для соединения удобно держать эти ключи обычными колонками: после `groupby(...).agg(...)` вызови `reset_index()`, если они стали индексом.
 
 ```python
+# Получим все страницы каталога с указанными параметрами и объединим записи.
 zones = collect_pages({"active": 1})
+
+# Переименуем колонки по словарю: слева старое имя, справа новое.
 zones = zones.rename(columns={"region.code": "region_code"})
+
+# Оставим ID зоны, код региона и тариф.
 zones = zones[["zone_id", "region_code", "fee"]]
+
+# Покажем полученные тарифы зон.
 display(zones)
 
 # У monthly колонки: month, region_code и рассчитанные метрики.
+# Соединим таблицы по region_code: how="left" — сохраним все строки слева.
+# validate проверит уникальность ключа справа. _merge
+# покажет, нашлась ли пара.
 monthly_with_fee = monthly.merge(
     zones,
     on="region_code",
@@ -230,10 +376,16 @@ monthly_with_fee = monthly.merge(
     validate="m:1",
     indicator=True,
 )
+
+# Найдём регионы без присоединённого тарифа и уберём повторы кодов.
 missing_regions = monthly_with_fee.loc[
     monthly_with_fee["_merge"].eq("left_only"), "region_code"
 ].drop_duplicates()
+
+# Покажем показатель «Регионы без тарифа» и рассчитанное значение.
 print("Регионы без тарифа:", missing_regions.tolist())
+
+# Покажем итоговую таблицу без служебной колонки _merge.
 display(monthly_with_fee.drop(columns="_merge"))
 ```
 
@@ -247,17 +399,30 @@ display(monthly_with_fee.drop(columns="_merge"))
 Запусти первую ячейку тетради «Стриминг» и определи `collect_pages`. Рабочий каталог состоит из страниц 1–2: именно такое `pages` приходит в первом ответе. Страница 3 нужна отдельным запросом только для проверки обработки ошибки.
 
 ```python
+# Получим все страницы каталога с указанными параметрами и объединим записи.
 catalog = collect_pages({"market": "ru"})
+
+# Преобразуем текст в даты.
 catalog["updated_at"] = pd.to_datetime(catalog["updated_at"])
+
+# Отсортируем каталог по updated_at, оставим свежую запись title_id и
+# переименуем meta.genre в genre.
 catalog = (
     catalog.sort_values("updated_at", kind="stable")
     .drop_duplicates("title_id", keep="last")
     .rename(columns={"meta.genre": "genre"})
 )
+
+# Оставим ID фильма, актуальный жанр и дату обновления записи.
 catalog = catalog[["title_id", "genre", "updated_at"]]
+
+# Покажем каталог с актуальными жанрами.
 display(catalog)
 
 # matched — просмотры после очистки задачи 1.
+# Соединим таблицы по title_id: how="left" — сохраним все строки слева.
+# validate проверит уникальность ключа справа. _merge
+# покажет, нашлась ли пара.
 views_with_genre = matched.merge(
     catalog,
     on="title_id",
@@ -265,15 +430,25 @@ views_with_genre = matched.merge(
     validate="m:1",
     indicator=True,
 )
+
+# Покажем показатель «Событий без жанра» и рассчитанное значение.
 print("Событий без жанра:", int(views_with_genre["genre"].isna().sum()))
 
+# Обработаем ожидаемые ошибки отдельно, чтобы было понятно, на
+# каком шаге возник сбой.
 try:
+    # Отправим GET с параметрами params; timeout=5
+    # ограничивает ожидание ответа.
     response = api.get(API_URL, params={"market": "ru", "page": 3}, timeout=5)
+
+    # Проверим HTTP-статус до чтения JSON: ответ 4xx/5xx вызовет HTTPError.
     response.raise_for_status()
 except requests.HTTPError as error:
+    # Покажем показатель «Учебная ошибка HTTP» и рассчитанное значение.
     print("Учебная ошибка HTTP:", error.response.status_code)
 
 # Каталог и обогащённая таблица остаются в отдельных переменных.
+# Покажем итоговую таблицу без служебной колонки _merge.
 display(views_with_genre.drop(columns="_merge"))
 ```
 
@@ -289,24 +464,52 @@ display(views_with_genre.drop(columns="_merge"))
 В сетевом задании запрос может не получить ответ вообще. `Timeout` означает превышение ожидания, `ConnectionError` — проблему соединения. Если ответ получен, `raise_for_status()` проверяет HTTP. Если HTTP успешен, `json()` ещё может упасть из-за неподходящего тела.
 
 ```python
+# Функция выполнит GET, проверит HTTP-статус и разберёт JSON; ошибки
+# передаст вызывающему коду.
 def request_json(url, params):
+    # Обработаем ожидаемые ошибки отдельно, чтобы было понятно, на
+    # каком шаге возник сбой.
     try:
+        # Отправим GET с параметрами params; timeout=5
+        # ограничивает ожидание ответа.
         response = requests.get(url, params=params, timeout=5)
+
+        # Проверим HTTP-статус до чтения JSON: ответ
+        # 4xx/5xx вызовет HTTPError.
         response.raise_for_status()
     except requests.Timeout:
+        # Выведем рассчитанные значения, чтобы проверить результат этого шага.
         print("Истёк тайм-аут. Проверь доступность сервера.")
+
+        # Передадим ошибку выше: следующий шаг не должен использовать
+        # некорректный результат.
         raise
     except requests.HTTPError as error:
+        # Покажем показатель «Ошибка HTTP» и рассчитанное значение.
         print("Ошибка HTTP:", error.response.status_code)
+
+        # Передадим ошибку выше: следующий шаг не должен использовать
+        # некорректный результат.
         raise
     except requests.ConnectionError:
+        # Выведем рассчитанные значения, чтобы проверить результат этого шага.
         print("Нет соединения. Проверь URL и сеть.")
+
+        # Передадим ошибку выше: следующий шаг не должен использовать
+        # некорректный результат.
         raise
 
+    # Обработаем ожидаемые ошибки отдельно, чтобы было понятно, на
+    # каком шаге возник сбой.
     try:
+        # Вернём разобранный JSON вызывающему коду.
         return response.json()
     except ValueError:
+        # Выведем рассчитанные значения, чтобы проверить результат этого шага.
         print("Сервер ответил, но тело не удалось разобрать как JSON.")
+
+        # Передадим ошибку выше: следующий шаг не должен использовать
+        # некорректный результат.
         raise
 ```
 
@@ -315,13 +518,28 @@ def request_json(url, params):
 Если JSON разобрался, но его форма не соответствует условию, проверяй схему отдельно. Пустой список `items=[]` — допустимая пустая выдача; отсутствующий обязательный `items` — другая ситуация.
 
 ```python
+# Проверим поле items и превратим его записи в таблицу.
 def items_table(payload):
+    # Достанем payload['items'] из ответа; этот вложенный блок
+    # нужен следующему шагу.
     items = payload["items"]
+
+    # Если items оказался не списком, остановимся с понятной ошибкой.
     if not isinstance(items, list):
+        # Остановим выполнение и объясним причину ошибки.
         raise ValueError("В поле items ожидался список записей")
+
+    # Вернём одну таблицу: вложенные поля JSON станут
+    # колонками с точкой в имени.
     return pd.json_normalize(items)
 
+
+# Выстроим строки или столбцы в заданном порядке; отсутствующие значения
+# заполним через fill_value, если он задан.
 empty = items_table({"items": []}).reindex(columns=["id", "name"])
+
+# Покажем размеры данных: у таблицы shape — это (строки, столбцы), у
+# массива — длины измерений.
 print(empty.shape)  # (0, 2): пустая таблица с известными колонками
 ```
 
