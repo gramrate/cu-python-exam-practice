@@ -193,6 +193,28 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
 }
 .demo-files { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem; }
 .demo-files a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; }
+
+/* Study guides and topic navigation reuse the document's reading layout. */
+.faq-topics { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.2rem 0 .4rem; }
+.faq-topics a { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:.45rem .8rem; border:1px solid var(--rule); border-radius:.35rem; text-decoration:none; font-weight:650; }
+.faq-topics a:hover { background:#e9eff3; border-color:#7396b5; }
+.faq-topics a[aria-current="true"] { color:var(--white); background:var(--blue); border-color:var(--blue); }
+.faq-count { font-size:.8rem; font-variant-numeric:tabular-nums; }
+.faq-status { color:var(--muted); font-size:.9rem; }
+.faq-group { scroll-margin-top:1rem; }
+.faq-group h3 { margin:1.4rem 0 .5rem; }
+.faq-question { background:var(--white); }
+.faq-question > summary { padding:1rem .75rem; line-height:1.4; }
+.faq-question > summary:hover,.study-lesson > summary:hover { background:#e9eff3; }
+.faq-question > div { padding:.1rem 1rem 1.2rem; }
+.study-index ul { margin:.6rem 0 1.1rem; padding-left:1.2rem; }
+.study-index a { display:inline-flex; align-items:center; min-height:44px; }
+.study-lesson { scroll-margin-top:1rem; }
+.study-lesson > summary { padding:.9rem .5rem; line-height:1.4; }
+.study-lesson[open] > summary { border-bottom:1px solid var(--rule); margin-bottom:1rem; }
+.study-lesson > div { padding:0 clamp(.7rem,2vw,1.25rem) 1rem; }
+.study-lesson h3 { margin-top:1.4rem; }
+@media print { .faq-topics,.faq-status,.study-index { display:none; } }
 </style>
 </head>
 <body id="top">
@@ -240,7 +262,7 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
 </section><main id="content" class="wrap">
 <nav class="toc" aria-label="Оглавление">
 <h2>Оглавление</h2>
-<ol><li><a href="#start">Начать с нуля</a></li><li><a href="#faq">Частые вопросы</a></li>
+<ol><li><a href="#start">Начать с нуля</a></li><li><a href="#all-demos-guide">Конспект всех 4 демок</a></li><li><a href="#api-course">API с нуля</a></li><li><a href="#faq">Частые вопросы</a></li>
 <li><a href="#demo-1-explained">Демка 1 — понятными словами</a></li>
 <li><a href="#guide">Как устроен экзамен</a></li>
 <li><a href="#reference">Справочник</a></li><li><a href="#notes">Шпаргалка</a></li>
@@ -257,8 +279,9 @@ kbd { font:inherit; border:1px solid currentColor; border-radius:.2em; padding:0
 <p>Пройди уроки по порядку. В них один набор данных: заказы, пользователи и месячный отчёт. Затем реши первый вариант в Jupyter и сверься с разбором.</p>
 <nav class="start-links" aria-label="Быстрый старт">
 <a href="#lesson-1">Начать уроки</a>
-<a href="#notes">Открыть шпаргалку</a>
-<a href="#demo-1">Решить первый пробник</a>
+<a href="#all-demos-guide">Все 4 демки по шагам</a>
+<a href="#api-course">Разобраться с API</a>
+<a href="#faq">Найти ответ на вопрос</a>
 </nav>
 <details class="topic-group" id="course"><summary>Уроки от основ pandas до пробника</summary><div id="course-content"><p>Иди по шагам и запускай блоки по порядку в одном Jupyter-ноутбуке. Здесь один набор данных на всю практику. В первых двух ячейках создашь файлы сам, дальше очистишь заказы, присоединишь справочник, посчитаешь выручку и retention.</p><section class="lesson" id="lesson-1" data-kind="learn" data-search="pandas пандас с нуля начало jupyter kernel ячейка dataframe series таблица индекс" data-context="Pandas с нуля"><h3>1. Как устроены Jupyter и таблицы</h3>
 <p>Открой новый ноутбук с ядром Python. Вставь код в ячейку и нажми <code>Shift+Enter</code>. Переменные остаются в памяти, поэтому после перезапуска ядра запускай ячейки сверху вниз. <code>NameError</code> обычно значит, что ячейка с нужной переменной ещё не запущена или имя написано с ошибкой.</p>
@@ -556,18 +579,989 @@ table = pd.json_normalize(payload["items"])
 <td><p>Пересчитай уникальные ID через <code>.nunique()</code> и проверь знаменатель. События одного пользователя не прибавляют новых людей.</p></td>
 </tr>
 </tbody>
-</table></div><p class="lesson-back"><a href="#lesson-1">К данным для примеров</a></p></section></div></details></section><section class="panel" id="faq"><h2>Частые вопросы</h2><details id="faq-csv" data-search="pandas csv xlsx excel read_csv read_excel пропуски дубликаты очистка типы даты" data-kind="quick"><summary>Как загрузить CSV и Excel и проверить данные?</summary><div><div data-answer><p>Загрузите файлы через <code>pd.read_csv(...)</code> и <code>pd.read_excel(...)</code>. Проверьте типы через <code>df.info()</code>, пропуски через <code>df.isna().sum()</code>, полные повторы через <code>df.duplicated().sum()</code>. Повторы ключа проверяйте отдельно через <code>df.duplicated("id", keep=False)</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
-<details id="faq-merge" data-search="pandas merge join unmatched anti join left_only правый левый ключ" data-kind="quick"><summary>Как объединить таблицы и найти строки без пары?</summary><div><div data-answer><p>Используйте <code>a.merge(b, on="id", how="left", indicator=True, validate="m:1")</code>, если в правой таблице ключ уникален. Строки без пары — <code>result.loc[result["_merge"].eq("left_only")]</code>. Для правых строк без пары поменяйте таблицы местами или возьмите <code>how="outer"</code> и <code>right_only</code>.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
-<details id="faq-groupby" data-search="pandas groupby agg size count nunique сумма среднее" data-kind="quick"><summary>Как посчитать метрики по группам?</summary><div><div data-answer><p>Используйте <code>df.groupby("month").agg(orders=("order_id", "size"), users=("user_id", "nunique"), revenue=("amount", "sum"))</code>. <code>size</code> считает строки, <code>count</code> — непустые значения, <code>nunique</code> — уникальные непустые значения.</p></div><a href="#notes-1">К примеру в конспекте</a></div></details>
-<details id="faq-axes" data-search="матплотлиб matplotlib subplot subplots twinx ось график легенда" data-kind="quick"><summary>Как разместить несколько графиков и добавить вторую ось Y?</summary><div><div data-answer><p>Создайте холст через <code>fig, (ax1, ax2) = plt.subplots(1, 2)</code>. Для правой оси используйте <code>ax_right = ax1.twinx()</code>. Подпишите обе оси Y и передайте линии с обеих осей в одну легенду через <code>handles</code>.</p></div><a href="#notes-2">К примеру в конспекте</a></div></details>
-<details id="faq-heatmap" data-search="heatmap seaborn heat map тепловая карта pivot unstack подписи fmt" data-kind="quick"><summary>Как построить тепловую карту и подписать оси?</summary><div><div data-answer><p>Соберите двумерную таблицу через <code>pivot_table</code> или <code>groupby(...).size().unstack()</code>. Для целых чисел используйте <code>sns.heatmap(table, annot=True, fmt="d", ax=ax)</code>. Затем задайте <code>ax.set(title=..., xlabel=..., ylabel=...)</code>. Для долей от 0 до 1 подойдёт <code>fmt=".0%"</code>.</p></div><a href="#notes-2">К примеру в конспекте</a></div></details>
-<details id="faq-map" data-search="map lambda лямбда сегмент словарь replace" data-kind="quick"><summary>Как присвоить сегменты через map и lambda?</summary><div><div data-answer><p>Для кодов используйте <code>s.map({"A": "органика", "B": "реклама"}).fillna("неизвестно")</code>. Для порога — <code>s.map(lambda x: "низкий" if x &lt; 300 else "высокий", na_action="ignore")</code>. С неизвестными кодами <code>map</code> возвращает пропуск.</p></div><a href="#notes-3">К примеру в конспекте</a></div></details>
-<details id="faq-retention" data-search="retention ретеншн удержание когорты cohort возраст m0 m1" data-kind="quick"><summary>Как посчитать когорты и таблицу retention?</summary><div><div data-answer><p>Выберите событие старта и месяц когорты. Посчитайте возраст как разницу годов × 12 плюс разницу месяцев. Сгруппируйте по когорте и возрасту, посчитайте уникальных активных пользователей и поделите на размер их когорты. Будущие ячейки оставьте пустыми, наблюдаемые месяцы без событий запишите как 0.</p></div><a href="#notes-3">К примеру в конспекте</a></div></details>
-<details id="faq-divide" data-search="numpy np.divide ratio where zero безопасное деление на ноль знаменатель nan" data-kind="quick"><summary>Как выполнить деление на ноль без предупреждений?</summary><div><div data-answer><p>Заполните выходной массив пропусками через <code>out = np.full(a.shape, np.nan, dtype=float)</code>. Затем вызовите <code>np.divide(a, b, out=out, where=b != 0)</code>. Укажите дополнительные условия маски, если по задаче нужно отбрасывать отрицательные значения или бесконечности.</p></div><a href="#notes-4">К примеру в конспекте</a></div></details>
-<details id="faq-select" data-search="numpy np.select select категории интервалы границы условия маски" data-kind="quick"><summary>Как разложить значения по категориям через np.select?</summary><div><div data-answer><p>Вызовите <code>np.select([np.isnan(x), x &lt; 0.5, x &lt; 0.8], ["нет данных", "низкий", "средний"], default="высокий")</code>. Срабатывает первое истинное условие. Проверьте границы 0.5 и 0.8.</p></div><a href="#notes-4">К примеру в конспекте</a></div></details>
-<details id="faq-get" data-search="get requests api params status timeout raise_for_status http запрос параметры json" data-kind="quick"><summary>Как сделать GET-запрос с параметрами и проверить ответ?</summary><div><div data-answer><p>Вызовите <code>requests.get(url, params={"limit": 10}, timeout=5)</code>. Затем <code>response.raise_for_status()</code> и <code>response.json()</code>. Тайм-аут возникает до получения ответа. Успешный HTTP-статус ещё не гарантирует корректный JSON.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
-<details id="faq-json" data-search="api json dataframe data frame json_normalize вложенный ответ датафрейм" data-kind="quick"><summary>Как превратить ответ API JSON в датафрейм?</summary><div><div data-answer><p>Найдите список записей в JSON. Для плоского списка словарей используйте <code>pd.DataFrame(items)</code>, для вложенных полей — <code>pd.json_normalize(items)</code>. Если записи лежат в <code>data.items</code>, сначала возьмите <code>payload["data"]["items"]</code>.</p></div><a href="#notes-5">К примеру в конспекте</a></div></details>
-<details id="faq-offline" data-search="ноутбук jupyter offline офлайн архив zip ipynb данные csv excel api" data-kind="quick"><summary>Как решить пробник без интернета?</summary><div><div data-answer><p>Скачайте ZIP нужной демки, распакуйте и загрузите ноутбук, CSV и XLSX в одну папку Jupyter или ЦУЛаба. Откройте <code>.ipynb</code> и запустите первую ячейку. Таблицы читаются из файлов рядом с ноутбуком, а запросы идут через встроенный имитатор API. Для страницы без сети скачайте ZIP всего комплекта, распакуйте и откройте <code>site/index.html</code>.</p></div><a href="#demo-1">К примеру в конспекте</a></div></details></section>
+</table></div><p class="lesson-back"><a href="#lesson-1">К данным для примеров</a></p></section></div></details></section><!-- study-faq:start -->
+<section class="panel" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Частые вопросы</h2>
+<p>Выбери тему, затем открой нужный вопрос. В ответе — короткое объяснение и ссылка на подробный пример. Для последовательной подготовки используй <a href="#all-demos-guide">конспект всех четырёх демок</a> и <a href="#api-course">API с нуля</a>.</p>
+<nav class="faq-topics" aria-label="Темы частых вопросов">
+<a href="#faq-topic-api" data-faq-link="api">API <span class="faq-count">7</span></a>
+<a href="#faq-topic-pandas" data-faq-link="pandas">Pandas <span class="faq-count">4</span></a>
+<a href="#faq-topic-plots" data-faq-link="plots">Графики <span class="faq-count">3</span></a>
+<a href="#faq-topic-cohorts" data-faq-link="cohorts">Когорты <span class="faq-count">4</span></a>
+<a href="#faq-topic-numpy" data-faq-link="numpy">NumPy <span class="faq-count">3</span></a>
+<a href="#faq-topic-errors" data-faq-link="errors">Файлы и ошибки <span class="faq-count">3</span></a>
+</nav><p class="faq-status" id="faq-status" role="status"></p>
+<section class="faq-group" id="faq-topic-api" data-faq-topic="api" data-faq-label="API"><h3>API</h3>
+<details class="faq-question" id="faq-get" data-kind="quick" data-search="Как отправить запрос через requests?" data-context="Частые вопросы · API"><summary>Как отправить запрос через requests?</summary><div>
+<p>Передай адрес в <code translate="no">requests.get</code>, параметры — словарём в <code translate="no">params</code>, ожидание — через <code translate="no">timeout</code>. После ответа вызови <code translate="no">raise_for_status()</code>, затем <code translate="no">json()</code>. В демках используй <code translate="no">api.get</code>: учебный адрес <code translate="no">exam.example.test</code> не обслуживается внешним сервером.</p>
+<pre><code translate="no" class="language-python"># В демке 1, после первой ячейки:
+response = api.get(API_URL, params={&quot;year&quot;: 2026, &quot;month&quot;: 2}, timeout=5)
+response.raise_for_status()
+payload = response.json()
+</code></pre>
+<p>В задании с действующим URL тот же порядок начинается с <code translate="no">requests.get(url, params=..., timeout=5)</code>. Разбор формата дальше одинаковый. <a href="#api-basics">Запрос и ответ по шагам</a> · <a href="#api-requests">Пример через requests</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-json" data-kind="quick" data-search="Что писать внутри DataFrame, если пришёл JSON?" data-context="Частые вопросы · API"><summary>Что писать внутри DataFrame, если пришёл JSON?</summary><div>
+<p>Найди список записей: один элемент списка станет одной строкой. В первой демке это <code translate="no">payload["data"]["days"]</code>, в остальных — <code translate="no">payload["items"]</code>. Если внутри записи вложенные словари, используй <code translate="no">pd.json_normalize</code>.</p>
+<pre><code translate="no" class="language-python"># Демка 1: payload получен из response.json().
+records = payload[&quot;data&quot;][&quot;days&quot;]
+calendar = pd.DataFrame(records)
+display(calendar)
+</code></pre>
+<p>Печатай тип и ключи текущего уровня, чтобы найти нужное поле. <code translate="no">KeyError</code> у <code translate="no">items</code> не означает, что весь ответ пустой. <a href="#api-json-path">Как читать вложенный JSON</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-calendar" data-kind="quick" data-search="Как решить задачу 5 в кинотеатре?" data-context="Частые вопросы · API"><summary>Как решить задачу 5 в кинотеатре?</summary><div>
+<p>Запроси февраль 2026, выбери <code translate="no">data.days</code>, преврати <code translate="no">date</code> в дату и сравни с нормализованными датами <code translate="no">matched</code>. Через <code translate="no">isin</code> получишь по одному <code translate="no">True</code> или <code translate="no">False</code> на событие; сумма даст число оплат. В <code translate="no">matched</code> должны остаться только совпавшие платные события из задачи 1.</p>
+<pre><code translate="no" class="language-python"># calendar уже получен из API; matched — результат задачи 1.
+calendar[&quot;date&quot;] = pd.to_datetime(calendar[&quot;date&quot;])
+mask = matched[&quot;event_at&quot;].dt.normalize().isin(calendar[&quot;date&quot;].dt.normalize())
+print(int(mask.sum()))  # 1
+</code></pre>
+<p>Не фильтруй только праздники: по условию подходят все даты календаря, в том числе «Показ». <a href="#api-demo-1">Полный пример задачи 5</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-trainer" data-kind="quick" data-search="Как достать имя из coach.name?" data-context="Частые вопросы · API"><summary>Как достать имя из coach.name?</summary><div>
+<p><code translate="no">pd.json_normalize(payload["items"])</code> превращает вложенное поле в колонку <code translate="no">coach.name</code>. Затем переименуй её в <code translate="no">coach_name</code> и выбери нужные столбцы. Точка здесь — часть имени колонки, поэтому обращайся через квадратные скобки.</p>
+<pre><code translate="no" class="language-python">classes = pd.json_normalize(payload[&quot;items&quot;])
+classes = classes.rename(columns={&quot;coach.name&quot;: &quot;coach_name&quot;})
+classes = classes[[&quot;class_id&quot;, &quot;title&quot;, &quot;coach_name&quot;]].sort_values(&quot;class_id&quot;)
+</code></pre>
+<p><a href="#api-demo-2">Запрос расписания и объяснение каждой операции</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-pages" data-kind="quick" data-search="Как получить все страницы API?" data-context="Частые вопросы · API"><summary>Как получить все страницы API?</summary><div>
+<p>В доставке и стриминге начни со страницы 1, прочитай <code translate="no">pages</code> первого ответа и запроси страницы 2…pages. На каждой проверяй статус. Собирай записи в список через <code translate="no">extend</code>, затем один раз сделай <code translate="no">pd.json_normalize(rows)</code>.</p>
+<p><code translate="no">range(2, pages + 1)</code> включает последнюю страницу. Первая уже сохранена до цикла, повторно запрашивать её не нужно. <a href="#api-pages">Готовая функция collect_pages</a> · <a href="#api-demo-3">Как добавить тарифы к витрине</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-catalog" data-kind="quick" data-search="Как выбрать свежий жанр фильма из каталога?" data-context="Частые вопросы · API"><summary>Как выбрать свежий жанр фильма из каталога?</summary><div>
+<p>После сбора всех страниц преобразуй <code translate="no">updated_at</code> в дату, отсортируй по ней и оставь последнюю запись каждого <code translate="no">title_id</code>. Потом раскрой <code translate="no">meta.genre</code> и соединяй с просмотрами через левый join с <code translate="no">validate="m:1"</code>.</p>
+<pre><code translate="no" class="language-python">catalog[&quot;updated_at&quot;] = pd.to_datetime(catalog[&quot;updated_at&quot;])
+catalog = catalog.sort_values(&quot;updated_at&quot;).drop_duplicates(&quot;title_id&quot;, keep=&quot;last&quot;)
+</code></pre>
+<p>У фильма 102 в стриминге свежий жанр — «детектив». Число событий без жанра считай по строкам просмотров после соединения. <a href="#api-demo-4">Весь код каталога</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-http" data-kind="quick" data-search="Что делать с ошибкой 503 или плохим JSON?" data-context="Частые вопросы · API"><summary>Что делать с ошибкой 503 или плохим JSON?</summary><div>
+<p>503 проверяется через <code translate="no">raise_for_status()</code> и перехватывается как <code translate="no">requests.HTTPError</code>. В стриминге страницу 3 вызывай отдельно после получения рабочего каталога. Не пытайся разобрать тело ошибки как список фильмов и не записывай ошибочный ответ в переменную успешного каталога.</p>
+<p>Сетевая ошибка возникает при самом запросе; HTTP-ошибка — после получения ответа; ошибка JSON — при разборе тела. <a href="#api-error-handling">Как различать ошибки</a>.</p>
+</div></details>
+</section>
+<section class="faq-group" id="faq-topic-pandas" data-faq-topic="pandas" data-faq-label="Pandas"><h3>Pandas</h3>
+<details class="faq-question" id="faq-csv" data-kind="quick" data-search="Как прочитать CSV и нужный лист Excel?" data-context="Частые вопросы · Pandas"><summary>Как прочитать CSV и нужный лист Excel?</summary><div>
+<p>В тетради демки сначала выполни первую ячейку, затем прочитай данные. <code translate="no">SHEET</code> хранит имя нужного листа; оно отличается у вариантов.</p>
+<pre><code translate="no" class="language-python">events = pd.read_csv(csv_file())
+people = pd.read_excel(excel_file(), sheet_name=SHEET)
+display(events.head(), people.head())
+display(events.isna().sum())
+print(&quot;Полных дублей:&quot;, int(events.duplicated().sum()))
+</code></pre>
+<p>Если CSV прочитался одной колонкой, проверь разделитель. Дубли всей строки и повторы ID проверяются отдельно. <a href="#study-clean-1">Чтение и очистка на примере кинотеатра</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-merge" data-kind="quick" data-search="Как найти записи без пользователя?" data-context="Частые вопросы · Pandas"><summary>Как найти записи без пользователя?</summary><div>
+<p>Ставь события слева, справочник справа. Левое соединение сохраняет все события, <code translate="no">indicator=True</code> добавляет признак совпадения, <code translate="no">validate="m:1"</code> проверяет, что справа один человек на ключ.</p>
+<pre><code translate="no" class="language-python">joined = paid.merge(users, on=&quot;user_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+display(joined.loc[joined[&quot;_merge&quot;].eq(&quot;left_only&quot;)])
+matched = joined.loc[joined[&quot;_merge&quot;].eq(&quot;both&quot;)].drop(columns=&quot;_merge&quot;).copy()
+</code></pre>
+<p>В кинотеатре так находится событие 107. Для пользователей без событий поменяй стороны соединения. Пропущенный город не доказывает отсутствие пары: поле может быть пустым и у найденного человека. <a href="#study-clean-1">Очистка и соединение</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-groupby" data-kind="quick" data-search="Когда брать size, count, nunique и mean?" data-context="Частые вопросы · Pandas"><summary>Когда брать size, count, nunique и mean?</summary><div>
+<p><code translate="no">size</code> считает строки, <code translate="no">count</code> — заполненные значения, <code translate="no">nunique</code> — разные значения, <code translate="no">mean</code> — среднее. Если человек совершил три оплаты, событий три, людей один. Для месячного отчёта сначала выдели период с годом.</p>
+<pre><code translate="no" class="language-python">matched[&quot;month&quot;] = matched[&quot;event_at&quot;].dt.to_period(&quot;M&quot;)
+monthly = matched.groupby(&quot;month&quot;).agg(
+    payments=(&quot;event_id&quot;, &quot;size&quot;),
+    payers=(&quot;user_id&quot;, &quot;nunique&quot;),
+    revenue=(&quot;amount&quot;, &quot;sum&quot;),
+).sort_index()
+</code></pre>
+<p>Общий средний чек считай по строкам событий, а не как среднее средних городов. <a href="#study-clean-2">Почему средние могут различаться</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-versions" data-kind="quick" data-search="Почему сначала версии, потом статус?" data-context="Частые вопросы · Pandas"><summary>Почему сначала версии, потом статус?</summary><div>
+<p>У заказа может быть ранняя версия <code translate="no">paid</code> и поздняя <code translate="no">canceled</code>; у просмотра — поздняя <code translate="no">deleted</code>. Если сначала оставить только оплаченные или неудалённые, поздняя отмена исчезнет, а старая запись останется.</p>
+<pre><code translate="no" class="language-python">orders[&quot;snapshot_at&quot;] = pd.to_datetime(orders[&quot;snapshot_at&quot;])
+latest = orders.sort_values(&quot;snapshot_at&quot;).drop_duplicates(&quot;order_id&quot;, keep=&quot;last&quot;)
+paid = latest.loc[latest[&quot;status&quot;].eq(&quot;paid&quot;)].copy()
+</code></pre>
+<p>После этого добавь остальные фильтры из условия: сумму, корректность даты, границу наблюдения и регистрацию клиента. <a href="#study-clean-3">Доставка по шагам</a> · <a href="#study-clean-4">Удалённые просмотры</a>.</p>
+</div></details>
+</section>
+<section class="faq-group" id="faq-topic-plots" data-faq-topic="plots" data-faq-label="Графики"><h3>Графики</h3>
+<details class="faq-question" id="faq-axes" data-kind="quick" data-search="Чем subplots отличается от twinx?" data-context="Частые вопросы · Графики"><summary>Чем subplots отличается от twinx?</summary><div>
+<p><code translate="no">plt.subplots(1, 2)</code> создаёт два соседних графика на одном рисунке. <code translate="no">ax.twinx()</code> добавляет правую шкалу Y к одному графику с общим X. В демке слева нужны две шкалы разных метрик, справа — отдельная тепловая карта.</p>
+<p>Подпиши обе шкалы Y и собери две линии в общую легенду через <code translate="no">handles</code>. <a href="#study-plots">Шаблон рисунка для всех вариантов</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-heatmap" data-kind="quick" data-search="Какую таблицу передавать в heatmap?" data-context="Частые вопросы · Графики"><summary>Какую таблицу передавать в heatmap?</summary><div>
+<p>Сначала собери прямоугольную таблицу: строки — одна категория, столбцы — другая, в ячейке — выбранная метрика. Количество можно получить через <code translate="no">groupby(...).size().unstack(fill_value=0)</code>, среднее — через <code translate="no">pivot_table(..., aggfunc="mean")</code>.</p>
+<p>Для числа событий отсутствие сочетания означает 0. Для среднего чека без визитов оставь <code translate="no">NaN</code>. В стриминге дели число уникальных профилей платформы на число уникальных профилей месяца, затем выводи через <code translate="no">fmt=".0%"</code>. <a href="#study-plots">Таблица для каждой демки</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-repeat" data-kind="quick" data-search="Как посчитать долю повторных клиентов?" data-context="Частые вопросы · Графики"><summary>Как посчитать долю повторных клиентов?</summary><div>
+<p>В доставке повторный клиент имеет валидный заказ в более раннем календарном месяце. Сначала оставь одну строку клиент–месяц, найди его первый месяц и сравни с текущим. Среднее булевого признака по месяцу даст долю.</p>
+<p>Два заказа в первый месяц не делают клиента повторным в этом месяце. <a href="#study-plots">Код с правильным знаменателем</a>.</p>
+</div></details>
+</section>
+<section class="faq-group" id="faq-topic-cohorts" data-faq-topic="cohorts" data-faq-label="Когорты"><h3>Когорты</h3>
+<details class="faq-question" id="faq-map" data-kind="quick" data-search="Как заменить коды и назначить сегменты?" data-context="Частые вопросы · Когорты"><summary>Как заменить коды и назначить сегменты?</summary><div>
+<p>Для точных соответствий подходит <code translate="no">map</code> со словарём, для порога — <code translate="no">map</code> с <code translate="no">lambda</code>. Неизвестный код после словаря становится пропуском; заполни его, если условие требует общую категорию «неизвестно».</p>
+<pre><code translate="no" class="language-python">users[&quot;channel&quot;] = users[&quot;channel_code&quot;].map({&quot;A&quot;: &quot;органика&quot;, &quot;B&quot;: &quot;реклама&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;ticket_band&quot;] = matched[&quot;amount&quot;].map(lambda x: &quot;обычный&quot; if x &lt; 300 else &quot;крупный&quot;)
+</code></pre>
+<p>Проверяй точные границы: в кинотеатре 300 уже крупный чек. <a href="#study-map">Преобразования во всех четырёх демках</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-retention" data-kind="quick" data-search="Что делить на что в retention?" data-context="Частые вопросы · Когорты"><summary>Что делить на что в retention?</summary><div>
+<p>Числитель — разные активные люди когорты в нужном месяце жизни. Знаменатель — все зарегистрировавшиеся или активированные люди этой когорты из справочника. У неактивного человека нет событий, но из знаменателя он не исчезает.</p>
+<p>Возраст считай по календарным месяцам с учётом года. Повторы событий одного человека в одном месяце не увеличивают число активных. Наблюдаемый месяц без событий — 0, будущий — <code translate="no">NaN</code>. <a href="#study-cohorts">Полная функция и примеры вызова</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-chain" data-kind="quick" data-search="Как получить цепной retention?" data-context="Частые вопросы · Когорты"><summary>Как получить цепной retention?</summary><div>
+<p>В доставке по условию нужно отношение числа активных к числу активных предыдущего возраста. Сдвинь матрицу вправо через <code translate="no">shift(1, axis=1)</code> и подели на неё текущие значения. Нулевой знаменатель и возраст 0 оставь пустыми.</p>
+<p>Это отношение численностей; оно не обязательно равно доле тех же людей, оставшихся с прошлого месяца. <a href="#study-chain">Код и объяснение возвратов</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-weighted-retention" data-kind="quick" data-search="Как объединить когорты разного размера?" data-context="Частые вопросы · Когорты"><summary>Как объединить когорты разного размера?</summary><div>
+<p>В стриминге для каждого возраста сложи активных и раздели на сумму размеров только тех когорт, которые успели прожить этот возраст. Будущие ячейки нельзя считать нулевой активностью. Обычное среднее процентов даст одинаковый вес большим и маленьким когортам.</p>
+<p><a href="#study-weighted-retention">Когорты по платформам и взвешенный итог</a>.</p>
+</div></details>
+</section>
+<section class="faq-group" id="faq-topic-numpy" data-faq-topic="numpy" data-faq-label="NumPy"><h3>NumPy</h3>
+<details class="faq-question" id="faq-divide" data-kind="quick" data-search="Как делить без inf и предупреждений?" data-context="Частые вопросы · NumPy"><summary>Как делить без inf и предупреждений?</summary><div>
+<p>Создай маску валидных входов, заполни выход <code translate="no">NaN</code> и передай в <code translate="no">np.divide</code> одновременно <code translate="no">out</code> и <code translate="no">where</code>. Для длительности условие — строго больше нуля; отрицательные или неизвестные минуты невалидны.</p>
+<pre><code translate="no" class="language-python">a = matched[&quot;watched_min&quot;].to_numpy(dtype=float)
+b = matched[&quot;duration_min&quot;].to_numpy(dtype=float)
+valid = np.isfinite(a) &amp; np.isfinite(b) &amp; (a &gt;= 0) &amp; (b &gt; 0)
+ratio = np.full(a.shape, np.nan, dtype=float)
+np.divide(a, b, where=valid, out=ratio)
+</code></pre>
+<p><code translate="no">np.where(mask, a / b, np.nan)</code> сначала вычислит само деление и может выдать предупреждение. <a href="#study-numpy">Функция и варианты применения</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-select" data-kind="quick" data-search="Как не ошибиться на границах np.select?" data-context="Частые вопросы · NumPy"><summary>Как не ошибиться на границах np.select?</summary><div>
+<p>Срабатывает первое истинное условие. Поставь проверку пропуска первой, затем пороги в порядке возрастания. Выбирай <code translate="no">&lt;</code> или <code translate="no">&lt;=</code> по условию конкретной демки.</p>
+<pre><code translate="no" class="language-python">labels = np.select(
+    [np.isnan(ratio), ratio &lt; 0.5, ratio &lt; 0.8],
+    [&quot;нет данных&quot;, &quot;низкий&quot;, &quot;средний&quot;], default=&quot;высокий&quot;,
+)
+</code></pre>
+<p>Так в кинотеатре 0,5 — средний класс, 0,8 — высокий. В доставке ровно 1 означает «вовремя», ровно 1,5 — небольшую задержку. <a href="#study-numpy">Все наборы условий</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-weighted-ratio" data-kind="quick" data-search="Чем средняя доля отличается от отношения сумм?" data-context="Частые вопросы · NumPy"><summary>Чем средняя доля отличается от отношения сумм?</summary><div>
+<p>Просмотрели 10 из 10 минут и 10 из 50. Среднее двух долей — 60%, а всего просмотрено 20 из 60 минут, то есть около 33,3%. Взвешенный досмотр стриминга считается вторым способом.</p>
+<p>В числителе и знаменателе используй одни и те же валидные события, минуты предварительно ограничь длительностью. Рядом выведи количество валидных событий платформы. <a href="#study-weighted-ratio">Полный расчёт</a>.</p>
+</div></details>
+</section>
+<section class="faq-group" id="faq-topic-errors" data-faq-topic="errors" data-faq-label="Файлы и ошибки"><h3>Файлы и ошибки</h3>
+<details class="faq-question" id="faq-offline" data-kind="quick" data-search="Как запустить демку в ЦУЛабе без интернета?" data-context="Частые вопросы · Файлы и ошибки"><summary>Как запустить демку в ЦУЛабе без интернета?</summary><div>
+<p>Скачай ZIP нужной демки, распакуй и загрузи IPYNB, CSV и XLSX в одну папку ЦУЛаба. Открой новую тетрадь из этого комплекта и выполни первую ячейку. API внутри неё учебный и в сеть не выходит.</p>
+<p>CSV и XLSX должны лежать в рабочей папке ядра. Для Excel нужен <code translate="no">openpyxl</code>; остальные библиотеки перечислены в README каждой демки. <a href="#guide">Выбрать демку</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-files" data-kind="quick" data-search="Почему FileNotFoundError, если файл загружен?" data-context="Частые вопросы · Файлы и ошибки"><summary>Почему FileNotFoundError, если файл загружен?</summary><div>
+<p>Проверь рабочую папку ядра и точные имена файлов. Папка на твоём компьютере и папка удалённого ЦУЛаба — разные места. Файл может оказаться в соседней папке или получить суффикс при повторной загрузке.</p>
+<pre><code translate="no" class="language-python">from pathlib import Path
+print(Path.cwd())
+print([p.name for p in Path.cwd().iterdir()])
+</code></pre>
+<p>Сверь вывод с именами в <code translate="no">csv_file()</code> и <code translate="no">excel_file()</code>. <a href="#all-demos-map">Порядок запуска и зависимости</a>.</p>
+</div></details>
+<details class="faq-question" id="faq-keyerror" data-kind="quick" data-search="Что проверить при KeyError или NameError?" data-context="Частые вопросы · Файлы и ошибки"><summary>Что проверить при KeyError или NameError?</summary><div>
+<p><code translate="no">NameError</code> у переменной означает, что она ещё не создана или её имя написано иначе. Выполни предыдущие ячейки. <code translate="no">KeyError</code> у колонки означает, что такого имени нет в текущей таблице: выведи <code translate="no">df.columns.tolist()</code>. После соединения могли появиться суффиксы <code translate="no">_x</code> и <code translate="no">_y</code>.</p>
+<p>Для словаря API проверь ключи через <code translate="no">list(payload)</code> и спускайся до нужного списка. После <code translate="no">json_normalize</code> поле тренера называется <code translate="no">coach.name</code>, пока ты его не переименуешь. <a href="#api-json-path">Как читать JSON</a> · <a href="#lesson-1">Типовые ошибки pandas</a>.</p>
+</div></details>
+</section>
+</section>
+<!-- study-faq:end -->
+<!-- study-guides:start -->
+<section class="panel study-guide" id="all-demos-guide"><h2>Конспект для всех четырёх демок</h2>
+<p>Здесь собраны рецепты под условия четырёх вариантов: очистка, отчёты, графики, когорты, NumPy и API. Примеры, помеченные названием демки, запускай в её тетради после первой ячейки. Общие функции можно копировать в любую из четырёх тетрадей. До расчётов выполни соответствующую подготовку данных ниже; примеры следующих разделов используют её переменные.</p>
+<p>Начинаешь с нуля — сначала прочитай <a href="#lesson-1">основы pandas</a>. Работа с запросами и все четыре задачи 5 подробно разобраны в <a href="#api-course">API с нуля</a>.</p>
+<nav class="study-index" aria-label="Разделы: Конспект всех 4 демок"><ul>
+<li><a href="#all-demos-map">Где найти объяснение к каждой задаче</a></li>
+<li><a href="#study-clean-1">Кинотеатр: аудит, очистка и месячная таблица</a></li>
+<li><a href="#study-clean-2">Фитнес-клуб: нулевые суммы, статусы и средний чек</a></li>
+<li><a href="#study-clean-3">Доставка: последняя версия заказа и дата регистрации</a></li>
+<li><a href="#study-clean-4">Стриминг: удалённые версии, минуты и неизвестные платформы</a></li>
+<li><a href="#study-plots">Два графика, тепловые карты и доли повторных клиентов</a></li>
+<li><a href="#study-map">Map и lambda: коды, пороги и пропуски</a></li>
+<li><a href="#study-cohorts">Базовый retention: все регистрации и наблюдаемые месяцы</a></li>
+<li><a href="#study-chain">Доставка: цепной retention и нулевой знаменатель</a></li>
+<li><a href="#study-weighted-retention">Стриминг: когорты по платформам и взвешенный итог</a></li>
+<li><a href="#study-numpy">NumPy: безопасное деление и точные границы категорий</a></li>
+<li><a href="#study-weighted-ratio">Стриминг: отношение сумм и валидные события</a></li>
+<li><a href="#study-checks">Проверки перед сдачей всех пяти блоков</a></li>
+</ul></nav>
+<details class="study-lesson" id="all-demos-map" data-kind="learn" data-search="Где найти объяснение к каждой задаче all-demos-map" data-context="Конспект всех 4 демок"><summary>Где найти объяснение к каждой задаче</summary><div>
+<p>В каждом варианте пять блоков по 2 балла. В таблице — путь по этому конспекту. Это тренировочные задания, а не утверждение о составе будущего экзамена.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица конспекта"><table>
+<thead>
+<tr>
+<th scope="col">Блок</th>
+<th scope="col">Кинотеатр</th>
+<th scope="col">Фитнес-клуб</th>
+<th scope="col">Доставка</th>
+<th scope="col">Стриминг</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pandas</td>
+<td><a href="#study-clean-1">Очистка и monthly</a></td>
+<td><a href="#study-clean-2">Визиты done и средний чек</a></td>
+<td><a href="#study-clean-3">Версии, отмены, регистрации</a></td>
+<td><a href="#study-clean-4">Удаления, минуты, активация</a></td>
+</tr>
+<tr>
+<td>2. Графики</td>
+<td><a href="#study-plots">Две шкалы, события по дням</a></td>
+<td><a href="#study-plots">Средний чек по строкам</a></td>
+<td><a href="#study-plots">Повторные клиенты и регионы</a></td>
+<td><a href="#study-plots">Доли платформ</a></td>
+</tr>
+<tr>
+<td>3. Map и когорты</td>
+<td><a href="#study-cohorts">Коды и базовый retention</a></td>
+<td><a href="#study-cohorts">Планы и все участники</a></td>
+<td><a href="#study-chain">Переход года и цепной</a></td>
+<td><a href="#study-weighted-retention">Площадки и зрелые когорты</a></td>
+</tr>
+<tr>
+<td>4. NumPy</td>
+<td><a href="#study-numpy">Досмотр и границы классов</a></td>
+<td><a href="#study-numpy">Доля выше единицы</a></td>
+<td><a href="#study-numpy">Задержки и знаменатель</a></td>
+<td><a href="#study-weighted-ratio">Взвешенный досмотр</a></td>
+</tr>
+<tr>
+<td>5. API</td>
+<td><a href="#api-demo-1">Календарь</a></td>
+<td><a href="#api-demo-2">Тренеры</a></td>
+<td><a href="#api-demo-3">Тарифы и страницы</a></td>
+<td><a href="#api-demo-4">Каталог и HTTP 503</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>В Jupyter порядок имеет значение. <code translate="no">NameError</code> у <code translate="no">matched</code> означает, что ещё не выполнена ячейка, создающая эту таблицу. После перезапуска ядра запускай код сверху вниз. Папка ядра проверяется через <code translate="no">Path.cwd()</code>; CSV и XLSX должны лежать в ней.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-clean-1" data-kind="learn" data-search="Кинотеатр: аудит, очистка и месячная таблица study-clean-1" data-context="Конспект всех 4 демок"><summary>Кинотеатр: аудит, очистка и месячная таблица</summary><div>
+<p>В CSV одна строка — платёжное событие. В справочнике одна строка — пользователь. Сначала посчитай ошибки в исходных данных, затем удаляй записи. Неправильная строка даты станет <code translate="no">NaT</code> после <code translate="no">errors="coerce"</code>; обычный <code translate="no">isna()</code> исходного текста её не обнаружит.</p>
+<pre><code translate="no" class="language-python">events = pd.read_csv(csv_file())
+users = pd.read_excel(excel_file(), sheet_name=SHEET)
+parsed = pd.to_datetime(events[&quot;event_at&quot;], errors=&quot;coerce&quot;)
+display(events.isna().sum(), users.isna().sum())
+print(&quot;Полных дублей:&quot;, int(events.duplicated().sum()))
+print(&quot;Невалидных дат:&quot;, int(parsed.isna().sum()))
+
+events = events.assign(event_at=parsed).drop_duplicates()
+paid = events.loc[events[&quot;event_at&quot;].notna() &amp; events[&quot;amount&quot;].gt(0)].copy()
+joined = paid.merge(users, on=&quot;user_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+orphans = joined.loc[joined[&quot;_merge&quot;].eq(&quot;left_only&quot;), &quot;event_id&quot;]
+print(&quot;Без пользователя:&quot;, len(orphans), orphans.tolist())
+matched = joined.loc[joined[&quot;_merge&quot;].eq(&quot;both&quot;)].drop(columns=&quot;_merge&quot;).copy()
+matched[&quot;month&quot;] = matched[&quot;event_at&quot;].dt.to_period(&quot;M&quot;)
+monthly = matched.groupby(&quot;month&quot;).agg(
+    payments=(&quot;event_id&quot;, &quot;size&quot;),
+    revenue=(&quot;amount&quot;, &quot;sum&quot;),
+    payers=(&quot;user_id&quot;, &quot;nunique&quot;),
+).sort_index()
+display(monthly)
+</code></pre>
+<p><code translate="no">size</code> считает события, <code translate="no">nunique</code> — разных людей. У одного пользователя может быть несколько платежей; это не несколько пользователей. <code translate="no">how="left"</code> позволяет сначала увидеть оплаты без пользователя. Если сразу взять <code translate="no">inner</code>, они исчезнут до аудита. <code translate="no">validate="m:1"</code> проверяет уникальность правого справочника.</p>
+<p>Контроль: 8 совпавших событий, одна запись без пользователя — 107. Выручка по месяцам 650, 850, 600; число оплат 3, 3, 2. Подробное объяснение <code translate="no">loc</code>, <code translate="no">indicator</code>, сортировки и графиков есть в <a href="#demo-1-explained">разборе простыми словами</a>.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-clean-2" data-kind="learn" data-search="Фитнес-клуб: нулевые суммы, статусы и средний чек study-clean-2" data-context="Конспект всех 4 демок"><summary>Фитнес-клуб: нулевые суммы, статусы и средний чек</summary><div>
+<p>В этой демке нулевая стоимость допустима, а отрицательная — ошибка. Поэтому нужен <code translate="no">ge(0)</code>, а не <code translate="no">gt(0)</code>. Для анализа подходят только завершённые визиты <code translate="no">done</code>; отмены и неявки не становятся активностью.</p>
+<pre><code translate="no" class="language-python">visits = pd.read_csv(csv_file())
+members = pd.read_excel(excel_file(), sheet_name=SHEET)
+parsed = pd.to_datetime(visits[&quot;visited_at&quot;], errors=&quot;coerce&quot;)
+display(visits.isna().sum(), members.isna().sum())
+print(&quot;Полных дублей:&quot;, int(visits.duplicated().sum()))
+print(&quot;Невалидных дат:&quot;, int(parsed.isna().sum()))
+
+visits = visits.assign(visited_at=parsed).drop_duplicates()
+valid = visits.loc[
+    visits[&quot;visited_at&quot;].notna()
+    &amp; visits[&quot;fee&quot;].ge(0)
+    &amp; visits[&quot;status&quot;].eq(&quot;done&quot;)
+].copy()
+joined = valid.merge(members, on=&quot;member_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+display(joined.loc[joined[&quot;_merge&quot;].eq(&quot;left_only&quot;), [&quot;visit_id&quot;, &quot;member_id&quot;]])
+matched = joined.loc[joined[&quot;_merge&quot;].eq(&quot;both&quot;)].drop(columns=&quot;_merge&quot;).copy()
+matched[&quot;month&quot;] = matched[&quot;visited_at&quot;].dt.to_period(&quot;M&quot;)
+
+monthly = matched.groupby([&quot;month&quot;, &quot;city&quot;], as_index=False).agg(
+    visits=(&quot;visit_id&quot;, &quot;size&quot;),
+    members=(&quot;member_id&quot;, &quot;nunique&quot;),
+    avg_fee=(&quot;fee&quot;, &quot;mean&quot;),
+)
+monthly_all = matched.groupby(&quot;month&quot;).agg(
+    visits=(&quot;visit_id&quot;, &quot;size&quot;), avg_fee=(&quot;fee&quot;, &quot;mean&quot;),
+).sort_index()
+display(monthly)
+</code></pre>
+<p><code translate="no">monthly</code> — отчёт по месяцу и городу для задачи 1, <code translate="no">monthly_all</code> — общие месяцы для графика. Средний чек города нельзя затем просто усреднить с чеком другого города: число визитов может различаться. Общее среднее берём по всем исходным строкам <code translate="no">matched</code>.</p>
+<p>В тепловой карте среднего чека пустое сочетание город–месяц остаётся <code translate="no">NaN</code>. Оно означает отсутствие визитов, а не бесплатные визиты. Нулевая средняя стоимость может быть у группы, где визиты были, но все бесплатные.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-clean-3" data-kind="learn" data-search="Доставка: последняя версия заказа и дата регистрации study-clean-3" data-context="Конспект всех 4 демок"><summary>Доставка: последняя версия заказа и дата регистрации</summary><div>
+<p>Один <code translate="no">order_id</code> может иметь несколько версий. Сначала сортируем их по <code translate="no">snapshot_at</code> и сохраняем последнюю, затем проверяем статус. Иначе заказ с последней отменой ошибочно останется оплаченным. Даты с временем ограничиваем как <code translate="no">&lt; 2026-02-01</code>, чтобы включить весь день 31 января.</p>
+<pre><code translate="no" class="language-python">orders = pd.read_csv(csv_file())
+customers = pd.read_excel(excel_file(), sheet_name=SHEET)
+parsed = pd.to_datetime(orders[&quot;ordered_at&quot;], errors=&quot;coerce&quot;)
+print(&quot;Полных дублей:&quot;, int(orders.duplicated().sum()))
+print(&quot;Невалидных дат:&quot;, int(parsed.isna().sum()))
+orders = orders.assign(ordered_at=parsed)
+orders[&quot;snapshot_at&quot;] = pd.to_datetime(orders[&quot;snapshot_at&quot;])
+latest = orders.sort_values(&quot;snapshot_at&quot;, kind=&quot;stable&quot;).drop_duplicates(&quot;order_id&quot;, keep=&quot;last&quot;)
+paid = latest.loc[
+    latest[&quot;status&quot;].eq(&quot;paid&quot;) &amp; latest[&quot;revenue&quot;].gt(0)
+    &amp; latest[&quot;ordered_at&quot;].notna()
+    &amp; latest[&quot;ordered_at&quot;].lt(pd.Timestamp(&quot;2026-02-01&quot;))
+].copy()
+customers[&quot;registered_at&quot;] = pd.to_datetime(customers[&quot;registered_at&quot;])
+joined = paid.merge(customers, on=&quot;customer_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+no_customer = joined[&quot;_merge&quot;].eq(&quot;left_only&quot;)
+before_signup = joined[&quot;_merge&quot;].eq(&quot;both&quot;) &amp; joined[&quot;ordered_at&quot;].lt(joined[&quot;registered_at&quot;])
+print(&quot;Без клиента:&quot;, int(no_customer.sum()))
+print(&quot;До регистрации:&quot;, int(before_signup.sum()))
+matched = joined.loc[~no_customer &amp; ~before_signup].drop(columns=&quot;_merge&quot;).copy()
+matched[&quot;month&quot;] = matched[&quot;ordered_at&quot;].dt.to_period(&quot;M&quot;)
+monthly = matched.groupby([&quot;month&quot;, &quot;region_code&quot;], as_index=False).agg(
+    orders=(&quot;order_id&quot;, &quot;size&quot;), customers=(&quot;customer_id&quot;, &quot;nunique&quot;),
+    revenue=(&quot;revenue&quot;, &quot;sum&quot;),
+)
+display(monthly)
+</code></pre>
+<p><code translate="no">keep="last"</code> выбирает последнюю строку после сортировки, а не «самую правильную» автоматически. У заказа 307 поздняя версия отменена, поэтому его не будет среди оплаченных. Предрегистрационные заказы отбираются после соединения: только тогда известна дата регистрации нужного клиента.</p>
+<p><code translate="no">as_index=False</code> оставляет ключи отчёта колонками. Это удобно для следующего <code translate="no">merge</code> с тарифами из API. В месячном периоде хранится и год; <code translate="no">dt.month</code> дал бы только номер месяца и смешал бы разные годы.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-clean-4" data-kind="learn" data-search="Стриминг: удалённые версии, минуты и неизвестные платформы study-clean-4" data-context="Конспект всех 4 демок"><summary>Стриминг: удалённые версии, минуты и неизвестные платформы</summary><div>
+<p>Последняя версия с <code translate="no">state="deleted"</code> отменяет просмотр. После очистки дат событие с неизвестными или отрицательными минутами всё равно считается событием и делает профиль активным. Только при суммировании такие минуты дают ноль. Исходный <code translate="no">watched_min</code> сохрани: он нужен для проверки валидности досмотра в задаче 4.</p>
+<pre><code translate="no" class="language-python">views = pd.read_csv(csv_file())
+profiles = pd.read_excel(excel_file(), sheet_name=SHEET)
+parsed = pd.to_datetime(views[&quot;viewed_at&quot;], errors=&quot;coerce&quot;)
+print(&quot;Исходных строк:&quot;, len(views))
+print(&quot;Полных дублей:&quot;, int(views.duplicated().sum()))
+print(&quot;Невалидных дат:&quot;, int(parsed.isna().sum()))
+views = views.assign(viewed_at=parsed)
+views[&quot;revision_at&quot;] = pd.to_datetime(views[&quot;revision_at&quot;])
+latest = views.sort_values(&quot;revision_at&quot;, kind=&quot;stable&quot;).drop_duplicates(&quot;view_id&quot;, keep=&quot;last&quot;)
+valid = latest.loc[
+    latest[&quot;state&quot;].ne(&quot;deleted&quot;) &amp; latest[&quot;viewed_at&quot;].notna()
+    &amp; latest[&quot;viewed_at&quot;].lt(pd.Timestamp(&quot;2026-02-01&quot;))
+].copy()
+profiles[&quot;activated_at&quot;] = pd.to_datetime(profiles[&quot;activated_at&quot;])
+profiles[&quot;platform&quot;] = profiles[&quot;platform_code&quot;].map(
+    {&quot;W&quot;: &quot;Web&quot;, &quot;I&quot;: &quot;iOS&quot;, &quot;A&quot;: &quot;Android&quot;}
+).fillna(&quot;неизвестно&quot;)
+profiles[&quot;plan&quot;] = profiles[&quot;plan_code&quot;].map({&quot;B&quot;: &quot;базовый&quot;, &quot;P&quot;: &quot;премиум&quot;}).fillna(&quot;неизвестно&quot;)
+joined = valid.merge(profiles, on=&quot;profile_id&quot;, how=&quot;left&quot;, indicator=True, validate=&quot;m:1&quot;)
+no_profile = joined[&quot;_merge&quot;].eq(&quot;left_only&quot;)
+before_start = joined[&quot;_merge&quot;].eq(&quot;both&quot;) &amp; joined[&quot;viewed_at&quot;].lt(joined[&quot;activated_at&quot;])
+display(joined.loc[no_profile | before_start, [&quot;view_id&quot;, &quot;profile_id&quot;]])
+matched = joined.loc[~no_profile &amp; ~before_start].drop(columns=&quot;_merge&quot;).copy()
+matched[&quot;month&quot;] = matched[&quot;viewed_at&quot;].dt.to_period(&quot;M&quot;)
+matched[&quot;minutes_for_sum&quot;] = matched[&quot;watched_min&quot;].clip(lower=0).fillna(0)
+monthly = matched.groupby(&quot;month&quot;).agg(
+    events=(&quot;view_id&quot;, &quot;size&quot;), profiles=(&quot;profile_id&quot;, &quot;nunique&quot;),
+    minutes=(&quot;minutes_for_sum&quot;, &quot;sum&quot;),
+).sort_index()
+display(monthly)
+</code></pre>
+<p>У неизвестной платформы Z и исходного пропуска появляется одна общая метка «неизвестно». Её нужно создавать и в справочнике <code translate="no">profiles</code>, чтобы люди без просмотров тоже попали в правильную группу при расчёте размера когорты.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-plots" data-kind="learn" data-search="Два графика, тепловые карты и доли повторных клиентов study-plots" data-context="Конспект всех 4 демок"><summary>Два графика, тепловые карты и доли повторных клиентов</summary><div>
+<p>В первой демке полный график уже есть в разборе. Здесь — недостающие подготовки таблиц для остальных вариантов. Сначала реши Pandas-часть своей демки: следующие блоки используют её <code translate="no">matched</code>, <code translate="no">monthly</code> или <code translate="no">monthly_all</code>.</p>
+<p>Фитнес: средняя стоимость по городу и месяцу. <code translate="no">pivot_table</code> по умолчанию считает среднее, но здесь операция указана явно. Пустые сочетания сохраняются как пропуски.</p>
+<pre><code translate="no" class="language-python"># Фитнес-клуб: после study-clean-2.
+heat = matched.pivot_table(index=&quot;city&quot;, columns=&quot;month&quot;, values=&quot;fee&quot;, aggfunc=&quot;mean&quot;)
+heat = heat.sort_index(axis=1)
+</code></pre>
+<p>Доставка: повторным считается клиент с валидным заказом в более раннем календарном месяце. Два заказа в первый месяц не делают клиента повторным в этом месяце. Сначала оставь уникальную пару клиент–месяц; затем у каждого месяца будет один голос от каждого его клиента.</p>
+<pre><code translate="no" class="language-python"># Доставка: после study-clean-3.
+client_months = matched[[&quot;customer_id&quot;, &quot;month&quot;]].drop_duplicates().copy()
+first_month = client_months.groupby(&quot;customer_id&quot;)[&quot;month&quot;].transform(&quot;min&quot;)
+client_months[&quot;repeat&quot;] = client_months[&quot;month&quot;].gt(first_month)
+repeat_share = client_months.groupby(&quot;month&quot;)[&quot;repeat&quot;].mean()
+monthly_all = matched.groupby(&quot;month&quot;).agg(revenue=(&quot;revenue&quot;, &quot;sum&quot;)).sort_index()
+monthly_all[&quot;repeat_share&quot;] = repeat_share
+heat = matched.groupby([&quot;region_code&quot;, &quot;month&quot;]).size().unstack(fill_value=0)
+heat = heat.sort_index(axis=1)
+</code></pre>
+<p>Здесь у месячной доли знаменатель — все разные клиенты месяца. Если вместо уникальных клиент–месяцев взять заказы, клиент с пятью заказами получит пятикратный вес.</p>
+<p>Стриминг: в каждой колонке тепловой карты доли платформ должны суммироваться в 1. Один профиль с десятью просмотрами считается один раз. В этой задаче платформа взята из справочника и у профиля одна, поэтому группы платформ не пересекаются.</p>
+<pre><code translate="no" class="language-python"># Стриминг: после study-clean-4.
+platform_counts = matched.groupby([&quot;platform&quot;, &quot;month&quot;])[&quot;profile_id&quot;].nunique().unstack(fill_value=0)
+month_profiles = matched.groupby(&quot;month&quot;)[&quot;profile_id&quot;].nunique()
+heat = platform_counts.div(month_profiles, axis=&quot;columns&quot;).sort_index(axis=1)
+display(heat.sum(axis=0))  # по 1 в каждом наблюдаемом месяце
+</code></pre>
+<p>Общий шаблон рисунка. <code translate="no">left_col</code> и <code translate="no">right_col</code> задают названия колонок месячного отчёта; <code translate="no">left_label</code> и <code translate="no">right_label</code> — подписи с единицами. <code translate="no">heat_fmt="d"</code> подходит целым количествам, <code translate="no">".0f"</code> — среднему чеку, <code translate="no">".0%"</code> — долям 0–1.</p>
+<pre><code translate="no" class="language-python">def draw_report(monthly_data, left_col, right_col, heat_data,
+                left_label, right_label, heat_fmt):
+    fig, (ax, ax_heat) = plt.subplots(1, 2, figsize=(11, 4), layout=&quot;constrained&quot;)
+    right = ax.twinx()
+    months = monthly_data.index.astype(str)
+    line_left, = ax.plot(months, monthly_data[left_col], &quot;o-&quot;, label=left_label)
+    line_right, = right.plot(months, monthly_data[right_col], &quot;s--&quot;, color=&quot;tab:orange&quot;, label=right_label)
+    ax.set(title=&quot;Метрики по месяцам&quot;, xlabel=&quot;Месяц&quot;, ylabel=left_label)
+    right.set_ylabel(right_label)
+    ax.legend(handles=[line_left, line_right])
+    plot_heat = heat_data.copy()
+    plot_heat.columns = plot_heat.columns.astype(str)
+    sns.heatmap(plot_heat, annot=True, fmt=heat_fmt, cmap=&quot;Blues&quot;, ax=ax_heat)
+    ax_heat.set(title=&quot;Тепловая карта&quot;, xlabel=heat_data.columns.name or &quot;Месяц&quot;,
+                ylabel=heat_data.index.name or &quot;Группа&quot;)
+    plt.show()
+</code></pre>
+<p>Вызови только строку своего варианта после подготовки <code translate="no">heat</code>. У кинотеатра <code translate="no">heat</code> — число событий по платформе и дню недели из разбора задачи 2.</p>
+<pre><code translate="no" class="language-python"># Кинотеатр:
+# draw_report(monthly, &quot;revenue&quot;, &quot;payments&quot;, heat, &quot;Выручка, руб.&quot;, &quot;Оплаты, шт.&quot;, &quot;d&quot;)
+# Фитнес-клуб:
+# draw_report(monthly_all, &quot;visits&quot;, &quot;avg_fee&quot;, heat, &quot;Визиты, шт.&quot;, &quot;Средний чек, руб.&quot;, &quot;.0f&quot;)
+# Доставка:
+# draw_report(monthly_all, &quot;revenue&quot;, &quot;repeat_share&quot;, heat, &quot;Выручка, руб.&quot;, &quot;Доля повторных, 0–1&quot;, &quot;d&quot;)
+# Стриминг:
+# draw_report(monthly, &quot;minutes&quot;, &quot;profiles&quot;, heat, &quot;Просмотрено, мин&quot;, &quot;Профили, чел.&quot;, &quot;.0%&quot;)
+</code></pre>
+<p><code translate="no">twinx()</code> добавляет правую шкалу Y к левому графику; она не заменяет соседнюю тепловую карту. Общая легенда получает обе линии через <code translate="no">handles</code>. Для долей на отдельной оси можно добавить <code translate="no">PercentFormatter(1)</code>; не умножай на 100 одновременно с таким форматированием.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-map" data-kind="learn" data-search="Map и lambda: коды, пороги и пропуски study-map" data-context="Конспект всех 4 демок"><summary>Map и lambda: коды, пороги и пропуски</summary><div>
+<p><code translate="no">map</code> со словарём заменяет известные коды; неизвестный ключ даёт пропуск. <code translate="no">fillna("неизвестно")</code> объединяет его с исходными пропусками, когда этого требует условие. <code translate="no">lambda x: ...</code> — короткая функция, которую <code translate="no">map</code> применяет к каждому значению колонки.</p>
+<p>Запускай только блок своей демки после её подготовки Pandas.</p>
+<pre><code translate="no" class="language-python"># Кинотеатр
+users[&quot;channel&quot;] = users[&quot;channel_code&quot;].map({&quot;A&quot;: &quot;органика&quot;, &quot;B&quot;: &quot;реклама&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;ticket_band&quot;] = matched[&quot;amount&quot;].map(lambda x: &quot;обычный&quot; if x &lt; 300 else &quot;крупный&quot;)
+</code></pre>
+<pre><code translate="no" class="language-python"># Фитнес-клуб
+members[&quot;plan&quot;] = members[&quot;plan_code&quot;].map({&quot;B&quot;: &quot;базовый&quot;, &quot;P&quot;: &quot;премиум&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;fee_band&quot;] = matched[&quot;fee&quot;].map(lambda x: &quot;бесплатный&quot; if x == 0 else &quot;платный&quot;)
+</code></pre>
+<pre><code translate="no" class="language-python"># Доставка
+customers[&quot;channel&quot;] = customers[&quot;channel_code&quot;].map({&quot;O&quot;: &quot;органика&quot;, &quot;P&quot;: &quot;платный&quot;}).fillna(&quot;неизвестно&quot;)
+matched[&quot;high_check&quot;] = matched[&quot;revenue&quot;].map(lambda x: x &gt;= 250)
+</code></pre>
+<pre><code translate="no" class="language-python"># Стриминг: platform и plan уже созданы при подготовке profiles.
+matched[&quot;watch_band&quot;] = matched[&quot;watched_min&quot;].map(
+    lambda x: &quot;длинное&quot; if x &gt;= 30 else (&quot;короткое&quot; if x &gt;= 0 else &quot;нет данных&quot;)
+)
+</code></pre>
+<p>В последнем примере <code translate="no">NaN</code> не проходит ни одно сравнение и попадает в «нет данных». В задаче про три и более диапазона удобен <code translate="no">np.select</code>; его порядок условий разобран ниже.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-cohorts" data-kind="learn" data-search="Базовый retention: все регистрации и наблюдаемые месяцы study-cohorts" data-context="Конспект всех 4 демок"><summary>Базовый retention: все регистрации и наблюдаемые месяцы</summary><div>
+<p>Когорта в четырёх демках — месяц регистрации или активации из справочника. Размер — все люди этой когорты, включая неактивных. Числитель — разные активные люди в нужном месяце. Три события одного человека в одном месяце дают одного активного.</p>
+<p>Возраст — разница календарных месяцев. Формула <code translate="no">(год события − год когорты) × 12 + месяц события − месяц когорты</code> работает и через Новый год. Возраст 0 — месяц регистрации. Это не число прошедших 30-дневных интервалов.</p>
+<p>Общая функция ниже возвращает четыре объекта: <code translate="no">counts</code> — активные люди, <code translate="no">sizes</code> — размеры когорт, <code translate="no">observed</code> — маска наступивших месяцев, <code translate="no">retention</code> — доли. Имена колонок передаются строками. <code translate="no">cutoff</code> берём из условия, а не из даты последнего события.</p>
+<pre><code translate="no" class="language-python">def cohort_tables(people, activity, id_col, start_col, event_col, cutoff):
+    people = people[[id_col, start_col]].copy()
+    people[&quot;cohort&quot;] = pd.to_datetime(people[start_col]).dt.to_period(&quot;M&quot;)
+    sizes = people.groupby(&quot;cohort&quot;)[id_col].nunique().sort_index()
+    active = activity[[id_col, event_col]].merge(
+        people[[id_col, &quot;cohort&quot;]], on=id_col, validate=&quot;m:1&quot;
+    )
+    active[&quot;month&quot;] = pd.to_datetime(active[event_col]).dt.to_period(&quot;M&quot;)
+    active[&quot;age&quot;] = (
+        (active[&quot;month&quot;].dt.year - active[&quot;cohort&quot;].dt.year) * 12
+        + active[&quot;month&quot;].dt.month - active[&quot;cohort&quot;].dt.month
+    )
+    last_month = pd.Period(cutoff, freq=&quot;M&quot;)
+    active = active.loc[active[&quot;age&quot;].between(0, 2) &amp; active[&quot;month&quot;].le(last_month)]
+    counts = active.groupby([&quot;cohort&quot;, &quot;age&quot;])[id_col].nunique().unstack(fill_value=0)
+    counts = counts.reindex(index=sizes.index, columns=range(3), fill_value=0).astype(float)
+    observed = pd.DataFrame(False, index=sizes.index, columns=range(3))
+    for age in observed.columns:
+        observed[age] = observed.index + age &lt;= last_month
+    counts = counts.where(observed)
+    retention = counts.div(sizes, axis=&quot;index&quot;)
+    return counts, sizes, observed, retention
+</code></pre>
+<p>Для кинотеатра вызови:</p>
+<pre><code translate="no" class="language-python">counts, sizes, observed, retention = cohort_tables(
+    users, matched, &quot;user_id&quot;, &quot;signup_at&quot;, &quot;event_at&quot;, &quot;2026-03&quot;
+)
+display(sizes, retention)
+</code></pre>
+<p>Для фитнес-клуба замени аргументы на <code translate="no">members, matched, "member_id", "joined_at", "visited_at", "2026-05"</code>. Для доставки — <code translate="no">customers, matched, "customer_id", "registered_at", "ordered_at", "2026-01"</code>.</p>
+<p><code translate="no">reindex</code> добавляет когорты, у которых не было событий, и все возрасты 0–2. Наблюдаемый месяц без активности получает 0. <code translate="no">.where(observed)</code> возвращает <code translate="no">NaN</code> в ещё не наступившие месяцы. Например, для февральской когорты при срезе на март возраст 1 наблюдался, а возраст 2 ещё нет.</p>
+<p>В первой демке у февральской когорты три человека, в месяц регистрации оплатили двое: retention возраста 0 равен 2/3. Он не обязан быть 100%, потому что когорта определяется регистрацией, а активность — оплатой.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-chain" data-kind="learn" data-search="Доставка: цепной retention и нулевой знаменатель study-chain" data-context="Конспект всех 4 демок"><summary>Доставка: цепной retention и нулевой знаменатель</summary><div>
+<p>Сначала получи <code translate="no">counts, sizes, observed, retention</code> для доставки функцией выше. Базовый retention делит на размер когорты. Цепной по условию демки делит число активных текущего возраста на число активных предыдущего возраста.</p>
+<pre><code translate="no" class="language-python">counts, sizes, observed, retention = cohort_tables(
+    customers, matched, &quot;customer_id&quot;, &quot;registered_at&quot;, &quot;ordered_at&quot;, &quot;2026-01&quot;
+)
+previous = counts.shift(1, axis=1)
+chain = counts.div(previous.where(previous.ne(0)))
+chain[0] = np.nan
+chain = chain.where(observed)
+display(retention, chain)
+</code></pre>
+<p><code translate="no">shift(1, axis=1)</code> сдвигает значения вправо: под возрастом 2 оказывается число активных возраста 1. <code translate="no">where(previous.ne(0))</code> заменяет нулевые знаменатели пропусками. У возраста 0 предыдущего периода нет, поэтому цепное значение пустое.</p>
+<p>Это отношение численностей, как прямо сказано в демке. При возвратах людей после пропущенного месяца оно может быть больше 1. Доля именно тех же людей, оставшихся с прошлого месяца, рассчитывалась бы через пересечение ID и отвечала бы на другой вопрос.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-weighted-retention" data-kind="learn" data-search="Стриминг: когорты по платформам и взвешенный итог study-weighted-retention" data-context="Конспект всех 4 демок"><summary>Стриминг: когорты по платформам и взвешенный итог</summary><div>
+<p>Перед этим разделом выполни подготовку стриминга. <code translate="no">profiles</code> содержит всех активированных людей и расшифрованную платформу, <code translate="no">matched</code> — просмотры после очистки. В знаменатель включаются и профили без просмотров. Пропущенные и неизвестные коды платформ уже помечены «неизвестно».</p>
+<pre><code translate="no" class="language-python">cohort_people = profiles[[&quot;profile_id&quot;, &quot;activated_at&quot;, &quot;platform&quot;]].copy()
+cohort_people[&quot;cohort&quot;] = cohort_people[&quot;activated_at&quot;].dt.to_period(&quot;M&quot;)
+sizes_by_platform = cohort_people.groupby([&quot;cohort&quot;, &quot;platform&quot;])[&quot;profile_id&quot;].nunique()
+active = matched[[&quot;profile_id&quot;, &quot;viewed_at&quot;]].merge(
+    cohort_people[[&quot;profile_id&quot;, &quot;cohort&quot;, &quot;platform&quot;]], on=&quot;profile_id&quot;, validate=&quot;m:1&quot;
+)
+month = active[&quot;viewed_at&quot;].dt.to_period(&quot;M&quot;)
+active[&quot;age&quot;] = (month.dt.year - active[&quot;cohort&quot;].dt.year) * 12 + month.dt.month - active[&quot;cohort&quot;].dt.month
+active = active.loc[active[&quot;age&quot;].between(0, 2) &amp; month.le(pd.Period(&quot;2026-01&quot;))]
+counts_by_platform = active.groupby([&quot;cohort&quot;, &quot;platform&quot;, &quot;age&quot;])[&quot;profile_id&quot;].nunique().unstack(fill_value=0)
+counts_by_platform = counts_by_platform.reindex(index=sizes_by_platform.index, columns=range(3), fill_value=0).astype(float)
+
+observed_by_platform = pd.DataFrame(False, index=sizes_by_platform.index, columns=range(3))
+cohorts = observed_by_platform.index.get_level_values(&quot;cohort&quot;)
+for age in observed_by_platform.columns:
+    observed_by_platform[age] = cohorts + age &lt;= pd.Period(&quot;2026-01&quot;, freq=&quot;M&quot;)
+counts_by_platform = counts_by_platform.where(observed_by_platform)
+retention_by_platform = counts_by_platform.div(sizes_by_platform, axis=0)
+
+# Отдельный знаменатель для каждого возраста: только созревшие группы.
+denominators = observed_by_platform.mul(sizes_by_platform, axis=0).sum(axis=0)
+overall_retention = counts_by_platform.sum(axis=0).div(denominators.where(denominators.ne(0)))
+display(retention_by_platform, overall_retention)
+</code></pre>
+<p>У возраста 2 в итог попадают лишь группы, которые к январю успели прожить два месяца после активации. Если добавить в знаменатель январских новичков, удержание будет занижено. Если просто усреднить проценты всех когорт, маленькая когорта получит тот же вес, что большая.</p>
+<p>Пример: у одной зрелой когорты вернулось 50 из 100, у другой 9 из 10. Среднее процентов — 70%, общая доля людей — 59/110 ≈ 53,6%. В этой демке нужен второй способ.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-numpy" data-kind="learn" data-search="NumPy: безопасное деление и точные границы категорий study-numpy" data-context="Конспект всех 4 демок"><summary>NumPy: безопасное деление и точные границы категорий</summary><div>
+<p>Сначала определяем валидные входы. Пропущенные и отрицательные минуты не дают осмысленной доли, длительность должна быть положительной. Выход заранее заполняется <code translate="no">NaN</code>. <code translate="no">np.divide(..., where=valid, out=ratio)</code> вычисляет результат только на разрешённых позициях.</p>
+<pre><code translate="no" class="language-python">def safe_ratio(numerator, denominator):
+    a = numerator.to_numpy(dtype=float)
+    b = denominator.to_numpy(dtype=float)
+    valid = np.isfinite(a) &amp; np.isfinite(b) &amp; (a &gt;= 0) &amp; (b &gt; 0)
+    ratio = np.full(a.shape, np.nan, dtype=float)
+    np.divide(a, b, where=valid, out=ratio)
+    return ratio, valid
+</code></pre>
+<p>У <code translate="no">np.select</code> срабатывает первое истинное условие. Поэтому проверка <code translate="no">NaN</code> идёт первой, затем пороги от нижнего к верхнему. Сравнения <code translate="no">&lt;</code> и <code translate="no">&lt;=</code> меняют категорию на самой границе.</p>
+<pre><code translate="no" class="language-python"># Кинотеатр: доли выше 1 ограничить единицей.
+completion, valid = safe_ratio(matched[&quot;watched_min&quot;], matched[&quot;duration_min&quot;])
+completion = np.clip(completion, 0, 1)
+matched[&quot;completion&quot;] = completion
+matched[&quot;completion_class&quot;] = np.select(
+    [np.isnan(completion), completion &lt; 0.5, completion &lt; 0.8],
+    [&quot;нет данных&quot;, &quot;низкий&quot;, &quot;средний&quot;], default=&quot;высокий&quot;,
+)
+</code></pre>
+<pre><code translate="no" class="language-python"># Фитнес-клуб: долю выше 1 сохранить для аудита.
+completion, valid = safe_ratio(matched[&quot;completed_min&quot;], matched[&quot;planned_min&quot;])
+matched[&quot;completion&quot;] = completion
+matched[&quot;completion_class&quot;] = np.select(
+    [np.isnan(completion), completion &lt; 0.5, completion &lt; 1],
+    [&quot;нет данных&quot;, &quot;мало&quot;, &quot;почти&quot;], default=&quot;план или выше&quot;,
+)
+display(matched[&quot;completion_class&quot;].value_counts())
+</code></pre>
+<pre><code translate="no" class="language-python"># Доставка: ровно 1 — вовремя, ровно 1.5 — небольшая задержка.
+delay_ratio, valid = safe_ratio(matched[&quot;elapsed_min&quot;], matched[&quot;promised_min&quot;])
+matched[&quot;delay_ratio&quot;] = delay_ratio
+matched[&quot;delay_class&quot;] = np.select(
+    [np.isnan(delay_ratio), delay_ratio &lt;= 1, delay_ratio &lt;= 1.5],
+    [&quot;нет данных&quot;, &quot;вовремя&quot;, &quot;небольшая задержка&quot;], default=&quot;большая задержка&quot;,
+)
+delay_summary = (
+    matched.loc[valid].assign(large_delay=matched.loc[valid, &quot;delay_ratio&quot;].gt(1.5))
+    .groupby(&quot;region_code&quot;)[&quot;large_delay&quot;].mean()
+)
+display(delay_summary)
+</code></pre>
+<p>В последнем расчёте неизвестная задержка исключена из знаменателя. Среднее булевого признака <code translate="no">large_delay</code> по валидным заказам даёт долю больших задержек. Если включить «нет данных» как <code translate="no">False</code>, доля окажется заниженной.</p>
+<p>Для проверки границ подставь в классификатор массив <code translate="no">[NaN, 0, 0.4999, 0.5, 0.7999, 0.8, 1]</code>. В кинотеатре 0,5 относится к среднему классу, 0,8 — к высокому. <code translate="no">np.where(mask, a / b, np.nan)</code> сначала вычисляет <code translate="no">a / b</code> целиком и не защищает от деления на ноль.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-weighted-ratio" data-kind="learn" data-search="Стриминг: отношение сумм и валидные события study-weighted-ratio" data-context="Конспект всех 4 демок"><summary>Стриминг: отношение сумм и валидные события</summary><div>
+<p>В задаче 4 нужно обрезать просмотр по длительности и посчитать взвешенную долю по платформе. Сначала маска валидных событий, затем ограниченные минуты. Одни и те же события участвуют в сумме числителя и знаменателя.</p>
+<pre><code translate="no" class="language-python">completion, valid = safe_ratio(matched[&quot;watched_min&quot;], matched[&quot;duration_min&quot;])
+completion = np.clip(completion, 0, 1)
+matched[&quot;completion&quot;] = completion
+matched[&quot;completion_class&quot;] = np.select(
+    [np.isnan(completion), completion &lt; 0.5, completion &lt; 0.9],
+    [&quot;нет данных&quot;, &quot;до половины&quot;, &quot;половина и больше&quot;], default=&quot;почти полностью&quot;,
+)
+valid_views = matched.loc[valid].copy()
+valid_views[&quot;bounded_minutes&quot;] = np.minimum(valid_views[&quot;watched_min&quot;], valid_views[&quot;duration_min&quot;])
+weighted = valid_views.groupby(&quot;platform&quot;).agg(
+    watched=(&quot;bounded_minutes&quot;, &quot;sum&quot;),
+    duration=(&quot;duration_min&quot;, &quot;sum&quot;),
+    valid_events=(&quot;view_id&quot;, &quot;size&quot;),
+)
+weighted[&quot;weighted_completion&quot;] = weighted[&quot;watched&quot;] / weighted[&quot;duration&quot;]
+weighted = weighted.reindex(profiles[&quot;platform&quot;].drop_duplicates())
+weighted[&quot;valid_events&quot;] = weighted[&quot;valid_events&quot;].fillna(0).astype(int)
+display(weighted[[&quot;valid_events&quot;, &quot;weighted_completion&quot;]])
+</code></pre>
+<p>Для платформы без валидных событий число равно 0, доля остаётся <code translate="no">NaN</code>. Нельзя вычислять её через среднее индивидуальных <code translate="no">completion</code>: тогда каждая короткая и длинная сессия получила бы одинаковый вес. Например, просмотрели 10 из 10 минут и 10 из 50: средняя доля 60%, а отношение сумм 20/60 ≈ 33,3%.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="study-checks" data-kind="learn" data-search="Проверки перед сдачей всех пяти блоков study-checks" data-context="Конспект всех 4 демок"><summary>Проверки перед сдачей всех пяти блоков</summary><div>
+<p>В Pandas выведи аудит до удаления строк, затем число событий после фильтрации и список записей без пары. У версий сначала выбирай последнюю, потом фильтруй статус. Проверь, что месяц содержит год и строки отчёта идут в календарном порядке.</p>
+<p>У графиков должны быть заголовки, обе подписи Y с единицами, подписи тепловой карты и общая легенда линий. Количество и доля — разные величины; пустое среднее не превращай в ноль.</p>
+<p>У retention размеры когорт берутся из полного справочника. Один человек в одном месяце считается один раз. Будущий месяц — <code translate="no">NaN</code>, наблюдаемый без событий — 0. Для общего удержания нужны числитель и знаменатель только созревших групп.</p>
+<p>У NumPy проверь ноль и пропуски в длительности, отрицательные минуты и значения точно на границах классов. Для групповых долей сначала явно выбери строки, которые входят в знаменатель.</p>
+<p>Все четыре API-задачи с кодом и пояснениями — в <a href="#api-course">API с нуля</a>. После решения перезапусти ядро, выполни ячейки сверху вниз, проверь вывод и сохрани IPYNB.</p>
+<p class="lesson-back"><a href="#all-demos-guide">К разделам конспекта</a></p></div></details>
+</section>
+<section class="panel study-guide" id="api-course"><h2>API с нуля — все четыре демки</h2>
+<p>API — способ получить данные у программы по адресу. В этих задачах ты отправляешь GET-запрос, проверяешь ответ, находишь в JSON список записей и делаешь из него таблицу pandas. Дальше работаешь с обычным датафреймом: преобразуешь даты, сортируешь, убираешь повторы и соединяешь с другими таблицами.</p>
+<p>Начни с «Запрос и ответ». Если основы уже понятны, переходи к нужной демке: <a href="#api-demo-1">Кинотеатр</a>, <a href="#api-demo-2">Фитнес-клуб</a>, <a href="#api-demo-3">Доставка</a>, <a href="#api-demo-4">Стриминг</a>. Все примеры с <code translate="no">api.get</code> выполняются без интернета после первой ячейки соответствующей тетради. Примеры разных демок запускай в разных тетрадях.</p>
+<nav class="study-index" aria-label="Разделы: API с нуля"><ul>
+<li><a href="#api-basics">Запрос и ответ: что происходит по шагам</a></li>
+<li><a href="#api-requests">Как написать запрос через requests</a></li>
+<li><a href="#api-response">Статус, text, json: что проверять до таблицы</a></li>
+<li><a href="#api-json-path">Как читать вложенный JSON и найти строки таблицы</a></li>
+<li><a href="#api-demo-1">Демка 1: календарь, даты и число оплат</a></li>
+<li><a href="#api-demo-2">Демка 2: вложенное имя тренера и переименование</a></li>
+<li><a href="#api-pages">Пагинация: как получить все страницы</a></li>
+<li><a href="#api-demo-3">Демка 3: тарифы, все страницы и строки без тарифа</a></li>
+<li><a href="#api-demo-4">Демка 4: свежая версия каталога и ошибка 503</a></li>
+<li><a href="#api-error-handling">Как различать сетевую ошибку, HTTP-ошибку и плохой JSON</a></li>
+<li><a href="#api-checklist">Самопроверка задачи с API</a></li>
+</ul></nav>
+<details class="study-lesson" id="api-basics" data-kind="learn" data-search="Запрос и ответ: что происходит по шагам api-basics" data-context="API с нуля"><summary>Запрос и ответ: что происходит по шагам</summary><div>
+<p>Запрос — твоё обращение к API. Ответ — то, что API прислал. В запросе нужны адрес и параметры. У ответа есть HTTP-статус и тело с данными.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица конспекта"><table>
+<thead>
+<tr>
+<th scope="col">Часть</th>
+<th scope="col">В демке 1</th>
+<th scope="col">Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Метод</td>
+<td>GET</td>
+<td>Получить данные</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code translate="no">API_URL</code></td>
+<td>Адрес метода календаря</td>
+</tr>
+<tr>
+<td>Параметры</td>
+<td><code translate="no">year=2026</code>, <code translate="no">month=2</code></td>
+<td>Выбрать февраль 2026 года</td>
+</tr>
+<tr>
+<td>Тайм-аут</td>
+<td><code translate="no">timeout=5</code></td>
+<td>Ограничить ожидание при обращении</td>
+</tr>
+<tr>
+<td>Статус</td>
+<td><code translate="no">200</code></td>
+<td>HTTP-запрос выполнен успешно</td>
+</tr>
+<tr>
+<td>Тело</td>
+<td>JSON с полем <code translate="no">data.days</code></td>
+<td>Записи календаря</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code translate="no" class="language-python"># В тетради демки 1 сначала выполни первую ячейку.
+response = api.get(
+    API_URL,
+    params={&quot;year&quot;: 2026, &quot;month&quot;: 2},
+    timeout=5,
+)
+print(response.status_code)
+response.raise_for_status()
+payload = response.json()
+print(type(payload).__name__)
+print(payload)
+</code></pre>
+<p>Получишь <code translate="no">200</code>, затем <code translate="no">dict</code> и словарь с данными. <code translate="no">response</code> хранит HTTP-ответ; <code translate="no">payload</code> хранит уже разобранные данные Python. Имя переменной выбираешь сам: <code translate="no">r</code>, <code translate="no">response</code>, <code translate="no">data</code> не являются специальными словами Python.</p>
+<p><code translate="no">params</code> — словарь: названия параметров берёшь из условия, значения подставляешь свои. В демке год и месяц должны быть числами. Нельзя заменить <code translate="no">month</code> на <code translate="no">месяц</code>: API ожидает конкретные имена.</p>
+<p><code translate="no">timeout=5</code> полезен, чтобы запрос не ожидал бесконечно. В requests он ограничивает ожидание соединения и чтения; это не общий секундомер всего скачивания.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-requests" data-kind="learn" data-search="Как написать запрос через requests api-requests" data-context="API с нуля"><summary>Как написать запрос через requests</summary><div>
+<p>В настоящем задании с доступным сервером вызов выглядит как <code translate="no">requests.get(url, params=..., timeout=...)</code>. В четырёх тетрадях сервер заменён учебным объектом <code translate="no">api</code>: он принимает те же аргументы и возвращает <code translate="no">requests.Response</code>. Поэтому проверка статуса и разбор ответа одинаковы.</p>
+<p>В учебных тетрадях <code translate="no">API_URL</code> начинается с <code translate="no">https://exam.example.test</code>. По этому адресу нет сервера. Простая замена <code translate="no">api.get(API_URL, ...)</code> на <code translate="no">requests.get(API_URL, ...)</code> приведёт к сетевой ошибке.</p>
+<p>Вот функция для задания, где выдан действующий URL. Определение функции само не отправляет запрос. Вызови её, передав адрес из задания.</p>
+<pre><code translate="no" class="language-python">import requests
+import pandas as pd
+
+def load_calendar(url):
+    response = requests.get(
+        url,
+        params={&quot;year&quot;: 2026, &quot;month&quot;: 2},
+        timeout=5,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    records = payload[&quot;data&quot;][&quot;days&quot;]
+    calendar = pd.DataFrame(records)
+    calendar = calendar[[&quot;date&quot;, &quot;name&quot;, &quot;kind&quot;]].copy()
+    calendar[&quot;date&quot;] = pd.to_datetime(calendar[&quot;date&quot;])
+    return calendar
+
+# Когда в условии дан действующий адрес:
+# calendar = load_calendar(url_из_условия)
+</code></pre>
+<p>Путь <code translate="no">payload["data"]["days"]</code> подходит к формату первой демки. У другого API список может лежать в <code translate="no">items</code>, <code translate="no">docs</code> или прямо в корне ответа. Сначала посмотри на структуру, затем выбирай путь.</p>
+<p>Не подменяй <code translate="no">requests.get</code> во всём модуле и не отключай проверку сертификатов. Для этих тренировок уже есть <code translate="no">api.get</code>; в задании с сервером используй его URL и обычный requests.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-response" data-kind="learn" data-search="Статус, text, json: что проверять до таблицы api-response" data-context="API с нуля"><summary>Статус, text, json: что проверять до таблицы</summary><div>
+<p><code translate="no">response.status_code</code> — число, без круглых скобок. <code translate="no">response.raise_for_status()</code> вызывает ошибку на HTTP-статусах 4xx и 5xx. <code translate="no">response.json()</code> разбирает JSON, но сам HTTP-статус не проверяет.</p>
+<p>Правильный порядок: получить ответ → <code translate="no">raise_for_status()</code> → <code translate="no">json()</code>. Если статус 503, не пытайся превратить тело ошибки в каталог фильмов.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица конспекта"><table>
+<thead>
+<tr>
+<th scope="col">Статус</th>
+<th scope="col">Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>Успех HTTP; ещё проверь формат и содержимое</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Имена и значения параметров</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>Условия доступа к сервису</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Адрес метода и путь</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Ограничение частоты запросов</td>
+</tr>
+<tr>
+<td>500 / 503</td>
+<td>Сбой сервера; в демке 4 ошибка 503 задана намеренно</td>
+</tr>
+</tbody>
+</table></div>
+<p><code translate="no">response.text</code> — тело как строка. <code translate="no">response.json()</code> — тело как объект Python. Если API возвращает текстовую строку календаря или HTML, <code translate="no">json()</code> не подойдёт. Статус 200 тоже может сопровождаться HTML, поэтому при ошибке разбора смотри <code translate="no">response.headers.get("Content-Type")</code> и короткий фрагмент <code translate="no">response.text</code>. Ответы с токенами и личными данными целиком не печатай.</p>
+<pre><code translate="no" class="language-python">response = api.get(API_URL, params={&quot;year&quot;: 2026, &quot;month&quot;: 2}, timeout=5)
+response.raise_for_status()
+print(response.headers.get(&quot;Content-Type&quot;))
+print(type(response.text).__name__)    # str
+print(type(response.json()).__name__)  # dict
+</code></pre>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-json-path" data-kind="learn" data-search="Как читать вложенный JSON и найти строки таблицы api-json-path" data-context="API с нуля"><summary>Как читать вложенный JSON и найти строки таблицы</summary><div>
+<p>После <code translate="no">json()</code> словарь выглядит как <code translate="no">{ключ: значение}</code>, список — как <code translate="no">[элемент, элемент]</code>. У словаря берёшь значение по имени ключа, у списка — по позиции с нуля. JSON-значения <code translate="no">null</code>, <code translate="no">true</code>, <code translate="no">false</code> превращаются в Python <code translate="no">None</code>, <code translate="no">True</code>, <code translate="no">False</code> автоматически.</p>
+<pre><code translate="no" class="language-python">import pandas as pd
+
+payload = {
+    &quot;data&quot;: {
+        &quot;days&quot;: [
+            {&quot;date&quot;: &quot;2026-02-05&quot;, &quot;name&quot;: &quot;Показ&quot;, &quot;kind&quot;: &quot;event&quot;},
+            {&quot;date&quot;: &quot;2026-02-23&quot;, &quot;name&quot;: &quot;Выходной&quot;, &quot;kind&quot;: &quot;holiday&quot;},
+        ]
+    }
+}
+print(list(payload))                  # ['data']
+records = payload[&quot;data&quot;][&quot;days&quot;]     # весь список записей
+print(type(records).__name__)         # list
+print(records[0][&quot;date&quot;])             # 2026-02-05
+calendar = pd.DataFrame(records)      # одна запись списка = одна строка
+display(calendar)
+</code></pre>
+<p><code translate="no">pd.DataFrame(payload)</code> передаст в pandas внешнюю обёртку. Здесь нужна именно <code translate="no">pd.DataFrame(records)</code>. В таблице будет 2 строки и 3 столбца. Конструкция <code translate="no">records[0]</code> нужна для просмотра первой записи; в DataFrame передавай весь список, чтобы не потерять остальные.</p>
+<p>Если не знаешь структуру, выведи <code translate="no">type(payload)</code> и <code translate="no">list(payload)</code> для словаря. Затем посмотри тип выбранного поля и первую запись, если список непустой. <code translate="no">KeyError: 'items'</code> означает, что такого ключа на текущем уровне нет. Не скрывай это через <code translate="no">.get("items", [])</code>, если <code translate="no">items</code> обязателен по условию: так ошибка формата превратится в незаметную пустую выдачу.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-demo-1" data-kind="learn" data-search="Демка 1: календарь, даты и число оплат api-demo-1" data-context="API с нуля"><summary>Демка 1: календарь, даты и число оплат</summary><div>
+<p>Перед этим примером выполни первую ячейку тетради и задачу 1. <code translate="no">matched</code> — очищенные платные события, которым нашёлся пользователь; его <code translate="no">event_at</code> уже имеет тип datetime. Если решаешь только API-часть отдельно, сначала собери <code translate="no">matched</code> по разбору задачи 1.</p>
+<pre><code translate="no" class="language-python">response = api.get(API_URL, params={&quot;year&quot;: 2026, &quot;month&quot;: 2}, timeout=5)
+response.raise_for_status()
+payload = response.json()
+records = payload[&quot;data&quot;][&quot;days&quot;]
+
+calendar = pd.DataFrame(records)[[&quot;date&quot;, &quot;name&quot;, &quot;kind&quot;]].copy()
+calendar[&quot;date&quot;] = pd.to_datetime(calendar[&quot;date&quot;])
+
+event_dates = matched[&quot;event_at&quot;].dt.normalize()
+calendar_dates = calendar[&quot;date&quot;].dt.normalize()
+is_event_day = event_dates.isin(calendar_dates)
+
+display(calendar)
+display(matched.loc[is_event_day, [&quot;event_id&quot;, &quot;event_at&quot;, &quot;amount&quot;]])
+print(&quot;Оплат в даты из календаря:&quot;, int(is_event_day.sum()))
+</code></pre>
+<p><code translate="no">.dt.normalize()</code> обнуляет часы: <code translate="no">2026-02-05 15:30</code> становится <code translate="no">2026-02-05 00:00</code>. <code translate="no">.isin(...)</code> проверяет каждую дату события: есть она среди дат календаря или нет. Получается булева серия, где <code translate="no">True</code> считается как 1. Её сумма — число событий, а не число разных дат.</p>
+<p>Контроль первой демки: календарь содержит 5 и 23 февраля. Совпадает платёж <code translate="no">event_id=102</code> от 5 февраля; итог — 1. В условии сказано брать все даты календаря, поэтому не фильтруй только <code translate="no">kind="holiday"</code>: запись «Показ» тоже участвует.</p>
+<p>Если нужен признак праздника в каждой строке события, используй <code translate="no">merge</code> по нормализованной дате с <code translate="no">how="left"</code>, <code translate="no">indicator=True</code> и проверкой уникальности даты справа. Для простого подсчёта присутствия даты <code translate="no">isin</code> короче и не размножает события из-за повторов дат календаря.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-demo-2" data-kind="learn" data-search="Демка 2: вложенное имя тренера и переименование api-demo-2" data-context="API с нуля"><summary>Демка 2: вложенное имя тренера и переименование</summary><div>
+<p>В ответе фитнес-клуба список называется <code translate="no">items</code>, а имя тренера находится в <code translate="no">coach.name</code>. После <code translate="no">pd.json_normalize</code> вложенный словарь становится колонкой с точкой в имени. Сам <code translate="no">pd.DataFrame</code> оставил бы словарь <code translate="no">coach</code> в одной ячейке.</p>
+<pre><code translate="no" class="language-python">response = api.get(
+    API_URL,
+    params={&quot;city&quot;: &quot;Казань&quot;, &quot;limit&quot;: 2},
+    timeout=5,
+)
+response.raise_for_status()
+payload = response.json()
+
+classes = pd.json_normalize(payload[&quot;items&quot;])
+classes = classes.rename(columns={&quot;coach.name&quot;: &quot;coach_name&quot;})
+classes = classes[[&quot;class_id&quot;, &quot;title&quot;, &quot;coach_name&quot;]]
+classes = classes.sort_values(&quot;class_id&quot;).reset_index(drop=True)
+display(classes)
+</code></pre>
+<p><code translate="no">rename(columns={старое: новое})</code> возвращает таблицу с новым названием. Поэтому результат присваивается обратно. Двойные квадратные скобки выбирают несколько колонок в нужном порядке. <code translate="no">reset_index(drop=True)</code> даёт обычную нумерацию после сортировки.</p>
+<p>Контроль: 2 строки, <code translate="no">class_id</code> идут 1 и 2; занятия «Пилатес» и «Бокс», тренеры Аня и Олег. Параметр <code translate="no">limit=2</code> ограничивает число записей; это не номер страницы.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-pages" data-kind="learn" data-search="Пагинация: как получить все страницы api-pages" data-context="API с нуля"><summary>Пагинация: как получить все страницы</summary><div>
+<p>Пагинация означает, что API отдаёт данные частями. В демках 3 и 4 страницы начинаются с 1; <code translate="no">pages</code> — их количество. При <code translate="no">pages=2</code> нужны страницы 1 и 2. У <code translate="no">range(2, pages + 1)</code> правая граница не включается: <code translate="no">+1</code> нужен, чтобы запросить последнюю страницу.</p>
+<p>Ниже функция для двух этих демок. Определи её в тетради один раз, затем используй с нужными параметрами. <code translate="no">api</code> и <code translate="no">API_URL</code> берутся из первой ячейки текущей демки.</p>
+<pre><code translate="no" class="language-python">def collect_pages(params):
+    # dict(...) создаёт копию, исходный словарь не меняется.
+    first_params = dict(params, page=1)
+    response = api.get(API_URL, params=first_params, timeout=5)
+    response.raise_for_status()
+    first = response.json()
+    pages = first[&quot;pages&quot;]
+    rows = list(first[&quot;items&quot;])
+
+    for page in range(2, pages + 1):
+        response = api.get(API_URL, params=dict(params, page=page), timeout=5)
+        response.raise_for_status()
+        payload = response.json()
+        rows.extend(payload[&quot;items&quot;])
+
+    return pd.json_normalize(rows)
+</code></pre>
+<p>Первая страница уже попала в <code translate="no">rows</code>, поэтому цикл начинается со второй. <code translate="no">extend</code> добавляет каждую запись следующей страницы в общий список. <code translate="no">append</code> добавил бы весь список как один вложенный элемент. Статус проверяется на каждой странице, а общая таблица создаётся один раз после сбора.</p>
+<p>Не делай <code translate="no">rows = rows.extend(...)</code>: <code translate="no">extend</code> меняет список и возвращает <code translate="no">None</code>. Правило «перестать, если страница короткая» здесь не нужно — количество страниц уже дано в ответе. Для API с нумерацией с нуля, курсором или полем <code translate="no">next</code> алгоритм остановки будет другим.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-demo-3" data-kind="learn" data-search="Демка 3: тарифы, все страницы и строки без тарифа api-demo-3" data-context="API с нуля"><summary>Демка 3: тарифы, все страницы и строки без тарифа</summary><div>
+<p>Сначала выполни первую ячейку и определи <code translate="no">collect_pages</code> из предыдущего раздела. Если задача 1 уже решена, <code translate="no">monthly</code> должна быть витриной по месяцу и <code translate="no">region_code</code>. Для соединения удобно держать эти ключи обычными колонками: после <code translate="no">groupby(...).agg(...)</code> вызови <code translate="no">reset_index()</code>, если они стали индексом.</p>
+<pre><code translate="no" class="language-python">zones = collect_pages({&quot;active&quot;: 1})
+zones = zones.rename(columns={&quot;region.code&quot;: &quot;region_code&quot;})
+zones = zones[[&quot;zone_id&quot;, &quot;region_code&quot;, &quot;fee&quot;]]
+display(zones)
+
+# У monthly колонки: month, region_code и рассчитанные метрики.
+monthly_with_fee = monthly.merge(
+    zones,
+    on=&quot;region_code&quot;,
+    how=&quot;left&quot;,
+    validate=&quot;m:1&quot;,
+    indicator=True,
+)
+missing_regions = monthly_with_fee.loc[
+    monthly_with_fee[&quot;_merge&quot;].eq(&quot;left_only&quot;), &quot;region_code&quot;
+].drop_duplicates()
+print(&quot;Регионы без тарифа:&quot;, missing_regions.tolist())
+display(monthly_with_fee.drop(columns=&quot;_merge&quot;))
+</code></pre>
+<p>Левая таблица сохраняется целиком благодаря <code translate="no">how="left"</code>. <code translate="no">validate="m:1"</code> требует не больше одного тарифа на регион. <code translate="no">_merge="left_only"</code> означает, что тариф не нашёлся. По самому <code translate="no">fee.isna()</code> искать отсутствие пары хуже: сумма тарифа может быть пропущена и у совпавшей записи.</p>
+<p>Контроль API: со всех страниц собираются 3 тарифа для M, S, K. На очищенной витрине демки без тарифа остаётся X. Регион K может присутствовать в API и отсутствовать в витрине — это не потерянный заказ.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-demo-4" data-kind="learn" data-search="Демка 4: свежая версия каталога и ошибка 503 api-demo-4" data-context="API с нуля"><summary>Демка 4: свежая версия каталога и ошибка 503</summary><div>
+<p>Запусти первую ячейку тетради «Стриминг» и определи <code translate="no">collect_pages</code>. Рабочий каталог состоит из страниц 1–2: именно такое <code translate="no">pages</code> приходит в первом ответе. Страница 3 нужна отдельным запросом только для проверки обработки ошибки.</p>
+<pre><code translate="no" class="language-python">catalog = collect_pages({&quot;market&quot;: &quot;ru&quot;})
+catalog[&quot;updated_at&quot;] = pd.to_datetime(catalog[&quot;updated_at&quot;])
+catalog = (
+    catalog.sort_values(&quot;updated_at&quot;, kind=&quot;stable&quot;)
+    .drop_duplicates(&quot;title_id&quot;, keep=&quot;last&quot;)
+    .rename(columns={&quot;meta.genre&quot;: &quot;genre&quot;})
+)
+catalog = catalog[[&quot;title_id&quot;, &quot;genre&quot;, &quot;updated_at&quot;]]
+display(catalog)
+
+# matched — просмотры после очистки задачи 1.
+views_with_genre = matched.merge(
+    catalog,
+    on=&quot;title_id&quot;,
+    how=&quot;left&quot;,
+    validate=&quot;m:1&quot;,
+    indicator=True,
+)
+print(&quot;Событий без жанра:&quot;, int(views_with_genre[&quot;genre&quot;].isna().sum()))
+
+try:
+    response = api.get(API_URL, params={&quot;market&quot;: &quot;ru&quot;, &quot;page&quot;: 3}, timeout=5)
+    response.raise_for_status()
+except requests.HTTPError as error:
+    print(&quot;Учебная ошибка HTTP:&quot;, error.response.status_code)
+
+# Каталог и обогащённая таблица остаются в отдельных переменных.
+display(views_with_genre.drop(columns=&quot;_merge&quot;))
+</code></pre>
+<p>На страницах встречается один и тот же <code translate="no">title_id=102</code>. Сортировка по <code translate="no">updated_at</code> и <code translate="no">keep="last"</code> сохраняют запись с самой поздней датой: жанр «детектив» вместо «комедия». Если просто убрать повторы без сортировки, результат будет зависеть от порядка страниц.</p>
+<p>После очистки каталога в нём 4 фильма. Просмотр фильма 999 не получает жанр. При очистке просмотров по условиям демки число событий без жанра равно 1. Отдельный запрос страницы 3 даёт 503, ошибка перехвачена; <code translate="no">catalog</code> и <code translate="no">views_with_genre</code> продолжают содержать успешный результат.</p>
+<p>Число событий без жанра и число разных фильмов без жанра — разные метрики. Здесь считаются строки просмотров. Если один неизвестный фильм просмотрели пять раз, таких событий пять.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-error-handling" data-kind="learn" data-search="Как различать сетевую ошибку, HTTP-ошибку и плохой JSON api-error-handling" data-context="API с нуля"><summary>Как различать сетевую ошибку, HTTP-ошибку и плохой JSON</summary><div>
+<p>В сетевом задании запрос может не получить ответ вообще. <code translate="no">Timeout</code> означает превышение ожидания, <code translate="no">ConnectionError</code> — проблему соединения. Если ответ получен, <code translate="no">raise_for_status()</code> проверяет HTTP. Если HTTP успешен, <code translate="no">json()</code> ещё может упасть из-за неподходящего тела.</p>
+<pre><code translate="no" class="language-python">def request_json(url, params):
+    try:
+        response = requests.get(url, params=params, timeout=5)
+        response.raise_for_status()
+    except requests.Timeout:
+        print(&quot;Истёк тайм-аут. Проверь доступность сервера.&quot;)
+        raise
+    except requests.HTTPError as error:
+        print(&quot;Ошибка HTTP:&quot;, error.response.status_code)
+        raise
+    except requests.ConnectionError:
+        print(&quot;Нет соединения. Проверь URL и сеть.&quot;)
+        raise
+
+    try:
+        return response.json()
+    except ValueError:
+        print(&quot;Сервер ответил, но тело не удалось разобрать как JSON.&quot;)
+        raise
+</code></pre>
+<p><code translate="no">try</code> содержит действие, которое может завершиться ошибкой. <code translate="no">except</code> описывает, что сделать при определённой ошибке. <code translate="no">as error</code> сохраняет объект ошибки в переменную. <code translate="no">raise</code> повторно передаёт ошибку выше, чтобы следующий код не работал с несуществующими данными. В демке 4 ожидаемую ошибку страницы 3, наоборот, перехватывают без повторного <code translate="no">raise</code>, потому что рабочая таблица уже собрана.</p>
+<p>Если JSON разобрался, но его форма не соответствует условию, проверяй схему отдельно. Пустой список <code translate="no">items=[]</code> — допустимая пустая выдача; отсутствующий обязательный <code translate="no">items</code> — другая ситуация.</p>
+<pre><code translate="no" class="language-python">def items_table(payload):
+    items = payload[&quot;items&quot;]
+    if not isinstance(items, list):
+        raise ValueError(&quot;В поле items ожидался список записей&quot;)
+    return pd.json_normalize(items)
+
+empty = items_table({&quot;items&quot;: []}).reindex(columns=[&quot;id&quot;, &quot;name&quot;])
+print(empty.shape)  # (0, 2): пустая таблица с известными колонками
+</code></pre>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+<details class="study-lesson" id="api-checklist" data-kind="learn" data-search="Самопроверка задачи с API api-checklist" data-context="API с нуля"><summary>Самопроверка задачи с API</summary><div>
+<p>Проверь URL и имена параметров по условию. Вызывай <code translate="no">raise_for_status()</code> до <code translate="no">json()</code> для каждого ответа, включая страницы. Найди список будущих строк; не передавай в DataFrame обёртку с метаданными. После нормализации проверь <code translate="no">table.columns.tolist()</code> и <code translate="no">table.head()</code>.</p>
+<p>Если есть страницы, собери их все по правилам конкретного API. Если есть версии, выбери последнюю по дате до соединения. Приведи ключи к одинаковому типу, а даты — к одному календарному дню. Для левого join проверь <code translate="no">validate</code> и строки без пары. В конце выведи таблицу и требуемый подсчёт.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Таблица конспекта"><table>
+<thead>
+<tr>
+<th scope="col">Демка</th>
+<th scope="col">Параметры</th>
+<th scope="col">Где записи</th>
+<th scope="col">Что сделать после таблицы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кинотеатр</td>
+<td>year=2026, month=2</td>
+<td>data → days</td>
+<td>Сравнить календарные даты через isin</td>
+</tr>
+<tr>
+<td>Фитнес-клуб</td>
+<td>city=Казань, limit=2</td>
+<td>items</td>
+<td>Раскрыть coach.name и отсортировать class_id</td>
+</tr>
+<tr>
+<td>Доставка</td>
+<td>active=1, page=1…pages</td>
+<td>items</td>
+<td>Раскрыть region.code, добавить тариф по региону</td>
+</tr>
+<tr>
+<td>Стриминг</td>
+<td>market=ru, page=1…pages</td>
+<td>items</td>
+<td>Последний updated_at, жанр, отдельная проверка 503</td>
+</tr>
+</tbody>
+</table></div>
+<p>Полный набор рецептов по остальным темам находится в <a href="#all-demos-guide">конспекте для всех четырёх демок</a>. Сигнатуры методов и дополнительные форматы ответов — в <a href="#topic-5">справочнике API</a>.</p>
+<p class="lesson-back"><a href="#api-course">К разделам конспекта</a></p></div></details>
+</section>
+<!-- study-guides:end -->
+
 <section class="panel" id="demo-1-explained">
 <h2>Демка 1 — понятными словами</h2>
 <p>Конспект по вопросам из разбора: пропуски, соединение таблиц, агрегирование и графики. Примеры с <code translate="no">matched</code> и <code translate="no">monthly</code> используют результат задачи 1 демки «Кинотеатр». Общие примеры с <code translate="no">df</code> показывают синтаксис на условной таблице.</p>
@@ -1011,7 +2005,7 @@ result = np.select(
 <li>В двумерном массиве <code>axis=0</code> сворачивает строки, <code>axis=1</code> — столбцы. Чтобы сохранить ось для broadcasting, используйте <code>keepdims=True</code>. <code>reshape</code> сохраняет количество элементов. Обычный срез часто разделяет память с исходным массивом, для независимого изменения делайте <code>.copy()</code>.</li>
 <li>После <code>to_numpy()</code> порядок позиционный. Для расчёта по двум разным таблицам сначала выровняйте индексы. Доля сумм и среднее индивидуальных долей отвечают на разные вопросы. Для пропусков используйте <code>isna()</code>/<code>np.isnan()</code>, для выбора ограниченного целого типа проверяйте диапазон <code>np.iinfo</code>.</li>
 </ul>
-</section><section id="notes-5" data-search="api get json requests params timeout json_normalize" data-kind="notes"><h3>GET и JSON</h3>
+</section><section id="notes-5" data-search="api get json requests params timeout json_normalize" data-kind="notes"><h3>GET и JSON</h3><p>Полный курс: <a href="#api-course">API с нуля — запрос, ответ и таблица</a>. Для конкретного задания: <a href="#api-demo-1">календарь</a>, <a href="#api-demo-2">имена тренеров</a>, <a href="#api-demo-3">тарифы и страницы</a>, <a href="#api-demo-4">каталог и ошибка 503</a>.</p>
 <pre><code class="language-python">import requests
 
 response = requests.get(url, params={"q": "data analysis", "limit": 5}, timeout=5)
@@ -1756,7 +2750,7 @@ a = np.array([1, 2, 3])
 b = a.copy()
 b[0] = 100
 print(a.tolist(), b.tolist())  # [1,2,3] [100,2,3]</code></pre><p>Обычный срез часто разделяет память с исходным массивом. Если нужно изменить часть, сохранив оригинал, копируй: b = a[:2].copy().</p></div></details>
-</div></details><details class="topic-group" id="topic-5"><summary>API <small>28</small></summary><div><p class="ref-intro">Два основных маршрута: URL + params → GET → проверка статуса → JSON; затем выбери список записей → DataFrame. Остальные карточки нужны, если форма ответа другая, есть страницы или данные надо соединить со своими.</p>
+</div></details><details class="topic-group" id="topic-5"><summary>API <small>28</small></summary><div><p><a href="#api-course">API с нуля: подробный курс и разбор всех четырёх задач 5</a></p><p class="ref-intro">Два основных маршрута: URL + params → GET → проверка статуса → JSON; затем выбери список записей → DataFrame. Остальные карточки нужны, если форма ответа другая, есть страницы или данные надо соединить со своими.</p>
 <h3>Задачи и примеры (14)</h3><details class="ref-entry" id="api-get" data-kind="reference" data-search="запрос с параметрами получить данные с сайта GET params timeout raise_for_status requests.get запрос к API передать параметры эндпоинт query строка" data-context="API"><summary>Как сделать GET-запрос с параметрами и проверить ответ?</summary><div><p>Нужно получить JSON по адресу из задания. Параметры запроса — словарь, а не кусок URL.</p><h4>Как сделать</h4><ol><li>Подставь URL метода и имена параметров из документации. Пример: открытый поиск книг.</li><li>Сначала проверь статус, потом читай тело ответа.</li></ol><pre><code class="language-python">import requests
 
 url = "https://openlibrary.org/search.json"
@@ -2228,5 +3222,5 @@ print("Оплат в даты из календаря:", event_day_payments)
 </main>
 <footer><div class="wrap"><a href="#top">К началу страницы</a><a href="https://github.com/gramrate/cu-python-exam-practice/archive/refs/heads/main.zip">Скачать комплект ZIP</a></div></footer>
 <script src="prism-python.js" data-manual defer></script>
-<script src="search.js?v=65b7f952" defer></script></body>
+<script src="search.js?v=7aaeddfd4d03" defer></script></body>
 </html>

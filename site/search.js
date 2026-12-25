@@ -259,16 +259,34 @@ function render() {
   more.hidden = ranked.length <= visible;
 }
 
+const faqGroups = [...document.querySelectorAll('[data-faq-topic]')];
+
+function selectFaqTopic(topic) {
+  const selected = faqGroups.find(group => group.dataset.faqTopic === topic);
+  if (!selected) return;
+  for (const group of faqGroups) group.hidden = group !== selected;
+  for (const link of document.querySelectorAll('[data-faq-link]')) {
+    if (link.dataset.faqLink === topic) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  const status = document.getElementById('faq-status');
+  const count = selected.querySelectorAll('.faq-question').length;
+  const noun = {one: 'вопрос', few: 'вопроса', many: 'вопросов', other: 'вопроса'}[new Intl.PluralRules('ru').select(count)];
+  if (status) status.textContent = selected.dataset.faqLabel + ' · ' + count + ' ' + noun + '. Выбери нужный.';
+}
+
 function reveal(hash) {
   const id = hash.slice(1);
   const node = document.getElementById(id);
   if (!node) return null;
+  const faqGroup = node.closest('[data-faq-topic]');
+  if (faqGroup) selectFaqTopic(faqGroup.dataset.faqTopic);
   let ancestor = node;
   while (ancestor) {
     if (ancestor.matches('details')) ancestor.open = true;
     ancestor = ancestor.parentElement;
   }
-  return node;
+  return node.matches('[data-faq-topic]') ? document.getElementById('faq') : node;
 }
 
 function resetPage() {
@@ -303,6 +321,13 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => {
   const anchor = event.target.closest('a[href^="#"]');
+  if (anchor?.matches('[data-faq-link]')) {
+    event.preventDefault();
+    reveal(anchor.hash);
+    if (location.hash !== anchor.hash) history.pushState(null, '', anchor.hash);
+    document.getElementById('faq').scrollIntoView();
+    return;
+  }
   if (anchor) reveal(anchor.hash);
   const example = event.target.closest('[data-query]');
   if (example) {
@@ -313,6 +338,7 @@ document.addEventListener('click', event => {
   }
 });
 window.addEventListener('hashchange', () => reveal(location.hash)?.scrollIntoView());
+selectFaqTopic('api');
 requestAnimationFrame(() => reveal(location.hash)?.scrollIntoView());
 getIndex();
 document.querySelectorAll('pre > code.language-python').forEach(code => codeBlock(code.parentElement));
